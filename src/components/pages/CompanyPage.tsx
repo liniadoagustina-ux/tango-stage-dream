@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { companyFacts, trajectories, performanceRegions } from "@/data/company";
 
 import { companyCopyEs, companyCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
-import companyHero from "@/assets/webp/company-hero-band.webp.asset.json";
+import companyHero from "@/assets/webp/company-hero-shifted.webp.asset.json";
 
 export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
   const es = lang === "es";
@@ -16,10 +16,10 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
       <section className="relative w-full bg-background">
         <div className="relative w-full aspect-[3/2] sm:aspect-[16/9] md:aspect-[2/1] overflow-hidden">
           <img
-            src={companyHero.url} width={1281} height={676}
+            src={companyHero.url} width={1360} height={680}
             alt="Leonardo y Edgar Luizaga"
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover object-bottom"
+            className="absolute inset-0 h-full w-full object-cover object-right"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         </div>

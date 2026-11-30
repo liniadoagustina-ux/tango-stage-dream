@@ -37,3 +37,4 @@
 - [x] Matías Rubino & Pablo Cotella 4:5 portraits
 - [x] Camila & Ezequiel 4:5 portrait from the supplied photo
 - [x] Company hero photo swapped for the supplied black-and-white portrait
+- [x] Company hero: brothers shifted right-of-centre so the desktop menu clears their hair
