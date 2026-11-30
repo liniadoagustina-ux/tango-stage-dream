@@ -11,6 +11,7 @@ import p_maia_roldan from "@/assets/webp/maia-roldan-portrait.webp.asset.json";
 import p_nelson_leiva from "@/assets/webp/nelson-leiva-portrait.webp.asset.json";
 import p_sofia_orlando from "@/assets/webp/sofia-orlando-portrait.webp.asset.json";
 import p_soledad_mangia from "@/assets/webp/soledad-mangia-portrait.webp.asset.json";
+import p_camila_ezequiel from "@/assets/webp/camila-ezequiel-portrait.webp.asset.json";
 import arielPonceA from "@/assets/webp/ariel-ponce.webp.asset.json";
 import edgarA from "@/assets/webp/edgar.webp.asset.json";
 const edgar = edgarA.url;
@@ -333,6 +334,7 @@ const portraits: Record<string, string[]> = {
   "leonardo-luizaga": [p_leonardo_luizaga.url],
   "edgar-luizaga": [p_edgar_luizaga.url],
   "maia-roldan": [p_maia_roldan.url],
+  "camila-ezequiel": [p_camila_ezequiel.url],
   "soledad-mangia": [p_soledad_mangia.url],
   "evangelina-nelson": [p_evangelina_martinez.url, p_nelson_leiva.url],
   "fabrizio-federica": [p_francisco_munoz.url, p_federica_tobares.url],
