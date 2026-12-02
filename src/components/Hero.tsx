@@ -18,7 +18,7 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
   }, [reducedMotion]);
 
   return (
-    <section className="relative h-screen min-h-[640px] w-full overflow-hidden vignette bg-background">
+    <section className="relative h-[calc(100vh-4rem)] min-h-[600px] w-full overflow-hidden vignette bg-background">
       {/* Stage photography backdrop */}
       <AnimatePresence mode="sync">
         <motion.img
