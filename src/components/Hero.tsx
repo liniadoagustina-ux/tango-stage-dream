@@ -2,9 +2,17 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { images } from "@/data/images";
 import { heroCopy, type Lang } from "@/lib/i18n";
-const slides = [images["stage-1"], images["stage-3"], images["stage-5"], images["stage-4"]];
+import stage1 from "@/assets/hero-crop/stage-1.webp";
+import stage3 from "@/assets/hero-crop/stage-3.webp";
+import stage4 from "@/assets/hero-crop/stage-4.webp";
+import stage5 from "@/assets/hero-crop/stage-5.webp";
+const slides = [
+  { url: stage1, width: 1920, height: 1024 },
+  { url: stage3, width: 1920, height: 1152 },
+  { url: stage5, width: 1920, height: 1024 },
+  { url: stage4, width: 1920, height: 1024 },
+];
 
 export function Hero({ lang = "en" }: { lang?: Lang }) {
   const copy = heroCopy[lang];
@@ -24,8 +32,8 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
         <motion.img
           key={index}
           src={slides[index]?.url}
-          width={1920}
-          height={1280}
+          width={slides[index]?.width}
+          height={slides[index]?.height}
           alt="Luizaga Brothers on stage"
           fetchPriority="high"
           initial={reducedMotion ? false : { opacity: 0 }}
@@ -38,7 +46,7 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
       <div className="absolute inset-0 bg-gradient-to-b from-background/25 via-background/15 to-background" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,oklch(0.13_0.01_20/0.6)_90%)]" />
 
-      <div className="relative z-10 h-full flex flex-col justify-start pt-10 md:pt-16 px-6">
+      <div className="relative z-10 h-full flex flex-col justify-end pb-24 md:pb-32 px-6">
         <div className="max-w-7xl mx-auto w-full">
           <motion.h1
             initial={reducedMotion ? false : { opacity: 0, y: 8 }}
@@ -46,7 +54,8 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
             transition={{ duration: reducedMotion ? 0 : 0.4 }}
             className="font-serif text-5xl md:text-7xl lg:text-[8rem] leading-[0.95] text-balance text-foreground text-shadow-dramatic max-w-5xl"
           >
-            {copy.titleA}<br/>
+            {copy.titleA}
+            <br />
             <span className="text-foreground">{copy.titleB}</span>
           </motion.h1>
           <motion.p
@@ -64,19 +73,23 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
             transition={{ duration: reducedMotion ? 0 : 0.4 }}
             className="mt-10 flex flex-wrap gap-4"
           >
-            <Button asChild className="h-auto"><Link
-              to={copy.primaryTo}
-              className="inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm shadow-red hover:translate-y-[-2px] transition-transform"
-            >
-              {copy.primary}
-            </Link></Button>
-            <Button asChild variant="outline" className="h-auto"><a
-              href="#trailer"
-              onClick={() => window.dispatchEvent(new CustomEvent("play-trailer"))}
-              className="inline-flex items-center px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm hover:bg-foreground hover:text-background transition-colors"
-            >
-              {copy.secondary}
-            </a></Button>
+            <Button asChild className="h-auto">
+              <Link
+                to={copy.primaryTo}
+                className="inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm shadow-red hover:translate-y-[-2px] transition-transform"
+              >
+                {copy.primary}
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="h-auto">
+              <a
+                href="#trailer"
+                onClick={() => window.dispatchEvent(new CustomEvent("play-trailer"))}
+                className="inline-flex items-center px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm hover:bg-foreground hover:text-background transition-colors"
+              >
+                {copy.secondary}
+              </a>
+            </Button>
           </motion.div>
         </div>
       </div>
