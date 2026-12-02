@@ -1,50 +1,33 @@
 import { images } from "@/data/images";
-import p_matias_rubino from "@/assets/webp/matias-rubino-portrait.webp.asset.json";
-import p_pablo_cotella from "@/assets/webp/pablo-cotella-portrait.webp.asset.json";
-import p_edgar_luizaga from "@/assets/webp/edgar-luizaga-portrait.webp.asset.json";
-import p_evangelina_martinez from "@/assets/webp/evangelina-martinez-portrait.webp.asset.json";
 import p_federica_tobares from "@/assets/webp/federica-tobares-portrait.webp.asset.json";
 import p_francisco_munoz from "@/assets/webp/francisco-munoz-portrait.webp.asset.json";
-import p_heber_mallorquin from "@/assets/webp/heber-mallorquin-portrait.webp.asset.json";
-import p_leonardo_luizaga from "@/assets/webp/leonardo-luizaga-portrait.webp.asset.json";
-import p_maia_roldan from "@/assets/webp/maia-roldan-portrait.webp.asset.json";
-import p_nelson_leiva from "@/assets/webp/nelson-leiva-portrait.webp.asset.json";
 import p_sofia_orlando from "@/assets/webp/sofia-orlando-portrait.webp.asset.json";
-import p_soledad_mangia from "@/assets/webp/soledad-mangia-portrait.webp.asset.json";
 import p_camila_ezequiel from "@/assets/webp/camila-ezequiel-portrait.webp.asset.json";
-import arielPonceA from "@/assets/webp/ariel-ponce.webp.asset.json";
-import edgarA from "@/assets/webp/edgar.webp.asset.json";
-const edgar = edgarA.url;
-import leonardoA from "@/assets/webp/leonardo-new.webp.asset.json";
-import maiaA from "@/assets/webp/maia-roldan-new.webp.asset.json";
-import luizaA from "@/assets/webp/luiza-anastasio-new.webp.asset.json";
-const luiza = luizaA.url;
 import camilaEzequielA from "@/assets/webp/camila-ezequiel-new.webp.asset.json";
-import patricioA from "@/assets/webp/patricio-cotella-new.webp.asset.json";
-const patricio = patricioA.url;
 import evangelinaNelsonA from "@/assets/webp/evangelina-nelson-new.webp.asset.json";
 import fabrizioFedericaA from "@/assets/webp/fabrizio-federica-new.webp.asset.json";
 import sofiaHeberA from "@/assets/webp/sofia-heber-new.webp.asset.json";
-import soledadMangiaA from "@/assets/webp/soledad-mangia-new.webp.asset.json";
-import matiasRubinoA from "@/assets/webp/matias-rubino-new.webp.asset.json";
-const matiasRubino = matiasRubinoA.url;
-import sergioMilmanA from "@/assets/webp/sergio-milman-new.webp.asset.json";
-const sergioMilman = sergioMilmanA.url;
-import robertoMinondiA from "@/assets/webp/roberto-minondi-new.webp.asset.json";
-const robertoMinondi = robertoMinondiA.url;
-import francoZilocchiA from "@/assets/webp/franco-zilocchi-new.webp.asset.json";
-const francoZilocchi = francoZilocchiA.url;
-import luciaOhyamaA from "@/assets/webp/lucia-ohyama-new.webp.asset.json";
-const luciaOhyama = luciaOhyamaA.url;
-const leonardo = leonardoA.url;
-const maia = maiaA.url;
 const camilaEzequiel = camilaEzequielA.url;
 const evangelinaNelson = evangelinaNelsonA.url;
 const fabrizioFederica = fabrizioFedericaA.url;
 const sofiaHeber = sofiaHeberA.url;
-const soledadMangia = soledadMangiaA.url;
 
-const arielPonce = arielPonceA.url;
+// 2026 studio photoshoot — replaces the images above where a new photo exists.
+import leonardo2026 from "@/assets/cast-2026/leonardo-luizaga.jpg";
+import edgar2026 from "@/assets/cast-2026/edgar-luizaga.jpg";
+import maiaRoldan2026 from "@/assets/cast-2026/maia-roldan.jpg";
+import evangelinaMartinez2026 from "@/assets/cast-2026/evangelina-martinez.jpg";
+import nelsonLeiva2026 from "@/assets/cast-2026/nelson-leiva.jpg";
+import soledadMangia2026 from "@/assets/cast-2026/soledad-mangia.jpg";
+import heberMallorquin2026 from "@/assets/cast-2026/heber-mallorquin.jpg";
+import matiasRubino2026 from "@/assets/cast-2026/matias-rubino.jpg";
+import robertoMinondi2026 from "@/assets/cast-2026/roberto-minondi.jpg";
+import sergioMilman2026 from "@/assets/cast-2026/sergio-milman.jpg";
+import luizaAnastasio2026 from "@/assets/cast-2026/luiza-anastasio.jpg";
+import patricioCotella2026 from "@/assets/cast-2026/patricio-cotella.png";
+import francoZilocchi2026 from "@/assets/cast-2026/franco-zilocchi.jpg";
+import arielPonce2026 from "@/assets/cast-2026/ariel-ponce.jpg";
+import luciaOhyama2026 from "@/assets/cast-2026/lucia-ohyama.jpg";
 
 export type Artist = {
   slug: string;
@@ -67,7 +50,7 @@ export const artists: Artist[] = [
     role: "Co-Founder, Artistic Director",
     discipline: "Tango, Choreography, Direction",
     character: "Gabino",
-    image: leonardo,
+    image: leonardo2026,
     poetic:
       "He carries the silence of the bandoneón in his bones — a dancer of intensity who turns embrace into architecture.",
     bio: [
@@ -82,7 +65,7 @@ export const artists: Artist[] = [
     role: "Co-Founder, Artistic Director",
     discipline: "Tango, Aerial Performance, Direction",
     character: "Charon",
-    image: edgar,
+    image: edgar2026,
     poetic:
       "Half dancer, half flight. He invented a vocabulary where the embrace lifts off the ground.",
     bio: [
@@ -112,9 +95,8 @@ export const artists: Artist[] = [
     role: "Dancer, Choreographer",
     discipline: "Contemporary, Musical Theatre, Tango",
     character: "Amanda",
-    image: maia,
-    poetic:
-      "A versatile body that speaks tango, theatre and contemporary in the same breath.",
+    image: maiaRoldan2026,
+    poetic: "A versatile body that speaks tango, theatre and contemporary in the same breath.",
     bio: [
       "Argentine dancer and choreographer, widely recognised for her versatility and strong presence across musical theatre, television, and international productions. She has received numerous awards and scholarships throughout her career, including a scholarship to the Summer Dance Intensive at Point Park University (Pittsburgh, USA), awarded by Gustavo Zajac, and further training through Fundación Julio Bocca in Buenos Aires.",
       "She also continued her studies in New York at Broadway Dance Center under the International Student Visa Program, training with renowned choreographer Ashley Dawson. In ballroom dance, she achieved First Prize at the World Promotions Sheraton competition (2011–2012) alongside Alexis Mariani. In 2018, she was awarded a Premios Hugo for Best Children's Choreography for Aladín... será genial, co-created with Rosario Asencio.",
@@ -177,7 +159,7 @@ export const artists: Artist[] = [
     name: "Soledad Mangia",
     role: "Dancer, Choreographer",
     discipline: "Folklore, Classical, Contemporary",
-    image: soledadMangia,
+    image: soledadMangia2026,
     poetic:
       "A champion of Cosquín whose body crosses ballet, folklore and the modern stage with the same gravity.",
     bio: [
@@ -194,9 +176,8 @@ export const artists: Artist[] = [
     name: "Matías Rubino",
     role: "Music Director, Bandoneonist",
     discipline: "Tango Orchestra",
-    image: matiasRubino,
-    poetic:
-      "Bandoneon as compass — he draws orchestras toward the contemporary heart of tango.",
+    image: matiasRubino2026,
+    poetic: "Bandoneon as compass — he draws orchestras toward the contemporary heart of tango.",
     bio: [
       "Began his studies at the Conservatorio Superior de Música Manuel de Falla. He later delved into tango under the guidance of maestro Rodolfo Mederos, with whom he studied not only bandoneon but also tango arranging and orchestration. Afterwards, he took lessons with Julio Pane and Carlos Lazzari.",
       "He has performed in several renowned tango venues, including El Viejo Almacén (where he served as musical director), Legendario Buenos Aires, Hotel Faena, Piazzolla Tango, Esquina Carlos Gardel, Esquina Homero Manzi, and Señor Tango. In 2006, he took part in the show El tango y la sombra alongside Noelia Moncada and Esteban Riera, staged at Teatro Maipo.",
@@ -211,7 +192,7 @@ export const artists: Artist[] = [
     name: "Sergio Milman",
     role: "Pianist, Arranger",
     discipline: "Tango, Composition",
-    image: sergioMilman,
+    image: sergioMilman2026,
     poetic:
       "His piano breathes between the bandoneon and the silence — the architecture under every embrace.",
     bio: [
@@ -228,7 +209,7 @@ export const artists: Artist[] = [
     name: "Roberto Minondi",
     role: "Singer",
     discipline: "Tango, Voice",
-    image: robertoMinondi,
+    image: robertoMinondi2026,
     poetic:
       "A voice that holds the elegance of the old guard and the urgency of today — the living spirit of Argentine song.",
     bio: [
@@ -246,7 +227,7 @@ export const artists: Artist[] = [
     name: "Luiza Anastásio",
     role: "Violinist",
     discipline: "Strings, Tango Music",
-    image: luiza,
+    image: luizaAnastasio2026,
     poetic:
       "Her violin is a second voice in the room — sometimes whispering, sometimes setting the air on fire.",
     bio: [
@@ -260,9 +241,8 @@ export const artists: Artist[] = [
     name: "Patricio Cotella",
     role: "Double Bassist",
     discipline: "Tango Orchestra",
-    image: patricio,
-    poetic:
-      "The heartbeat under everything — the slow, dark pulse that lets tango breathe.",
+    image: patricioCotella2026,
+    poetic: "The heartbeat under everything — the slow, dark pulse that lets tango breathe.",
     bio: [
       "Graduate of the Avellaneda School of Popular Music. Member of the Orquesta Escuela de Tango Emilio Balcarce since 2008, where he also serves as Double Bass Professor.",
       "Co-directs Sexteto Tangoxmetro at Teatro Tango Porteño. Member of La Orquesta Romántica Milonguera, the trios and quintets of Hernán Reinaudo, the quartet of pianist Shino Onaga and the trio of guitarist Adam Tully.",
@@ -274,7 +254,7 @@ export const artists: Artist[] = [
     name: "Franco Zilocchi",
     role: "Music Producer, Drummer",
     discipline: "Production, Drums, Composition",
-    image: francoZilocchi,
+    image: francoZilocchi2026,
     poetic:
       "Where acoustic and electronic collide — he sculpts the contemporary pulse of the Luizaga sound.",
     bio: [
@@ -291,9 +271,8 @@ export const artists: Artist[] = [
     name: "Lucía Ohyama",
     role: "Executive Producer",
     discipline: "Production, Curation",
-    image: luciaOhyama,
-    poetic:
-      "The invisible hand behind the scene — turning vision into a living, touring reality.",
+    image: luciaOhyama2026,
+    poetic: "The invisible hand behind the scene — turning vision into a living, touring reality.",
     bio: [
       "Accomplished stage producer with extensive experience in the audiovisual field, specialising in tango and live arts projects. Her work revolves around creative development, comprehensive production management, and the international projection of cultural initiatives, blending traditional elements with contemporary artistic languages.",
       "Trained as a dancer from an early age, Lucía possesses a holistic artistic vision that permeates every phase of production. This background enables her to approach projects with sensitivity to the work itself, the performers, and the scenic construction, seamlessly integrating aesthetic principles with efficient management.",
@@ -308,9 +287,8 @@ export const artists: Artist[] = [
     name: "Jorge Ariel Ponce",
     role: "Lighting Director & Lighting Designer",
     discipline: "Lighting, Design",
-    image: arielPonce,
-    poetic:
-      "He writes with light — shaping space, atmosphere and emotion on every stage.",
+    image: arielPonce2026,
+    poetic: "He writes with light — shaping space, atmosphere and emotion on every stage.",
     bio: [
       "Born in Buenos Aires, Argentina, on 10 November 1976, Jorge Ariel Ponce is an Argentine Lighting Director and Lighting Designer with a career spanning nearly three decades across theatre, musical theatre, live entertainment, concerts and large-scale productions.",
       "He began his professional career in April 1999, in the iconic theatres of Buenos Aires’ Avenida Corrientes, working alongside renowned producer Don Alejandro Romay. Since then, he has developed an extensive career as Lighting Director, Lighting Designer and Illuminator, contributing to a wide range of theatrical and entertainment productions.",
@@ -329,17 +307,37 @@ for (const artist of artists) {
   artist.imageHeight = image?.height;
 }
 
+// 2026 studio photoshoot: intrinsic dimensions for the images that bypass images.ts.
+const dims2026: Record<string, string> = {
+  [leonardo2026]: "1600x1066",
+  [edgar2026]: "1600x1066",
+  [maiaRoldan2026]: "1374x1145",
+  [soledadMangia2026]: "1600x1066",
+  [matiasRubino2026]: "1024x683",
+  [robertoMinondi2026]: "1600x1066",
+  [sergioMilman2026]: "936x1037",
+  [luizaAnastasio2026]: "1066x1600",
+  [patricioCotella2026]: "420x416",
+  [francoZilocchi2026]: "916x1140",
+  [arielPonce2026]: "640x640",
+  [luciaOhyama2026]: "1536x1024",
+};
+for (const artist of artists) {
+  const dims = dims2026[artist.image];
+  if (dims) [artist.imageWidth, artist.imageHeight] = dims.split("x").map(Number);
+}
+
 // Uniform 4:5 portraits (960x1200) per person, in the order the names appear.
 const portraits: Record<string, string[]> = {
-  "leonardo-luizaga": [p_leonardo_luizaga.url],
-  "edgar-luizaga": [p_edgar_luizaga.url],
-  "maia-roldan": [p_maia_roldan.url],
+  "leonardo-luizaga": [leonardo2026],
+  "edgar-luizaga": [edgar2026],
+  "maia-roldan": [maiaRoldan2026],
+  "soledad-mangia": [soledadMangia2026],
+  "evangelina-nelson": [evangelinaMartinez2026, nelsonLeiva2026],
   "camila-ezequiel": [p_camila_ezequiel.url],
-  "soledad-mangia": [p_soledad_mangia.url],
-  "evangelina-nelson": [p_evangelina_martinez.url, p_nelson_leiva.url],
   "fabrizio-federica": [p_francisco_munoz.url, p_federica_tobares.url],
-  "matias-rubino": [p_matias_rubino.url],
-  "patricio-cotella": [p_pablo_cotella.url],
-  "sofia-heber": [p_sofia_orlando.url, p_heber_mallorquin.url],
+  "matias-rubino": [matiasRubino2026],
+  "patricio-cotella": [patricioCotella2026],
+  "sofia-heber": [p_sofia_orlando.url, heberMallorquin2026],
 };
 for (const artist of artists) artist.portraits = portraits[artist.slug] ?? [artist.image];

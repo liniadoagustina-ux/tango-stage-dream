@@ -25,7 +25,7 @@ export function ArtistsPage({ lang = "en" }: { lang?: Lang }) {
 
   return (
     <>
-      <section className="pt-28 pb-12 md:pt-52 md:pb-24 px-6">
+      <section className="pt-16 pb-12 md:pt-24 md:pb-24 px-6">
         <div className="max-w-7xl mx-auto">
             <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-4xl">
               {lang === "fr" ? "La Distribution" : lang === "es" ? "El Elenco" : "The Cast"}
