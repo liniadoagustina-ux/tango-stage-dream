@@ -13,7 +13,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
   const showTo = lang === "fr" ? "/fr/show" : es ? "/es/show" : "/show";
   return (
     <>
-      <section className="relative w-full bg-background pt-16 sm:pt-0">
+      <section className="relative w-full bg-background">
         <div className="relative w-full aspect-[3/2] sm:aspect-[16/9] md:aspect-[2/1] overflow-hidden">
           <img
             src={companyHero.url} width={1360} height={680}
