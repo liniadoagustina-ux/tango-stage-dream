@@ -82,13 +82,13 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
               </Link>
             </Button>
             <Button asChild variant="outline" className="h-auto">
-              <a
-                href="#trailer"
-                onClick={() => window.dispatchEvent(new CustomEvent("play-trailer"))}
+              <Link
+                to={copy.primaryTo}
+                hash="trailer"
                 className="inline-flex items-center px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm hover:bg-foreground hover:text-background transition-colors"
               >
                 {copy.secondary}
-              </a>
+              </Link>
             </Button>
           </motion.div>
         </div>

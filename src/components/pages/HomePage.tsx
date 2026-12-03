@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import { useReducedMotion } from "framer-motion";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
-import { Trailer } from "@/components/Trailer";
 import { SectionHeading } from "@/components/SectionHeading";
 import { artists, featuredSlugs } from "@/data/artists";
 import { images } from "@/data/images";
@@ -113,11 +112,6 @@ export function HomePage({ lang }: { lang: Lang }) {
                 {copy.showCta}
               </Link>
             </Button>
-          </Reveal>
-          <Reveal delay={0.45}>
-            <div id="trailer" className="mt-16 max-w-3xl scroll-mt-24">
-              <Trailer compact lang={lang} />
-            </div>
           </Reveal>
         </div>
       </section>
