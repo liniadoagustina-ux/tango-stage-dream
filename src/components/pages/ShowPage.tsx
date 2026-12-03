@@ -2,10 +2,10 @@ import { Trailer } from "@/components/Trailer";
 import { ShowGallery } from "@/components/ShowGallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { motion, useReducedMotion } from "framer-motion";
+import { images } from "@/data/images";
 import { characters, credits } from "@/data/show";
 import { showCopyEs, showCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
-import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
-const showLogoAsset = { url: showPoster, width: 1448, height: 1086 };
+const showLogoAsset = images["la-muerte-del-angel-137"];
 
 export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const copy = lang === "fr" ? showCopyFr : lang === "es" ? showCopyEs : undefined;
