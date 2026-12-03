@@ -41,13 +41,13 @@
   --radius: 0.25rem;
 
   /* Theatrical noir palette */
-  --background: oklch(0.22 0.002 40);
+  --background: oklch(0.04 0.002 40);
   --foreground: #e8e2d6;
 
-  /* Section surfaces — three dark-gray moments sections alternate through, close enough that the shift reads as a gentle shade change rather than a hard cut */
-  --surface-1: oklch(0.18 0.002 40);
-  --surface-2: oklch(0.22 0.002 40);
-  --surface-3: oklch(0.28 0.003 40);
+  /* Section surfaces — three near-black moments sections alternate through, close enough that the shift reads as a gentle shade change rather than a hard cut */
+  --surface-1: oklch(0.02 0.002 40);
+  --surface-2: oklch(0.04 0.002 40);
+  --surface-3: oklch(0.08 0.003 40);
   --card: oklch(0.26 0.003 40);
   --card-foreground: oklch(0.92 0.03 85);
   --popover: oklch(0.26 0.003 40);
@@ -86,7 +86,7 @@
 }
 
 .dark {
-  --background: oklch(0.22 0.002 40);
+  --background: oklch(0.04 0.002 40);
   --foreground: #e8e2d6;
 }
 
