@@ -46,13 +46,13 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
       <div className="absolute inset-0 bg-gradient-to-b from-background/25 via-background/15 to-background" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,oklch(0.13_0.01_20/0.6)_90%)]" />
 
-      <div className="relative z-10 h-full flex flex-col justify-end pb-24 md:pb-32 px-6">
+      <div className="relative z-10 h-full flex flex-col justify-end pb-24 md:pb-32 px-site">
         <div className="max-w-7xl mx-auto w-full">
           <motion.h1
             initial={reducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.4 }}
-            className="font-serif text-5xl md:text-7xl lg:text-[8rem] leading-[0.95] text-balance text-foreground text-shadow-dramatic max-w-5xl"
+            className="font-serif text-5xl md:text-7xl lg:text-[6rem] leading-none text-balance text-foreground text-shadow-dramatic max-w-5xl"
           >
             {copy.titleA}
             <br />
@@ -76,7 +76,7 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
             <Button asChild className="h-auto">
               <Link
                 to={copy.primaryTo}
-                className="inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm shadow-red hover:translate-y-[-2px] transition-transform"
+                className="inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm"
               >
                 {copy.primary}
               </Link>
@@ -85,7 +85,7 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
               <a
                 href="#trailer"
                 onClick={() => window.dispatchEvent(new CustomEvent("play-trailer"))}
-                className="inline-flex items-center px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm hover:bg-foreground hover:text-background transition-colors"
+                className="inline-flex items-center px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm hover:bg-foreground hover:text-background transition-colors duration-200"
               >
                 {copy.secondary}
               </a>

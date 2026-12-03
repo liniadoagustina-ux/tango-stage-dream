@@ -74,7 +74,7 @@ export function ShowGallery({ lang = "en" }: { lang?: Lang }) {
         onFocus={pause}
         onBlur={resume}
       >
-        <Carousel setApi={setApi} opts={{ loop: true }} className="overflow-hidden rounded-sm border border-border/60 shadow-deep">
+        <Carousel setApi={setApi} opts={{ loop: true }} className="overflow-hidden">
           <CarouselContent className="-ml-0">
             {gallery.map((image, index) => (
               <CarouselItem key={image.url} className="pl-0">
