@@ -37,7 +37,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
                 loop
                 muted
                 playsInline
-                poster={showLogoAsset.url}
+                preload="auto"
                 aria-label="La Muerte del Ángel — Luizaga Brothers"
                 className="absolute inset-0 h-full w-full object-cover"
               >
