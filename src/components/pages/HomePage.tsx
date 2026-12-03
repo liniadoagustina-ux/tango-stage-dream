@@ -5,7 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { Trailer } from "@/components/Trailer";
 import { SectionHeading } from "@/components/SectionHeading";
-import { artists } from "@/data/artists";
+import { artists, featuredSlugs } from "@/data/artists";
 import { images } from "@/data/images";
 import { homeCopy, footerCopy, type Lang } from "@/lib/i18n";
 const stageTango = images["stage-tango"].url;
@@ -13,6 +13,7 @@ const stageAerial = images["stage-5"].url;
 const stageTheatre = images["stage-4"].url;
 const showLogoAsset = images["la-muerte-del-angel-137"];
 const pillarImages = [stageTango, stageAerial, stageTheatre];
+const featuredArtists = featuredSlugs.map((slug) => artists.find((a) => a.slug === slug)!);
 
 export function HomePage({ lang }: { lang: Lang }) {
   const copy = homeCopy[lang];
@@ -25,8 +26,12 @@ export function HomePage({ lang }: { lang: Lang }) {
         <div className="pointer-events-none absolute inset-0 bg-curtain opacity-40" />
         <div className="relative max-w-4xl mx-auto text-center">
           <span className="mx-auto mb-8 block h-px w-16 bg-primary" />
-          <p className="font-serif text-3xl md:text-5xl leading-tight text-balance">{copy.manifesto}</p>
-          <p className="mt-6 text-xs md:text-sm uppercase tracking-luxe text-primary/70">{footerCopy[lang].tagline}</p>
+          <p className="font-serif text-3xl md:text-5xl leading-tight text-balance">
+            {copy.manifesto}
+          </p>
+          <p className="mt-6 text-xs md:text-sm uppercase tracking-luxe text-primary/70">
+            {footerCopy[lang].tagline}
+          </p>
         </div>
       </section>
 
@@ -37,14 +42,18 @@ export function HomePage({ lang }: { lang: Lang }) {
             <Reveal key={p.title} delay={i * 0.1}>
               <div className="group relative aspect-[3/4] overflow-hidden rounded-sm border border-border/60 bg-card">
                 <img
-                  width={1920} height={1280} src={pillarImages[i]}
+                  width={1920}
+                  height={1280}
+                  src={pillarImages[i]}
                   alt={p.title}
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-2 md:p-8">
-                  <h3 className="font-serif text-sm md:text-3xl leading-tight mb-0 md:mb-2">{p.title}</h3>
+                  <h3 className="font-serif text-sm md:text-3xl leading-tight mb-0 md:mb-2">
+                    {p.title}
+                  </h3>
                   <p className="hidden md:block text-sm text-muted-foreground max-w-xs">{p.text}</p>
                 </div>
               </div>
@@ -60,19 +69,35 @@ export function HomePage({ lang }: { lang: Lang }) {
           <Reveal delay={0.1}>
             <figure className="relative block w-full max-w-4xl aspect-[16/9] overflow-hidden shadow-deep ring-1 ring-primary/40">
               {reducedMotion ? (
-                <img width={showLogoAsset.width} height={showLogoAsset.height} loading="lazy" src={showLogoAsset.url} alt="La Muerte del Ángel — Luizaga Brothers" className="absolute inset-0 h-full w-full object-cover" />
+                <img
+                  width={showLogoAsset.width}
+                  height={showLogoAsset.height}
+                  loading="lazy"
+                  src={showLogoAsset.url}
+                  alt="La Muerte del Ángel — Luizaga Brothers"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
               ) : (
-                <video autoPlay loop muted playsInline poster={showLogoAsset.url} aria-label="La Muerte del Ángel — Luizaga Brothers" className="absolute inset-0 h-full w-full object-cover">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  poster={showLogoAsset.url}
+                  aria-label="La Muerte del Ángel — Luizaga Brothers"
+                  className="absolute inset-0 h-full w-full object-cover"
+                >
                   <source src="/video/la-muerte-del-angel-loop.mp4" type="video/mp4" />
                 </video>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
               <figcaption className="absolute inset-x-0 bottom-0 p-5 md:p-10">
                 <span className="block h-px w-16 bg-primary mb-4" />
-                <span className="block font-serif text-foreground leading-[0.95] text-3xl sm:text-5xl md:text-6xl drop-shadow-lg">{copy.showTitle}</span>
+                <span className="block font-serif text-foreground leading-[0.95] text-3xl sm:text-5xl md:text-6xl drop-shadow-lg">
+                  {copy.showTitle}
+                </span>
               </figcaption>
             </figure>
-
           </Reveal>
           <Reveal delay={0.25}>
             <p className="mt-8 max-w-xl text-lg text-foreground/85 leading-relaxed">
@@ -80,12 +105,14 @@ export function HomePage({ lang }: { lang: Lang }) {
             </p>
           </Reveal>
           <Reveal delay={0.35}>
-            <Button asChild className="h-auto"><Link
-              to={copy.showTo}
-              className="mt-10 inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] rounded-sm shadow-red"
-            >
-              {copy.showCta}
-            </Link></Button>
+            <Button asChild className="h-auto">
+              <Link
+                to={copy.showTo}
+                className="mt-10 inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] rounded-sm shadow-red"
+              >
+                {copy.showCta}
+              </Link>
+            </Button>
           </Reveal>
           <Reveal delay={0.45}>
             <div id="trailer" className="mt-16 max-w-3xl scroll-mt-24">
@@ -112,11 +139,16 @@ export function HomePage({ lang }: { lang: Lang }) {
             </Reveal>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {artists.slice(0, 4).map((a, i) => (
+            {featuredArtists.map((a, i) => (
               <Reveal key={a.slug} delay={i * 0.08}>
-                <Link to={copy.castLinkTo} className="block group relative aspect-[4/5] overflow-hidden rounded-sm">
+                <Link
+                  to={copy.castLinkTo}
+                  className="block group relative aspect-[4/5] overflow-hidden rounded-sm"
+                >
                   <img
-                    width={a.imageWidth} height={a.imageHeight} src={a.portraits?.[0] ?? a.image}
+                    width={a.imageWidth}
+                    height={a.imageHeight}
+                    src={a.portraits?.[0] ?? a.image}
                     alt={a.name}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover"

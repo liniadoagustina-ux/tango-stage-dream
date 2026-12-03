@@ -1,19 +1,39 @@
 import { describe, test, expect } from "bun:test";
-import { langFromPath, pathForLang, englishPath, navItems, homeCopy, heroCopy, footerCopy, showCopyEs, showCopyFr, preferredLanguage, artistBiographiesFr } from "./i18n";
+import {
+  langFromPath,
+  pathForLang,
+  englishPath,
+  navItems,
+  homeCopy,
+  heroCopy,
+  footerCopy,
+  showCopyEs,
+  showCopyFr,
+  preferredLanguage,
+  artistBiographiesFr,
+} from "./i18n";
 import { pageSEO } from "./seo";
 
 describe("Language routing", () => {
   test("French aerial choreography is credited to Edgar Luizaga", () => {
-    expect(showCopyFr.credits.find(credit => credit.role === "Chorégraphie aérienne")?.name).toBe("Edgar Luizaga");
+    expect(showCopyFr.credits.find((credit) => credit.role === "Chorégraphie aérienne")?.name).toBe(
+      "Edgar Luizaga",
+    );
   });
   test("French production assistance is credited to Lucía Ohyama", () => {
-    expect(showCopyFr.credits.find(credit => credit.role === "Assistante de production")?.name).toBe("Lucía Ohyama");
+    expect(
+      showCopyFr.credits.find((credit) => credit.role === "Assistante de production")?.name,
+    ).toBe("Lucía Ohyama");
   });
   test("Spanish aerial choreography is credited to Edgar Luizaga", () => {
-    expect(showCopyEs.credits.find(credit => credit.role === "Coreografía aérea")?.name).toBe("Edgar Luizaga");
+    expect(showCopyEs.credits.find((credit) => credit.role === "Coreografía aérea")?.name).toBe(
+      "Edgar Luizaga",
+    );
   });
   test("Spanish production assistance is credited to Lucía Ohyama", () => {
-    expect(showCopyEs.credits.find(credit => credit.role === "Asistencia de producción")?.name).toBe("Lucía Ohyama");
+    expect(
+      showCopyEs.credits.find((credit) => credit.role === "Asistencia de producción")?.name,
+    ).toBe("Lucía Ohyama");
   });
   test("Spanish pages live under /es and English paths stay unchanged", () => {
     expect(pathForLang("/", "es")).toBe("/es");
@@ -38,12 +58,20 @@ describe("Language routing", () => {
       { rel: "alternate", hreflang: "fr", href: "https://luizagabrothers.com/fr/show" },
       { rel: "alternate", hreflang: "x-default", href: "https://luizagabrothers.com/show" },
     ]);
-    expect(head.links[0]).toEqual({ rel: "canonical", href: "https://luizagabrothers.com/es/show" });
+    expect(head.links[0]).toEqual({
+      rel: "canonical",
+      href: "https://luizagabrothers.com/es/show",
+    });
   });
   test("Spanish nav and home copy use the supplied texts", () => {
-    expect(navItems.es.map((i) => i.label)).toEqual(["Inicio", "El Show", "La Compañía", "Artistas"]);
+    expect(navItems.es.map((i) => i.label)).toEqual([
+      "Inicio",
+      "El Show",
+      "La Compañía",
+      "Artistas",
+    ]);
     expect(homeCopy.es.castHeading).toBe("El Elenco");
-    expect(homeCopy.es.castRoles).toEqual(["Gabino", "Caronte", "Coreógrafos asociados", "Amanda"]);
+    expect(homeCopy.es.castRoles).toEqual(["Gabino", "Caronte", "Amanda", "Nocturna"]);
   });
   test("Spanish hero uses the supplied title, line and buttons", () => {
     expect(`${heroCopy.es.titleA} ${heroCopy.es.titleB}`).toBe("Donde el tango alza vuelo.");
@@ -104,20 +132,32 @@ describe("Language routing", () => {
     for (const path of ["/fr", "/fr/show", "/fr/company", "/fr/artists"]) {
       const head = pageSEO(path, "Title", "Description");
       expect(head.links[0].href).toBe(`https://luizagabrothers.com${path}`);
-      expect(head.links.find(link => link.hreflang === "fr")?.href).toBe(`https://luizagabrothers.com${path}`);
+      expect(head.links.find((link) => link.hreflang === "fr")?.href).toBe(
+        `https://luizagabrothers.com${path}`,
+      );
     }
   });
 });
 
 describe("French artist biographies", () => {
-  test("Sofía and Heber show the supplied French biography", () => {
-    const bio = artistBiographiesFr["sofia-heber"];
+  test("Heber shows the supplied French biography", () => {
+    const bio = artistBiographiesFr["heber-mallorquin"];
     expect(bio[0]).toContain("Los Bombos Supay");
     expect(bio[1]).toContain("Buenos Ayres Wine");
     expect(bio[2]).toContain("Pelando Variación");
     expect(bio[3]).toContain("Marcos Ayala");
     expect(bio[4]).toContain("Théâtre Mariinsky");
     expect(bio[5]).toContain("Michelangelo Tango");
-    expect(bio.some(p => p.includes("In 2013") || p.includes("She has a"))).toBe(false);
+    expect(bio.some((p) => p.includes("In 2013") || p.includes("She has a"))).toBe(false);
+  });
+
+  test("Sofía shows the supplied French biography", () => {
+    const bio = artistBiographiesFr["sofia-orlando"];
+    expect(bio[0]).toContain("Teatro Colón");
+    expect(bio[1]).toContain("Buenos Ayres Wine");
+    expect(bio[2]).toContain("Pelando Variación");
+    expect(bio[3]).toContain("Marcos Ayala");
+    expect(bio[4]).toContain("Théâtre Mariinsky");
+    expect(bio[5]).toContain("Michelangelo Tango");
   });
 });
