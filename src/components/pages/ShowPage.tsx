@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { images } from "@/data/images";
 import { characters, credits } from "@/data/show";
 import { showCopyEs, showCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
+import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 const showLogoAsset = images["la-muerte-del-angel-137"];
 
 export function ShowPage({ lang = "en" }: { lang?: Lang }) {
@@ -56,6 +57,19 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
             </figcaption>
           </figure>
         </motion.div>
+      </section>
+
+      <section className="section-y px-site bg-background surface-1">
+        <div className="max-w-xs md:max-w-sm mx-auto">
+          <img
+            width={1448}
+            height={1086}
+            loading="lazy"
+            src={showPoster}
+            alt="Tango — La Muerte del Ángel"
+            className="w-full h-auto"
+          />
+        </div>
       </section>
 
       {copy && (

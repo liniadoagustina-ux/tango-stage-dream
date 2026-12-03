@@ -1,22 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
-import { useReducedMotion } from "framer-motion";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { artists, featuredSlugs } from "@/data/artists";
 import { images } from "@/data/images";
 import { homeCopy, footerCopy, type Lang } from "@/lib/i18n";
+import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 const stageTango = images["stage-tango"].url;
 const stageAerial = images["stage-5"].url;
 const stageTheatre = images["stage-4"].url;
-const showLogoAsset = images["la-muerte-del-angel-137"];
 const pillarImages = [stageTango, stageAerial, stageTheatre];
 const featuredArtists = featuredSlugs.map((slug) => artists.find((a) => a.slug === slug)!);
 
 export function HomePage({ lang }: { lang: Lang }) {
   const copy = homeCopy[lang];
-  const reducedMotion = useReducedMotion();
   return (
     <>
       <Hero lang={lang} />
@@ -62,43 +60,24 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* Show teaser */}
-      <section className="relative pb-[72px] md:pb-[120px] bg-background surface-3">
-        <figure className="relative w-full h-[80vh] min-h-[420px] overflow-hidden">
-          {reducedMotion ? (
+      <section className="section-y px-site bg-background surface-3">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
+          <div className="md:col-span-5">
             <img
-              width={showLogoAsset.width}
-              height={showLogoAsset.height}
+              width={1448}
+              height={1086}
               loading="lazy"
-              src={showLogoAsset.url}
-              alt="La Muerte del Ángel — Luizaga Brothers"
-              className="absolute inset-0 h-full w-full object-cover"
+              src={showPoster}
+              alt="Tango — La Muerte del Ángel"
+              className="w-full h-auto"
             />
-          ) : (
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster={showLogoAsset.url}
-              aria-label="La Muerte del Ángel — Luizaga Brothers"
-              className="absolute inset-0 h-full w-full object-cover"
-            >
-              <source src="/video/la-muerte-del-angel-loop.mp4" type="video/mp4" />
-            </video>
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
-          <figcaption className="absolute inset-x-0 bottom-0 px-site pb-10 md:pb-16">
-            <div className="max-w-7xl mx-auto">
-              <span className="block h-px w-16 bg-primary mb-4" />
-              <h2 className="font-serif text-foreground text-5xl sm:text-6xl md:text-[6rem] text-balance">
-                {copy.showTitle}
-              </h2>
-            </div>
-          </figcaption>
-        </figure>
-        <div className="px-site mt-12 md:mt-16">
-          <div className="max-w-7xl mx-auto">
-            <p className="max-w-xl text-foreground/90">{copy.showText}</p>
+          </div>
+          <div className="md:col-span-7">
+            <span className="block h-px w-16 bg-primary mb-4" />
+            <h2 className="font-serif text-foreground text-4xl sm:text-5xl md:text-6xl text-balance">
+              {copy.showTitle}
+            </h2>
+            <p className="mt-6 max-w-xl text-foreground/90">{copy.showText}</p>
             <Button asChild className="h-auto">
               <Link
                 to={copy.showTo}
