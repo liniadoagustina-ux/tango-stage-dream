@@ -26,7 +26,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
       <section className="relative bg-black">
         <div className="grid grid-cols-1 lg:grid-cols-[45%_55%]">
           <div className="order-2 lg:order-1 px-6 py-10 lg:pl-[160px] lg:pt-[120px] lg:pb-[220px]">
-            <h1 className="font-display uppercase text-primary text-[44px] leading-[1] break-words [hyphens:auto] lg:text-[38px] 2xl:text-[64px]">
+            <h1 className="font-display uppercase text-primary text-[40px] leading-[1.05] lg:text-[36px] 2xl:text-[60px]">
               {copy?.heroTitle ?? "Welcome to the Underworld"}
             </h1>
             <p className="mt-6 text-primary text-xl lg:text-[28px]">
