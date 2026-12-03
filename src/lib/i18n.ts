@@ -178,6 +178,10 @@ export const homeCopy = {
 export const showCopyEs = {
   title: "La Muerte del Ángel",
   line: "En Buenos Aires, la muerte baila al ritmo del tango.",
+  heroTitle: "Bienvenidos al Inframundo",
+  heroTagline: "El mito de Caronte, contado con tango, folklore, danza aérea y banda en vivo.",
+  availabilityLabel: "Disponible para giras",
+  datesCta: "Consultar fechas",
   workHeading: "La Obra",
   work: "Narrada a través del lenguaje expresivo del tango argentino, enriquecido con elementos del folklore y de la danza aérea en straps, aro y arnés, La Muerte del Ángel reimagina el mito de Caronte, el barquero del inframundo, desde la cultura argentina. Una obra de danza teatro que une mito, movimiento y emoción, con orquesta en vivo sobre el escenario.",
   storyHeading: "La Historia",
@@ -676,6 +680,11 @@ export const companyCopyFr = {
 export const showCopyFr = {
   title: "La Muerte del Ángel",
   line: "À Buenos Aires, la mort danse au rythme du tango.",
+  heroTitle: "Bienvenue aux Enfers",
+  heroTagline:
+    "Le mythe de Charon, raconté à travers le tango, le folklore, la danse aérienne et un orchestre en direct.",
+  availabilityLabel: "Disponible en tournée",
+  datesCta: "Demander des dates",
   workHeading: "L'Œuvre",
   work: "Portée par le langage expressif du tango argentin, enrichie d'éléments du folklore et de danse aérienne sur sangles, cerceau et harnais, La Muerte del Ángel réinvente le mythe de Charon, le passeur des enfers, à travers la culture argentine. Une œuvre de danse-théâtre qui unit mythe, mouvement et émotion, avec un orchestre sur scène.",
   storyHeading: "L'Histoire",

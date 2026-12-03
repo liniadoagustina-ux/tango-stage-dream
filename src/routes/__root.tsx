@@ -1,5 +1,12 @@
 import { Button } from "@/components/ui/button";
-import { Outlet, Link, createRootRoute, HeadContent, Scripts, useRouterState } from "@tanstack/react-router";
+import {
+  Outlet,
+  Link,
+  createRootRoute,
+  HeadContent,
+  Scripts,
+  useRouterState,
+} from "@tanstack/react-router";
 import { useEffect } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -15,12 +22,14 @@ function NotFoundComponent() {
         <p className="mt-3 text-sm text-muted-foreground">
           The page you're looking for has left the stage.
         </p>
-        <Button asChild className="h-auto"><Link
-          to="/"
-          className="mt-8 inline-flex px-6 py-3 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] rounded-sm"
-        >
-          Return home
-        </Link></Button>
+        <Button asChild className="h-auto">
+          <Link
+            to="/"
+            className="mt-8 inline-flex px-6 py-3 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] rounded-sm"
+          >
+            Return home
+          </Link>
+        </Button>
       </div>
     </div>
   );
@@ -39,7 +48,10 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -66,15 +78,27 @@ function LanguageRedirect() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => {
     let stored: string | null = null;
-    try { stored = localStorage.getItem(LANG_STORAGE_KEY); } catch { return; }
+    try {
+      stored = localStorage.getItem(LANG_STORAGE_KEY);
+    } catch {
+      return;
+    }
     const current = langFromPath(pathname);
     // An explicit /es or /fr URL always wins and becomes the saved preference.
     if (stored || current !== "en") {
-      try { localStorage.setItem(LANG_STORAGE_KEY, current); } catch { /* storage unavailable */ }
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, current);
+      } catch {
+        /* storage unavailable */
+      }
       return;
     }
     const preferred = preferredLanguage(null, navigator.language ?? "en");
-    try { localStorage.setItem(LANG_STORAGE_KEY, preferred); } catch { /* storage unavailable */ }
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, preferred);
+    } catch {
+      /* storage unavailable */
+    }
     if (preferred !== current) {
       window.location.replace(pathForLang(pathname, preferred));
     }
