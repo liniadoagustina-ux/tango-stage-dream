@@ -1,22 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
-import { useReducedMotion } from "framer-motion";
 import { Hero } from "@/components/Hero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { artists, featuredSlugs } from "@/data/artists";
 import { images } from "@/data/images";
 import { homeCopy, footerCopy, type Lang } from "@/lib/i18n";
+import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 const stageTango = images["stage-tango"].url;
 const stageAerial = images["stage-5"].url;
 const stageTheatre = images["stage-4"].url;
-const showLogoAsset = images["la-muerte-del-angel-137"];
 const pillarImages = [stageTango, stageAerial, stageTheatre];
 const featuredArtists = featuredSlugs.map((slug) => artists.find((a) => a.slug === slug)!);
 
 export function HomePage({ lang }: { lang: Lang }) {
   const copy = homeCopy[lang];
-  const reducedMotion = useReducedMotion();
   return (
     <>
       <Hero lang={lang} />
@@ -64,28 +62,14 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* Show teaser */}
       <section className="relative pb-[72px] md:pb-[120px] bg-background surface-3">
         <figure className="relative w-full h-[80vh] min-h-[420px] overflow-hidden">
-          {reducedMotion ? (
-            <img
-              width={showLogoAsset.width}
-              height={showLogoAsset.height}
-              loading="lazy"
-              src={showLogoAsset.url}
-              alt="La Muerte del Ángel — Luizaga Brothers"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          ) : (
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              poster={showLogoAsset.url}
-              aria-label="La Muerte del Ángel — Luizaga Brothers"
-              className="absolute inset-0 h-full w-full object-cover"
-            >
-              <source src="/video/la-muerte-del-angel-loop.mp4" type="video/mp4" />
-            </video>
-          )}
+          <img
+            width={1448}
+            height={1086}
+            loading="lazy"
+            src={showPoster}
+            alt="Tango — La Muerte del Ángel"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_75%]"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
           <figcaption className="absolute inset-x-0 bottom-0 px-site pb-10 md:pb-16">
             <div className="max-w-7xl mx-auto">
