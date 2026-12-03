@@ -21,7 +21,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
           transition={{ duration: reducedMotion ? 0 : 0.4 }}
           className="relative z-10"
         >
-          <figure className="relative block w-full aspect-[16/9] overflow-hidden shadow-deep ring-1 ring-primary/40">
+          <figure className="relative block w-full aspect-[16/9] overflow-hidden">
             {reducedMotion ? (
               <img
                 src={showLogoAsset.url}
@@ -59,7 +59,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
       </section>
 
       {copy && (
-        <section className="py-12 md:py-20 px-6 bg-background surface-2">
+        <section className="section-y px-site bg-background surface-2">
           <div className="max-w-4xl mx-auto">
             <SectionHeading>{copy.workHeading}</SectionHeading>
             <p className="text-base md:text-lg text-foreground/90 leading-relaxed">{copy.work}</p>
@@ -67,7 +67,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
         </section>
       )}
 
-      <section className="py-12 md:py-20 px-6 bg-background surface-1">
+      <section className="section-y px-site bg-background surface-1">
         <div className="max-w-4xl mx-auto">
           <SectionHeading>{copy?.storyHeading ?? "The Story"}</SectionHeading>
           <div className="space-y-6 text-base md:text-lg text-foreground/90 leading-relaxed">
@@ -95,7 +95,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
         </div>
       </section>
 
-      <section className="py-12 md:py-20 px-6 bg-background surface-2">
+      <section className="section-y px-site bg-background surface-2">
         <div className="max-w-6xl mx-auto">
           <SectionHeading>{copy?.charactersHeading ?? "Characters"}</SectionHeading>
           <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-5 md:gap-x-10 gap-y-8 md:gap-y-12">
@@ -113,21 +113,21 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
         </div>
       </section>
 
-      <section id="trailer" className="py-12 md:py-20 px-6 bg-background surface-3 scroll-mt-24">
+      <section id="trailer" className="section-y px-site bg-background surface-3 scroll-mt-24">
         <div className="max-w-4xl mx-auto">
           <SectionHeading align="center">{copy?.trailerHeading ?? "Watch the Show"}</SectionHeading>
           <Trailer lang={lang} />
         </div>
       </section>
 
-      <section className="py-12 md:py-20 px-6 bg-background surface-1">
+      <section className="section-y px-site bg-background surface-1">
         <div className="max-w-6xl mx-auto">
           <SectionHeading>{copy?.galleryHeading ?? "Gallery"}</SectionHeading>
           <ShowGallery lang={lang} />
         </div>
       </section>
 
-      <section className="px-6 pt-12 pb-14 md:pt-20 md:pb-20 bg-background surface-2">
+      <section className="section-y px-site bg-background surface-2">
         <div className="max-w-4xl mx-auto border-t border-primary/40 pt-8">
           <h2 className="font-serif text-gold text-3xl md:text-4xl mb-6">
             {copy?.creditsHeading ?? "Credits"}

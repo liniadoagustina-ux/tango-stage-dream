@@ -48,7 +48,7 @@ export function ArtistsPage({ lang = "en" }: { lang?: Lang }) {
 
   return (
     <>
-      <section className="pt-16 pb-12 md:pt-24 md:pb-24 px-6">
+      <section className="section-y px-site">
         <div className="max-w-7xl mx-auto">
           <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-4xl">
             {lang === "fr" ? "La Distribution" : lang === "es" ? "El Elenco" : "The Cast"}
@@ -60,7 +60,7 @@ export function ArtistsPage({ lang = "en" }: { lang?: Lang }) {
       {groups.map((group, i) => (
         <section
           key={group.heading}
-          className={`px-6 pt-12 pb-16 md:pt-20 md:pb-32 bg-background ${["surface-1", "surface-2", "surface-3"][i % 3]}`}
+          className={`section-y px-site bg-background ${["surface-1", "surface-2", "surface-3"][i % 3]}`}
         >
           <div className="max-w-7xl mx-auto">
             <h2 className="font-serif text-gold text-4xl md:text-5xl mb-8 md:mb-12">

@@ -32,6 +32,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-primary-hover: var(--primary-hover);
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.4;
 }
 
 :root {
@@ -39,7 +42,7 @@
 
   /* Theatrical noir palette */
   --background: oklch(0.22 0.002 40);
-  --foreground: oklch(0.92 0.03 85);
+  --foreground: #e8e2d6;
 
   /* Section surfaces — three dark-gray moments sections alternate through, close enough that the shift reads as a gentle shade change rather than a hard cut */
   --surface-1: oklch(0.18 0.002 40);
@@ -51,7 +54,8 @@
   --popover-foreground: oklch(0.92 0.03 85);
 
   /* Brand gold — refined metallic stage gold, not bright yellow */
-  --primary: oklch(0.78 0.115 85);
+  --primary: #d4af37;
+  --primary-hover: color-mix(in oklab, #d4af37 90%, black);
   --primary-foreground: oklch(0.16 0.02 60);
   --primary-glow: oklch(0.88 0.13 92);
 
@@ -68,7 +72,7 @@
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.28 0.03 70);
   --input: oklch(0.22 0.02 20);
-  --ring: oklch(0.78 0.115 85);
+  --ring: #d4af37;
 
   --gradient-curtain: radial-gradient(
     ellipse at top,
@@ -76,19 +80,14 @@
     oklch(0.12 0.02 40) 45%,
     oklch(0.09 0.005 20) 85%
   );
-  --gradient-red: linear-gradient(
-    135deg,
-    oklch(0.62 0.1 78) 0%,
-    var(--primary) 45%,
-    var(--primary-glow) 100%
-  );
-  --shadow-red: 0 20px 60px -18px oklch(0.78 0.12 85 / 0.45);
-  --shadow-deep: 0 30px 80px -20px oklch(0 0 0 / 0.7);
+  --gradient-red: var(--primary);
+  --shadow-red: none;
+  --shadow-deep: none;
 }
 
 .dark {
   --background: oklch(0.22 0.002 40);
-  --foreground: oklch(0.92 0.03 85);
+  --foreground: #e8e2d6;
 }
 
 @layer base {
@@ -104,7 +103,9 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 400;
+    font-size: 1.125rem;
+    line-height: 1.6;
     letter-spacing: 0;
     -webkit-font-smoothing: antialiased;
   }
@@ -137,7 +138,23 @@
     background: var(--gradient-curtain);
   }
   .bg-gradient-red {
-    background: var(--gradient-red);
+    background: var(--primary);
+    transition: background-color 200ms ease;
+  }
+  .bg-gradient-red:hover {
+    background: var(--primary-hover);
+  }
+  .section-y {
+    padding-block: 72px;
+  }
+  @media (min-width: 768px) {
+    .section-y { padding-block: 120px; }
+  }
+  .px-site {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .px-site { padding-inline: 2.5rem; }
   }
   .shadow-red {
     box-shadow: var(--shadow-red);
@@ -160,7 +177,7 @@
     pointer-events: none;
   }
   .tracking-luxe {
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
   }
   .surface-1 {
     --background: var(--surface-1);
@@ -188,6 +205,8 @@
 @layer base {
   button, a[class*="inline-flex"] { font-size: 0.875rem; letter-spacing: 0.1em; }
   h1, h2, h3, h4, h5 { color: var(--foreground); }
+  h1, h2 { font-weight: 600; line-height: 1; }
+  .uppercase { letter-spacing: 0.12em; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0s !important; scroll-behavior: auto !important; }

@@ -10,7 +10,7 @@ export function Trailer({ lang = "en" }: { lang?: Lang }) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="group relative w-full overflow-hidden rounded-sm border border-border/60 bg-card shadow-deep aspect-video max-w-4xl mx-auto">
+    <div className="group relative w-full overflow-hidden bg-card aspect-video max-w-4xl mx-auto">
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
@@ -41,7 +41,7 @@ export function Trailer({ lang = "en" }: { lang?: Lang }) {
 
           {/* Play button */}
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="relative flex h-20 w-20 md:h-24 md:w-24 items-center justify-center rounded-full bg-gradient-red shadow-red">
+            <span className="relative flex h-20 w-20 md:h-24 md:w-24 items-center justify-center rounded-full bg-gradient-red">
               <svg
                 viewBox="0 0 24 24"
                 fill="currentColor"

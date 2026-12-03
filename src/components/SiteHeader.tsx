@@ -40,7 +40,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border/60 py-3">
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-site flex items-center justify-between gap-8">
         <Link to={lang === "fr" ? "/fr" : lang === "es" ? "/es" : "/"} className="flex items-center gap-3 group">
           <img
             src={logo.url} width={logo.width} height={logo.height}
@@ -79,7 +79,7 @@ export function SiteHeader() {
           <Button asChild className="h-auto">
           <a
             href="mailto:luizagabros@gmail.com"
-            className="inline-flex items-center justify-center px-5 py-2.5 text-sm uppercase tracking-[0.1em] font-medium bg-gradient-red text-primary-foreground rounded-sm shadow-red hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center px-5 py-2.5 text-sm uppercase tracking-[0.1em] font-medium bg-gradient-red text-primary-foreground rounded-sm"
           >
             {bookingLabel[lang]}
           </a></Button>

@@ -68,10 +68,13 @@ function LanguageRedirect() {
     let stored: string | null = null;
     try { stored = localStorage.getItem(LANG_STORAGE_KEY); } catch { return; }
     const current = langFromPath(pathname);
-    const preferred = preferredLanguage(stored, navigator.language ?? "en");
-    if (!stored) {
-      try { localStorage.setItem(LANG_STORAGE_KEY, preferred); } catch { /* storage unavailable */ }
+    // An explicit /es or /fr URL always wins and becomes the saved preference.
+    if (stored || current !== "en") {
+      try { localStorage.setItem(LANG_STORAGE_KEY, current); } catch { /* storage unavailable */ }
+      return;
     }
+    const preferred = preferredLanguage(null, navigator.language ?? "en");
+    try { localStorage.setItem(LANG_STORAGE_KEY, preferred); } catch { /* storage unavailable */ }
     if (preferred !== current) {
       window.location.replace(pathForLang(pathname, preferred));
     }
