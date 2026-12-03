@@ -1,26 +1,32 @@
 import { Trailer } from "@/components/Trailer";
 import { ShowGallery } from "@/components/ShowGallery";
 import { SectionHeading } from "@/components/SectionHeading";
+import { useReducedMotion } from "framer-motion";
+import { images } from "@/data/images";
 import { characters, credits } from "@/data/show";
 import { showCopyEs, showCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 
+const showLogoAsset = images["la-muerte-del-angel-137"];
+
 const heroParagraphsEn = [
   "Buenos Aires, the 1980s. Amanda and Gabino have a passionate love until Charon, the mythical ferryman of the dead, enters the world of the living to claim Amanda's soul.",
   "As Gabino struggles with her absence, the community gathers around him. Music gives voice to his sorrow, while Nocturna, a spiritual medium, helps him reach Amanda's spirit.",
+  "Through memory, desire and the embrace of tango, their story explores the fragile boundary between love, loss and the afterlife.",
 ];
 
 export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const copy = lang === "fr" ? showCopyFr : lang === "es" ? showCopyEs : undefined;
   const pageCharacters = copy?.characters ?? characters;
   const pageCredits = copy?.credits ?? credits;
-  const heroParagraphs = copy?.story.slice(0, 2) ?? heroParagraphsEn;
+  const heroParagraphs = copy?.story ?? heroParagraphsEn;
+  const reducedMotion = useReducedMotion();
   return (
     <>
       <section className="relative bg-black">
         <div className="grid grid-cols-1 lg:grid-cols-[45%_55%]">
           <div className="order-2 lg:order-1 px-6 py-10 lg:pl-[160px] lg:pt-[120px] lg:pb-[220px]">
-            <h1 className="font-cinzel uppercase text-primary text-[44px] leading-[1] break-words [hyphens:auto] lg:text-[38px] 2xl:text-[64px]">
+            <h1 className="font-display uppercase text-primary text-[44px] leading-[1] break-words [hyphens:auto] lg:text-[38px] 2xl:text-[64px]">
               {copy?.heroTitle ?? "Welcome to the Underworld"}
             </h1>
             <p className="mt-6 text-primary text-xl lg:text-[28px]">
@@ -33,15 +39,29 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
               ))}
             </div>
           </div>
-          <div className="order-1 lg:order-2">
-            <img
-              src={showPoster}
-              width={1448}
-              height={1086}
-              alt="Tango — La Muerte del Ángel"
-              fetchPriority="high"
-              className="block w-full h-auto"
-            />
+          <div className="order-1 lg:order-2 relative aspect-[4/3] lg:aspect-auto overflow-hidden">
+            {reducedMotion ? (
+              <img
+                src={showLogoAsset.url}
+                width={showLogoAsset.width}
+                height={showLogoAsset.height}
+                alt="La Muerte del Ángel — Luizaga Brothers"
+                fetchPriority="high"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                poster={showLogoAsset.url}
+                aria-label="La Muerte del Ángel — Luizaga Brothers"
+                className="absolute inset-0 h-full w-full object-cover"
+              >
+                <source src="/video/la-muerte-del-angel-loop.mp4" type="video/mp4" />
+              </video>
+            )}
           </div>
         </div>
 
@@ -57,7 +77,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
               className="h-[90px] w-[90px] md:h-[150px] md:w-[150px] object-contain flex-shrink-0"
             />
             <div className="min-w-0">
-              <p className="font-cinzel uppercase text-primary text-base sm:text-lg md:text-2xl leading-tight">
+              <p className="font-display uppercase text-primary text-base sm:text-lg md:text-2xl leading-tight">
                 La Muerte del Ángel
               </p>
               <span className="mt-2 inline-block bg-amber-400 text-black text-xs uppercase tracking-wide px-3 py-1 rounded-sm">
@@ -84,34 +104,6 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
       )}
 
       <section className="section-y px-site bg-background surface-1">
-        <div className="max-w-4xl mx-auto">
-          <SectionHeading>{copy?.storyHeading ?? "The Story"}</SectionHeading>
-          <div className="space-y-6 text-base md:text-lg text-foreground/90 leading-relaxed">
-            {copy ? (
-              copy.story.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
-            ) : (
-              <>
-                <p>
-                  Buenos Aires, the 1980s. Amanda and Gabino have a passionate love until Charon,
-                  the mythical ferryman of the dead, enters the world of the living to claim
-                  Amanda's soul.
-                </p>
-                <p>
-                  As Gabino struggles with her absence, the community gathers around him. Music
-                  gives voice to his sorrow, while Nocturna, a spiritual medium, helps him reach
-                  Amanda's spirit.
-                </p>
-                <p>
-                  Through memory, desire and the embrace of tango, their story explores the fragile
-                  boundary between love, loss and the afterlife.
-                </p>
-              </>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-y px-site bg-background surface-2">
         <div className="max-w-6xl mx-auto">
           <SectionHeading>{copy?.charactersHeading ?? "Characters"}</SectionHeading>
           <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-5 md:gap-x-10 gap-y-8 md:gap-y-12">
