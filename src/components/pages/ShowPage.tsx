@@ -4,7 +4,7 @@ import { ShowGallery } from "@/components/ShowGallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { useReducedMotion } from "framer-motion";
 import { images } from "@/data/images";
-import { characters, credits } from "@/data/show";
+import { credits } from "@/data/show";
 import { showCopyEs, showCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 
@@ -26,7 +26,6 @@ const block2CaptionEn =
 
 export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const copy = lang === "fr" ? showCopyFr : lang === "es" ? showCopyEs : undefined;
-  const pageCharacters = copy?.characters ?? characters;
   const pageCredits = copy?.credits ?? credits;
   const heroParagraphs = copy?.story ?? heroParagraphsEn;
   const reducedMotion = useReducedMotion();
@@ -138,24 +137,6 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
       </section>
 
       <section className="section-y px-site bg-background surface-1">
-        <div className="max-w-6xl mx-auto">
-          <SectionHeading>{copy?.charactersHeading ?? "Characters"}</SectionHeading>
-          <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-5 md:gap-x-10 gap-y-8 md:gap-y-12">
-            {pageCharacters.map((character) => (
-              <div key={character.name} className="border-t border-primary/40 pt-5 min-w-0">
-                <dt className="font-serif text-2xl md:text-3xl leading-tight text-foreground">
-                  {character.name}
-                </dt>
-                <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {character.performer}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="section-y px-site bg-background surface-2">
         <div className="max-w-6xl mx-auto">
           <SectionHeading>{copy?.galleryHeading ?? "Gallery"}</SectionHeading>
           <ShowGallery lang={lang} />
