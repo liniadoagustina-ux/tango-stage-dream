@@ -1,37 +1,26 @@
 import { images } from "@/data/images";
-import arielPonceA from "@/assets/webp/ariel-ponce.webp.asset.json";
-import edgarA from "@/assets/webp/edgar.webp.asset.json";
-const edgar = edgarA.url;
-import leonardoA from "@/assets/webp/leonardo-new.webp.asset.json";
-import maiaA from "@/assets/webp/maia-roldan-new.webp.asset.json";
-import luizaA from "@/assets/webp/luiza-anastasio-new.webp.asset.json";
-const luiza = luizaA.url;
-import camilaEzequielA from "@/assets/webp/camila-ezequiel-new.webp.asset.json";
-import patricioA from "@/assets/webp/patricio-cotella-new.webp.asset.json";
-const patricio = patricioA.url;
-import evangelinaNelsonA from "@/assets/webp/evangelina-nelson-new.webp.asset.json";
-import fabrizioFedericaA from "@/assets/webp/fabrizio-federica-new.webp.asset.json";
-import sofiaHeberA from "@/assets/webp/sofia-heber-new.webp.asset.json";
-import soledadMangiaA from "@/assets/webp/soledad-mangia-new.webp.asset.json";
-import matiasRubinoA from "@/assets/webp/matias-rubino-new.webp.asset.json";
-const matiasRubino = matiasRubinoA.url;
-import sergioMilmanA from "@/assets/webp/sergio-milman-new.webp.asset.json";
-const sergioMilman = sergioMilmanA.url;
-import robertoMinondiA from "@/assets/webp/roberto-minondi-new.webp.asset.json";
-const robertoMinondi = robertoMinondiA.url;
-import francoZilocchiA from "@/assets/webp/franco-zilocchi-new.webp.asset.json";
-const francoZilocchi = francoZilocchiA.url;
-import luciaOhyamaA from "@/assets/webp/lucia-ohyama-new.webp.asset.json";
-const luciaOhyama = luciaOhyamaA.url;
-const leonardo = leonardoA.url;
-const maia = maiaA.url;
-const camilaEzequiel = camilaEzequielA.url;
-const evangelinaNelson = evangelinaNelsonA.url;
-const fabrizioFederica = fabrizioFedericaA.url;
-const sofiaHeber = sofiaHeberA.url;
-const soledadMangia = soledadMangiaA.url;
+import p_federica_tobares from "@/assets/webp/federica-tobares-portrait.webp.asset.json";
+import p_francisco_munoz from "@/assets/webp/francisco-munoz-portrait.webp.asset.json";
+import p_sofia_orlando from "@/assets/webp/sofia-orlando-portrait.webp.asset.json";
 
-const arielPonce = arielPonceA.url;
+// 2026 studio photoshoot — replaces the images above where a new photo exists.
+import leonardo2026 from "@/assets/cast-2026/leonardo-luizaga.jpg";
+import edgar2026 from "@/assets/cast-2026/edgar-luizaga.jpg";
+import maiaRoldan2026 from "@/assets/cast-2026/maia-roldan.jpg";
+import camilaAlegre2026 from "@/assets/cast-2026/camila-alegre.jpg";
+import ezequielLopez2026 from "@/assets/cast-2026/ezequiel-lopez.jpg";
+import evangelinaMartinez2026 from "@/assets/cast-2026/evangelina-martinez.jpg";
+import nelsonLeiva2026 from "@/assets/cast-2026/nelson-leiva.jpg";
+import soledadMangia2026 from "@/assets/cast-2026/soledad-mangia.jpg";
+import heberMallorquin2026 from "@/assets/cast-2026/heber-mallorquin.jpg";
+import matiasRubino2026 from "@/assets/cast-2026/matias-rubino.jpg";
+import robertoMinondi2026 from "@/assets/cast-2026/roberto-minondi.jpg";
+import sergioMilman2026 from "@/assets/cast-2026/sergio-milman.jpg";
+import luizaAnastasio2026 from "@/assets/cast-2026/luiza-anastasio.jpg";
+import patricioCotella2026 from "@/assets/cast-2026/patricio-cotella.png";
+import francoZilocchi2026 from "@/assets/cast-2026/franco-zilocchi.jpg";
+import arielPonce2026 from "@/assets/cast-2026/ariel-ponce.jpg";
+import luciaOhyama2026 from "@/assets/cast-2026/lucia-ohyama.jpg";
 
 export type Artist = {
   slug: string;
@@ -42,6 +31,7 @@ export type Artist = {
   image: string;
   imageWidth?: number;
   imageHeight?: number;
+  portraits?: string[];
   poetic: string;
   bio: string[];
 };
@@ -53,7 +43,7 @@ export const artists: Artist[] = [
     role: "Co-Founder, Artistic Director",
     discipline: "Tango, Choreography, Direction",
     character: "Gabino",
-    image: leonardo,
+    image: leonardo2026,
     poetic:
       "He carries the silence of the bandoneón in his bones — a dancer of intensity who turns embrace into architecture.",
     bio: [
@@ -68,7 +58,7 @@ export const artists: Artist[] = [
     role: "Co-Founder, Artistic Director",
     discipline: "Tango, Aerial Performance, Direction",
     character: "Charon",
-    image: edgar,
+    image: edgar2026,
     poetic:
       "Half dancer, half flight. He invented a vocabulary where the embrace lifts off the ground.",
     bio: [
@@ -78,76 +68,13 @@ export const artists: Artist[] = [
     ],
   },
   {
-    slug: "camila-ezequiel",
-    name: "Camila Alegre & Ezequiel López",
-    role: "Principal Dancers",
-    discipline: "Tango Escenario, World Champions",
-    character: "Co-choreographers",
-    image: camilaEzequiel,
-    poetic:
-      "World Champions of Tango Escenario — a couple who write entire stories in a single embrace.",
-    bio: [
-      "World Champions of Tango Escenario. Judges of the World and European Tango Championships. Members of Tango Legends, Tanguera, Tango Fire, Break the Tango and Tango After Dark (Peacock Theatre, London).",
-      "Featured in Buenos Aires' most prestigious tango houses — Café de los Angelitos, Tango Porteño, Piazzolla Tango — and in the film Un Tango Más alongside María Nieves and Carlos Copes.",
-      "Choreographic team of the Luizaga Brothers production La Muerte del Ángel.",
-    ],
-  },
-  {
-    slug: "evangelina-nelson",
-    name: "Evangelina Martínez & Nelson Leiva",
-    role: "Principal Dancers",
-    discipline: "Tango, Folklore",
-    character: "Griseta & Osvaldo",
-    image: evangelinaNelson,
-    poetic:
-      "World Vice-Champions whose dance bridges the dust of the pampas with the velvet of the theatre.",
-    bio: [
-      "World Vice-Champions in Tango Escenario, internationally recognised for their artistry and stage presence. Their work bridges traditional Argentine tango with contemporary and folkloric influences.",
-      "Featured in Michelangelo Tango Show, Madero Tango Iguazú, El Viejo Almacén, Tango Dynasty and Tango 01. International touring with Malevo and CRXCE Ballet.",
-      "Invited in 2025 by the Luizaga Brothers to join their new stage production.",
-    ],
-  },
-  {
-    slug: "fabrizio-federica",
-    name: "Fabrizio Muñoz & Federica Tobares",
-    role: "Principal Dancers",
-    discipline: "Tango Escenario",
-    image: fabrizioFederica,
-    poetic:
-      "A new generation of tango — refinement, versatility and a presence that belongs to the international stage.",
-    bio: [
-      "A distinguished Argentine tango couple representing a new generation of artists who bring refinement, versatility, and a compelling stage presence to the international tango scene. Based in Buenos Aires, their partnership is defined by a seamless fusion of technical precision, musical sensitivity, and emotional depth.",
-      "With a strong foundation across multiple disciplines, both artists have trained extensively in Argentine tango, classical ballet, contemporary dance, jazz, and folklore. Their shared formation under renowned tango masters Vanesa Villalba and Facundo Piñero has shaped a sophisticated and dynamic style, rooted in tradition yet designed for the demands of contemporary stage performance.",
-      "They have performed in some of Buenos Aires' most prestigious tango venues, including Rojo Tango Show at the Faena Hotel, Café de los Angelitos, and Señor Tango, where they have been featured in high-level productions for international audiences. These experiences have refined their stagecraft and strengthened their ability to connect with diverse audiences through powerful and nuanced performances.",
-      "Individually, their careers span major productions and multidisciplinary projects. Federica has performed in acclaimed shows such as El Show Debe Continuar, directed by Hernán Piquín, as well as in large-scale productions including Servian El Circo and Circo Rodas. Her background as a dancer, actress, and model contributes to a strong theatrical presence and versatility on stage. Fabrizio has distinguished himself within the competitive tango circuit, reaching the semi-finals of the Buenos Aires Tango World Championship in 2025, demonstrating both technical excellence and artistic maturity. Both were chosen by Luizaga Brothers to be part of the tango spectacle La Muerte del Ángel.",
-      "Together, they embody a refined and contemporary vision of tango escénico, combining elegance, strength, and expressive clarity. Their partnership is marked by precision, connection, and a shared artistic identity that elevates each performance into a compelling narrative experience.",
-    ],
-  },
-  {
-    slug: "sofia-heber",
-    name: "Sofía Orlando & Heber Mallorquín",
-    role: "Principal Dancers",
-    discipline: "Tango, Folklore",
-    image: sofiaHeber,
-    poetic:
-      "Classical line meets the dust of the Malambo — a couple who carry tradition into every stage they touch.",
-    bio: [
-      "Their artistic foundation is rooted in strong technical training. Sofía mastered her classical technique through ballet studies at the prestigious Teatro Colón, and Heber trained in traditional folk dances and Malambo, performing as a member of the Malambo fantasy group Los Bombos Supay — enriching the couple's aesthetic with a refined sense of line, control, and musicality.",
-      "In 2013, they were selected as the leading couple for Buenos Ayres Wine in South Korea, an experience that led them to reside abroad for a year, sharing the essence of Argentine tango with new audiences. In 2014, they joined the prestigious production El Sonido de mi Tierra, directed by Luis Pereyra, touring Europe for five months and further consolidating their international presence.",
-      "Their technical excellence and artistic maturity earned them recognition as finalists in the renowned Pelando Variación competition (2017–2018), where they achieved 3rd and 2nd place, affirming their position among the most distinguished tango couples of their generation.",
-      "In 2019, they joined the company of Marcos Ayala, performing in high-level productions and completing two consecutive seasons aboard the cruise ships Silja Symphony and Serenade. They subsequently toured internationally across the Baltic countries, Russia, and China, expanding their global reach.",
-      "Throughout their career, they have performed in countries including Russia, Germany, Austria, Switzerland, Sweden, the Czech Republic, the Netherlands, Finland, and Qatar. Their performances have graced prestigious venues such as the Mariinsky Theatre in St Petersburg and the Coliseo Theatre in Buenos Aires.",
-      "Since 2023, they have been part of the renowned dinner show Michelangelo Tango, continuing a career defined by elegance, passion, and an unwavering commitment to their art. Most recently, they have been invited by the Luizaga Brothers to join their new production, further affirming their standing on the international stage.",
-    ],
-  },
-  {
     slug: "maia-roldan",
     name: "Maia Roldán",
     role: "Dancer, Choreographer",
     discipline: "Contemporary, Musical Theatre, Tango",
-    image: maia,
-    poetic:
-      "A versatile body that speaks tango, theatre and contemporary in the same breath.",
+    character: "Amanda",
+    image: maiaRoldan2026,
+    poetic: "A versatile body that speaks tango, theatre and contemporary in the same breath.",
     bio: [
       "Argentine dancer and choreographer, widely recognised for her versatility and strong presence across musical theatre, television, and international productions. She has received numerous awards and scholarships throughout her career, including a scholarship to the Summer Dance Intensive at Point Park University (Pittsburgh, USA), awarded by Gustavo Zajac, and further training through Fundación Julio Bocca in Buenos Aires.",
       "She also continued her studies in New York at Broadway Dance Center under the International Student Visa Program, training with renowned choreographer Ashley Dawson. In ballroom dance, she achieved First Prize at the World Promotions Sheraton competition (2011–2012) alongside Alexis Mariani. In 2018, she was awarded a Premios Hugo for Best Children's Choreography for Aladín... será genial, co-created with Rosario Asencio.",
@@ -158,11 +85,70 @@ export const artists: Artist[] = [
     ],
   },
   {
+    slug: "camila-alegre",
+    name: "Camila Alegre",
+    role: "Principal Dancer",
+    discipline: "Tango Escenario, World Champion",
+    character: "Co-Choreographer",
+    image: camilaAlegre2026,
+    poetic: "World Champion of Tango Escenario — she writes entire stories in a single embrace.",
+    bio: [
+      "World Champion of Tango Escenario. Judge of the World and European Tango Championships, alongside her partner Ezequiel López. Member of Tango Legends, Tanguera, Tango Fire, Break the Tango and Tango After Dark (Peacock Theatre, London).",
+      "Featured in Buenos Aires' most prestigious tango houses — Café de los Angelitos, Tango Porteño, Piazzolla Tango — and in the film Un Tango Más alongside María Nieves and Carlos Copes.",
+      "Part of the choreographic team of the Luizaga Brothers production La Muerte del Ángel.",
+    ],
+  },
+  {
+    slug: "ezequiel-lopez",
+    name: "Ezequiel López",
+    role: "Principal Dancer",
+    discipline: "Tango Escenario, World Champion",
+    character: "Co-Choreographer",
+    image: ezequielLopez2026,
+    poetic: "World Champion of Tango Escenario — he writes entire stories in a single embrace.",
+    bio: [
+      "World Champion of Tango Escenario. Judge of the World and European Tango Championships, alongside his partner Camila Alegre. Member of Tango Legends, Tanguera, Tango Fire, Break the Tango and Tango After Dark (Peacock Theatre, London).",
+      "Featured in Buenos Aires' most prestigious tango houses — Café de los Angelitos, Tango Porteño, Piazzolla Tango — and in the film Un Tango Más alongside María Nieves and Carlos Copes.",
+      "Part of the choreographic team of the Luizaga Brothers production La Muerte del Ángel.",
+    ],
+  },
+  {
+    slug: "evangelina-martinez",
+    name: "Evangelina Martínez",
+    role: "Principal Dancer",
+    discipline: "Tango, Folklore",
+    character: "Griseta",
+    image: evangelinaMartinez2026,
+    poetic:
+      "World Vice-Champion whose dance bridges the dust of the pampas with the velvet of the theatre.",
+    bio: [
+      "World Vice-Champion in Tango Escenario, internationally recognised for her artistry and stage presence, dancing alongside her partner Nelson Leiva. Their work bridges traditional Argentine tango with contemporary and folkloric influences.",
+      "Featured in Michelangelo Tango Show, Madero Tango Iguazú, El Viejo Almacén, Tango Dynasty and Tango 01. International touring with Malevo and CRXCE Ballet.",
+      "Invited in 2025 by the Luizaga Brothers to join their new stage production.",
+    ],
+  },
+  {
+    slug: "nelson-leiva",
+    name: "Nelson Leiva",
+    role: "Principal Dancer",
+    discipline: "Tango, Folklore",
+    character: "Osvaldo",
+    image: nelsonLeiva2026,
+    poetic:
+      "World Vice-Champion whose dance bridges the dust of the pampas with the velvet of the theatre.",
+    bio: [
+      "World Vice-Champion in Tango Escenario, internationally recognised for his artistry and stage presence, dancing alongside his partner Evangelina Martínez. Their work bridges traditional Argentine tango with contemporary and folkloric influences.",
+      "Featured in Michelangelo Tango Show, Madero Tango Iguazú, El Viejo Almacén, Tango Dynasty and Tango 01. International touring with Malevo and CRXCE Ballet.",
+      "Invited in 2025 by the Luizaga Brothers to join their new stage production.",
+    ],
+  },
+  {
     slug: "soledad-mangia",
     name: "Soledad Mangia",
     role: "Dancer, Choreographer",
     discipline: "Folklore, Classical, Contemporary",
-    image: soledadMangia,
+    character: "Nocturna",
+    image: soledadMangia2026,
     poetic:
       "A champion of Cosquín whose body crosses ballet, folklore and the modern stage with the same gravity.",
     bio: [
@@ -175,13 +161,82 @@ export const artists: Artist[] = [
     ],
   },
   {
+    slug: "fabrizio-munoz",
+    name: "Fabrizio Muñoz",
+    role: "Principal Dancer",
+    discipline: "Tango Escenario",
+    character: "El Niño Bien",
+    image: p_francisco_munoz.url,
+    poetic:
+      "A new generation of tango — refinement, versatility and a presence that belongs to the international stage.",
+    bio: [
+      "A distinguished Argentine tango dancer representing a new generation of artists who bring refinement, versatility, and a compelling stage presence to the international tango scene. Based in Buenos Aires, his partnership with Federica Tobares is defined by a seamless fusion of technical precision, musical sensitivity, and emotional depth.",
+      "Trained extensively in Argentine tango, classical ballet, contemporary dance, jazz, and folklore, under renowned tango masters Vanesa Villalba and Facundo Piñero, shaping a sophisticated and dynamic style, rooted in tradition yet designed for the demands of contemporary stage performance.",
+      "He has performed in some of Buenos Aires' most prestigious tango venues, including Rojo Tango Show at the Faena Hotel, Café de los Angelitos, and Señor Tango, in high-level productions for international audiences.",
+      "Fabrizio has distinguished himself within the competitive tango circuit, reaching the semi-finals of the Buenos Aires Tango World Championship in 2025, demonstrating both technical excellence and artistic maturity. He was chosen by Luizaga Brothers to be part of the tango spectacle La Muerte del Ángel.",
+      "Together with Federica, he embodies a refined and contemporary vision of tango escénico, combining elegance, strength, and expressive clarity.",
+    ],
+  },
+  {
+    slug: "federica-tobares",
+    name: "Federica Tobares",
+    role: "Principal Dancer",
+    discipline: "Tango Escenario",
+    character: "Ivone",
+    image: p_federica_tobares.url,
+    poetic:
+      "A new generation of tango — refinement, versatility and a presence that belongs to the international stage.",
+    bio: [
+      "A distinguished Argentine tango dancer representing a new generation of artists who bring refinement, versatility, and a compelling stage presence to the international tango scene. Based in Buenos Aires, her partnership with Fabrizio Muñoz is defined by a seamless fusion of technical precision, musical sensitivity, and emotional depth.",
+      "Trained extensively in Argentine tango, classical ballet, contemporary dance, jazz, and folklore, under renowned tango masters Vanesa Villalba and Facundo Piñero, shaping a sophisticated and dynamic style, rooted in tradition yet designed for the demands of contemporary stage performance.",
+      "She has performed in some of Buenos Aires' most prestigious tango venues, including Rojo Tango Show at the Faena Hotel, Café de los Angelitos, and Señor Tango, in high-level productions for international audiences.",
+      "Federica has performed in acclaimed shows such as El Show Debe Continuar, directed by Hernán Piquín, as well as in large-scale productions including Servian El Circo and Circo Rodas. Her background as a dancer, actress, and model contributes to a strong theatrical presence and versatility on stage. She was chosen by Luizaga Brothers to be part of the tango spectacle La Muerte del Ángel.",
+      "Together with Fabrizio, she embodies a refined and contemporary vision of tango escénico, combining elegance, strength, and expressive clarity.",
+    ],
+  },
+  {
+    slug: "sofia-orlando",
+    name: "Sofía Orlando",
+    role: "Principal Dancer",
+    discipline: "Tango, Folklore",
+    character: "Esthercita",
+    image: p_sofia_orlando.url,
+    poetic:
+      "Classical line meets the dust of the Malambo — she carries tradition into every stage she touches.",
+    bio: [
+      "Sofía mastered her classical technique through ballet studies at the prestigious Teatro Colón, bringing a refined sense of line, control, and musicality to her partnership with Heber Mallorquín.",
+      "In 2013, they were selected as the leading couple for Buenos Ayres Wine in South Korea, an experience that led them to reside abroad for a year, sharing the essence of Argentine tango with new audiences. In 2014, they joined the prestigious production El Sonido de mi Tierra, directed by Luis Pereyra, touring Europe for five months and further consolidating their international presence.",
+      "Their technical excellence and artistic maturity earned them recognition as finalists in the renowned Pelando Variación competition (2017–2018), where they achieved 3rd and 2nd place, affirming their position among the most distinguished tango couples of their generation.",
+      "In 2019, they joined the company of Marcos Ayala, performing in high-level productions and completing two consecutive seasons aboard the cruise ships Silja Symphony and Serenade. They subsequently toured internationally across the Baltic countries, Russia, and China, expanding their global reach.",
+      "Throughout her career, she has performed in countries including Russia, Germany, Austria, Switzerland, Sweden, the Czech Republic, the Netherlands, Finland, and Qatar, in venues such as the Mariinsky Theatre in St Petersburg and the Coliseo Theatre in Buenos Aires.",
+      "Since 2023, she has been part of the renowned dinner show Michelangelo Tango, continuing a career defined by elegance, passion, and an unwavering commitment to her art. Most recently, she has been invited by the Luizaga Brothers to join their new production, further affirming her standing on the international stage.",
+    ],
+  },
+  {
+    slug: "heber-mallorquin",
+    name: "Heber Mallorquín",
+    role: "Principal Dancer",
+    discipline: "Tango, Folklore",
+    character: "Charro",
+    image: heberMallorquin2026,
+    poetic:
+      "Classical line meets the dust of the Malambo — he carries tradition into every stage he touches.",
+    bio: [
+      "Heber trained in traditional folk dances and Malambo, performing as a member of the Malambo fantasy group Los Bombos Supay, bringing a grounded, rhythmic strength to his partnership with Sofía Orlando.",
+      "In 2013, they were selected as the leading couple for Buenos Ayres Wine in South Korea, an experience that led them to reside abroad for a year, sharing the essence of Argentine tango with new audiences. In 2014, they joined the prestigious production El Sonido de mi Tierra, directed by Luis Pereyra, touring Europe for five months and further consolidating their international presence.",
+      "Their technical excellence and artistic maturity earned them recognition as finalists in the renowned Pelando Variación competition (2017–2018), where they achieved 3rd and 2nd place, affirming their position among the most distinguished tango couples of their generation.",
+      "In 2019, they joined the company of Marcos Ayala, performing in high-level productions and completing two consecutive seasons aboard the cruise ships Silja Symphony and Serenade. They subsequently toured internationally across the Baltic countries, Russia, and China, expanding their global reach.",
+      "Throughout his career, he has performed in countries including Russia, Germany, Austria, Switzerland, Sweden, the Czech Republic, the Netherlands, Finland, and Qatar, in venues such as the Mariinsky Theatre in St Petersburg and the Coliseo Theatre in Buenos Aires.",
+      "Since 2023, he has been part of the renowned dinner show Michelangelo Tango, continuing a career defined by elegance, passion, and an unwavering commitment to his art. Most recently, he has been invited by the Luizaga Brothers to join their new production, further affirming his standing on the international stage.",
+    ],
+  },
+  {
     slug: "matias-rubino",
     name: "Matías Rubino",
     role: "Music Director, Bandoneonist",
     discipline: "Tango Orchestra",
-    image: matiasRubino,
-    poetic:
-      "Bandoneon as compass — he draws orchestras toward the contemporary heart of tango.",
+    image: matiasRubino2026,
+    poetic: "Bandoneon as compass — he draws orchestras toward the contemporary heart of tango.",
     bio: [
       "Began his studies at the Conservatorio Superior de Música Manuel de Falla. He later delved into tango under the guidance of maestro Rodolfo Mederos, with whom he studied not only bandoneon but also tango arranging and orchestration. Afterwards, he took lessons with Julio Pane and Carlos Lazzari.",
       "He has performed in several renowned tango venues, including El Viejo Almacén (where he served as musical director), Legendario Buenos Aires, Hotel Faena, Piazzolla Tango, Esquina Carlos Gardel, Esquina Homero Manzi, and Señor Tango. In 2006, he took part in the show El tango y la sombra alongside Noelia Moncada and Esteban Riera, staged at Teatro Maipo.",
@@ -196,7 +251,7 @@ export const artists: Artist[] = [
     name: "Sergio Milman",
     role: "Pianist, Arranger",
     discipline: "Tango, Composition",
-    image: sergioMilman,
+    image: sergioMilman2026,
     poetic:
       "His piano breathes between the bandoneon and the silence — the architecture under every embrace.",
     bio: [
@@ -213,7 +268,7 @@ export const artists: Artist[] = [
     name: "Roberto Minondi",
     role: "Singer",
     discipline: "Tango, Voice",
-    image: robertoMinondi,
+    image: robertoMinondi2026,
     poetic:
       "A voice that holds the elegance of the old guard and the urgency of today — the living spirit of Argentine song.",
     bio: [
@@ -231,7 +286,7 @@ export const artists: Artist[] = [
     name: "Luiza Anastásio",
     role: "Violinist",
     discipline: "Strings, Tango Music",
-    image: luiza,
+    image: luizaAnastasio2026,
     poetic:
       "Her violin is a second voice in the room — sometimes whispering, sometimes setting the air on fire.",
     bio: [
@@ -245,9 +300,8 @@ export const artists: Artist[] = [
     name: "Patricio Cotella",
     role: "Double Bassist",
     discipline: "Tango Orchestra",
-    image: patricio,
-    poetic:
-      "The heartbeat under everything — the slow, dark pulse that lets tango breathe.",
+    image: patricioCotella2026,
+    poetic: "The heartbeat under everything — the slow, dark pulse that lets tango breathe.",
     bio: [
       "Graduate of the Avellaneda School of Popular Music. Member of the Orquesta Escuela de Tango Emilio Balcarce since 2008, where he also serves as Double Bass Professor.",
       "Co-directs Sexteto Tangoxmetro at Teatro Tango Porteño. Member of La Orquesta Romántica Milonguera, the trios and quintets of Hernán Reinaudo, the quartet of pianist Shino Onaga and the trio of guitarist Adam Tully.",
@@ -259,7 +313,7 @@ export const artists: Artist[] = [
     name: "Franco Zilocchi",
     role: "Music Producer, Drummer",
     discipline: "Production, Drums, Composition",
-    image: francoZilocchi,
+    image: francoZilocchi2026,
     poetic:
       "Where acoustic and electronic collide — he sculpts the contemporary pulse of the Luizaga sound.",
     bio: [
@@ -276,9 +330,8 @@ export const artists: Artist[] = [
     name: "Lucía Ohyama",
     role: "Executive Producer",
     discipline: "Production, Curation",
-    image: luciaOhyama,
-    poetic:
-      "The invisible hand behind the scene — turning vision into a living, touring reality.",
+    image: luciaOhyama2026,
+    poetic: "The invisible hand behind the scene — turning vision into a living, touring reality.",
     bio: [
       "Accomplished stage producer with extensive experience in the audiovisual field, specialising in tango and live arts projects. Her work revolves around creative development, comprehensive production management, and the international projection of cultural initiatives, blending traditional elements with contemporary artistic languages.",
       "Trained as a dancer from an early age, Lucía possesses a holistic artistic vision that permeates every phase of production. This background enables her to approach projects with sensitivity to the work itself, the performers, and the scenic construction, seamlessly integrating aesthetic principles with efficient management.",
@@ -290,12 +343,11 @@ export const artists: Artist[] = [
   },
   {
     slug: "ariel-ponce",
-    name: "Jorge Ariel “El Gato” Ponce",
+    name: "Jorge Ariel Ponce",
     role: "Lighting Director & Lighting Designer",
     discipline: "Lighting, Design",
-    image: arielPonce,
-    poetic:
-      "He writes with light — shaping space, atmosphere and emotion on every stage.",
+    image: arielPonce2026,
+    poetic: "He writes with light — shaping space, atmosphere and emotion on every stage.",
     bio: [
       "Born in Buenos Aires, Argentina, on 10 November 1976, Jorge Ariel Ponce is an Argentine Lighting Director and Lighting Designer with a career spanning nearly three decades across theatre, musical theatre, live entertainment, concerts and large-scale productions.",
       "He began his professional career in April 1999, in the iconic theatres of Buenos Aires’ Avenida Corrientes, working alongside renowned producer Don Alejandro Romay. Since then, he has developed an extensive career as Lighting Director, Lighting Designer and Illuminator, contributing to a wide range of theatrical and entertainment productions.",
@@ -303,7 +355,7 @@ export const artists: Artist[] = [
       "His experience also extends to major artists and live events, including Fabiana Cantilo in La Fiesta del Sol, REBORD at Movistar Arena and Lollapalooza Festival, as well as Serendipia in its theatrical and Netflix versions and La Cúpula of Flavio Mendoza on 2026.",
       "Ponce approaches lighting as an essential artistic and dramaturgical language, using light to shape space, atmosphere, rhythm and emotion while integrating seamlessly with direction, performance, music and scenography.",
       "His nearly 30-year career has earned recognition through nominations for the Estrella de Mar Awards, Carlos Awards and ACE Awards, as well as two Hugo Award .",
-      "From the theatres of Avenida Corrientes to major musicals, festivals and arena productions, Ariel “El Gato” Ponce brings to every project a distinctive combination of artistic vision, technical expertise and extensive production experience, making him a versatile creative professional for international theatre and live performance.",
+      "From the theatres of Avenida Corrientes to major musicals, festivals and arena productions, Ariel Ponce brings to every project a distinctive combination of artistic vision, technical expertise and extensive production experience, making him a versatile creative professional for international theatre and live performance.",
     ],
   },
 ];
@@ -313,3 +365,33 @@ for (const artist of artists) {
   artist.imageWidth = image?.width;
   artist.imageHeight = image?.height;
 }
+
+// 2026 studio photoshoot: intrinsic dimensions for the images that bypass images.ts.
+const dims2026: Record<string, string> = {
+  [leonardo2026]: "1600x1066",
+  [edgar2026]: "1600x1066",
+  [maiaRoldan2026]: "1374x1145",
+  [camilaAlegre2026]: "627x650",
+  [ezequielLopez2026]: "620x607",
+  [evangelinaMartinez2026]: "1066x1600",
+  [nelsonLeiva2026]: "1066x1600",
+  [soledadMangia2026]: "1600x1066",
+  [heberMallorquin2026]: "1600x1066",
+  [matiasRubino2026]: "1024x683",
+  [robertoMinondi2026]: "1600x1066",
+  [sergioMilman2026]: "936x1037",
+  [luizaAnastasio2026]: "1066x1600",
+  [patricioCotella2026]: "420x416",
+  [francoZilocchi2026]: "916x1140",
+  [arielPonce2026]: "640x640",
+  [luciaOhyama2026]: "1536x1024",
+};
+for (const artist of artists) {
+  const dims = dims2026[artist.image];
+  if (dims) [artist.imageWidth, artist.imageHeight] = dims.split("x").map(Number);
+}
+
+for (const artist of artists) artist.portraits = [artist.image];
+
+// The four leads shown in the Home page cast strip.
+export const featuredSlugs = ["leonardo-luizaga", "edgar-luizaga", "maia-roldan", "soledad-mangia"];

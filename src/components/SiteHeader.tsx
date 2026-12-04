@@ -29,37 +29,23 @@ function LangSwitch({ pathname, className = "" }: { pathname: string; className?
 
 export function SiteHeader() {
   const reducedMotion = useReducedMotion();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const lang = langFromPath(location.pathname);
   const nav = navItems[lang];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-background/85 backdrop-blur-xl border-b border-border/60 py-3"
-          : "bg-transparent py-5"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between gap-8">
+    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-xl border-b border-border/60 py-3">
+      <div className="max-w-7xl mx-auto px-site flex items-center justify-between gap-8">
         <Link to={lang === "fr" ? "/fr" : lang === "es" ? "/es" : "/"} className="flex items-center gap-3 group">
           <img
             src={logo.url} width={logo.width} height={logo.height}
             alt="Luizaga Brothers"
-            className="h-11 md:h-14 w-auto transition-transform duration-500 group-hover:scale-105"
+            className="h-7 md:h-9 w-auto transition-transform duration-500 group-hover:scale-105"
           />
         </Link>
 
@@ -93,7 +79,7 @@ export function SiteHeader() {
           <Button asChild className="h-auto">
           <a
             href="mailto:luizagabros@gmail.com"
-            className="inline-flex items-center justify-center px-5 py-2.5 text-sm uppercase tracking-[0.1em] font-medium bg-gradient-red text-primary-foreground rounded-sm shadow-red hover:opacity-90 transition-opacity"
+            className="inline-flex items-center justify-center px-5 py-2.5 text-sm uppercase tracking-[0.1em] font-medium bg-gradient-red text-primary-foreground rounded-sm"
           >
             {bookingLabel[lang]}
           </a></Button>
