@@ -182,14 +182,17 @@ export const showCopyEs = {
   heroTagline: "El mito de Caronte, contado con tango, folklore, danza aérea y banda en vivo.",
   availabilityLabel: "Disponible para giras",
   datesCta: "Consultar fechas",
-  workHeading: "La Obra",
-  work: "Narrada a través del lenguaje expresivo del tango argentino, enriquecido con elementos del folklore y de la danza aérea en straps, aro y arnés, La Muerte del Ángel reimagina el mito de Caronte, el barquero del inframundo, desde la cultura argentina. Una obra de danza teatro que une mito, movimiento y emoción, con orquesta en vivo sobre el escenario.",
+  block1Caption: "Acto I — La belleza de la vida",
   storyHeading: "La Historia",
   story: [
     "Buenos Aires, años 80. Amanda y Gabino viven un amor apasionado hasta que Caronte, el mítico barquero de los muertos, llega al mundo de los vivos para reclamar el alma de Amanda.",
     "Mientras Gabino lucha contra su ausencia, la comunidad se reúne a su alrededor. La música le da voz a su dolor, mientras Nocturna, una médium espiritual, lo ayuda a alcanzar el espíritu de Amanda.",
     "A través del recuerdo, el deseo y el abrazo del tango, su historia explora la frontera frágil entre el amor, la pérdida y el más allá.",
   ],
+  proposalHeading: "Un Lenguaje Compartido",
+  proposalText:
+    "Narrada a través del lenguaje expresivo del tango argentino, enriquecido con elementos del folklore y de la danza aérea en straps, aro y arnés, La Muerte del Ángel reimagina el mito de Caronte, el barquero del inframundo, desde la cultura argentina. Una obra de danza teatro que une mito, movimiento y emoción, con orquesta en vivo sobre el escenario.",
+  block2Caption: "Bandoneón, piano, violín, contrabajo, batería y voz: la orquesta en escena.",
   charactersHeading: "Personajes",
   characters: [
     { name: "Gabino", performer: "Leonardo Luizaga" },
@@ -201,7 +204,7 @@ export const showCopyEs = {
     { name: "Ivone y El Niño Bien", performer: "Federica Tobares y Fabrizio Muñoz" },
     { name: "Charro y Esthercita", performer: "Sofía Orlando y Heber Mallorquín" },
   ],
-  trailerHeading: "Mirá el Show",
+  trailerHeading: "Adelanto",
   galleryHeading: "Galería",
   creditsHeading: "Créditos",
   credits: [
@@ -685,14 +688,17 @@ export const showCopyFr = {
     "Le mythe de Charon, raconté à travers le tango, le folklore, la danse aérienne et un orchestre en direct.",
   availabilityLabel: "Disponible en tournée",
   datesCta: "Demander des dates",
-  workHeading: "L'Œuvre",
-  work: "Portée par le langage expressif du tango argentin, enrichie d'éléments du folklore et de danse aérienne sur sangles, cerceau et harnais, La Muerte del Ángel réinvente le mythe de Charon, le passeur des enfers, à travers la culture argentine. Une œuvre de danse-théâtre qui unit mythe, mouvement et émotion, avec un orchestre sur scène.",
+  block1Caption: "Acte I — La beauté de la vie",
   storyHeading: "L'Histoire",
   story: [
     "Buenos Aires, les années 1980. Amanda et Gabino vivent un amour passionné jusqu'à ce que Charon, le mythique passeur des morts, pénètre dans le monde des vivants pour réclamer l'âme d'Amanda.",
     "Alors que Gabino lutte contre son absence, la communauté se rassemble autour de lui. La musique donne une voix à sa douleur, tandis que Nocturna, une médium spirituelle, l'aide à rejoindre l'esprit d'Amanda.",
     "À travers le souvenir, le désir et l'étreinte du tango, leur histoire explore la frontière fragile entre l'amour, la perte et l'au-delà.",
   ],
+  proposalHeading: "Un Langage Partagé",
+  proposalText:
+    "Portée par le langage expressif du tango argentin, enrichie d'éléments du folklore et de danse aérienne sur sangles, cerceau et harnais, La Muerte del Ángel réinvente le mythe de Charon, le passeur des enfers, à travers la culture argentine. Une œuvre de danse-théâtre qui unit mythe, mouvement et émotion, avec un orchestre sur scène.",
+  block2Caption: "Bandonéon, piano, violon, contrebasse, batterie et voix : l'orchestre sur scène.",
   charactersHeading: "Personnages",
   characters: [
     { name: "Gabino", performer: "Leonardo Luizaga" },
@@ -704,7 +710,7 @@ export const showCopyFr = {
     { name: "Ivone et El Niño Bien", performer: "Federica Tobares et Fabrizio Muñoz" },
     { name: "Charro et Esthercita", performer: "Sofía Orlando et Heber Mallorquín" },
   ],
-  trailerHeading: "Voir le Spectacle",
+  trailerHeading: "Aperçu",
   galleryHeading: "Galerie",
   creditsHeading: "Générique",
   credits: [

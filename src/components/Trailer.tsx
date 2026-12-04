@@ -10,7 +10,7 @@ export function Trailer({ lang = "en" }: { lang?: Lang }) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <div className="group relative w-full overflow-hidden bg-card aspect-video max-w-4xl mx-auto">
+    <div className="group relative w-full overflow-hidden rounded-2xl bg-card aspect-video max-w-4xl mx-auto">
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}

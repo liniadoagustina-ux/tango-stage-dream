@@ -50,7 +50,7 @@ export function ArtistsPage({ lang = "en" }: { lang?: Lang }) {
     <>
       <section className="section-y px-site">
         <div className="max-w-7xl mx-auto">
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-4xl">
+          <h1 className="font-serif uppercase text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-4xl">
             {lang === "fr" ? "La Distribution" : lang === "es" ? "El Elenco" : "The Cast"}
           </h1>
           <span className="mt-6 block h-px w-full bg-gold" />
@@ -63,7 +63,7 @@ export function ArtistsPage({ lang = "en" }: { lang?: Lang }) {
           className={`section-y px-site bg-background ${["surface-1", "surface-2", "surface-3"][i % 3]}`}
         >
           <div className="max-w-7xl mx-auto">
-            <h2 className="font-serif text-gold text-4xl md:text-5xl mb-8 md:mb-12">
+            <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-8 md:mb-12">
               {groupHeadings?.[group.heading] ?? group.heading}
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-x-8 md:gap-x-16 gap-y-10 md:gap-y-14">

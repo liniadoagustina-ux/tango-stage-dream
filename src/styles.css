@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --font-sans: "Jost", system-ui, sans-serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
   --color-gold: var(--gold);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -41,26 +41,26 @@
   --radius: 0.25rem;
 
   /* Theatrical noir palette */
-  --background: oklch(0.04 0.002 40);
-  --foreground: #e8e2d6;
+  --background: #000000;
+  --foreground: #f2ede4;
 
   /* Section surfaces — three near-black moments sections alternate through, close enough that the shift reads as a gentle shade change rather than a hard cut */
-  --surface-1: oklch(0.02 0.002 40);
-  --surface-2: oklch(0.04 0.002 40);
+  --surface-1: #000000;
+  --surface-2: #000000;
   --surface-3: oklch(0.08 0.003 40);
   --card: oklch(0.26 0.003 40);
   --card-foreground: oklch(0.92 0.03 85);
   --popover: oklch(0.26 0.003 40);
   --popover-foreground: oklch(0.92 0.03 85);
 
-  /* Brand gold — refined metallic stage gold, not bright yellow */
-  --primary: #d4af37;
-  --primary-hover: color-mix(in oklab, #d4af37 90%, black);
+  /* Brand gold — matches Cirque du Soleil's reference palette */
+  --primary: #d9a85b;
+  --primary-hover: color-mix(in oklab, #d9a85b 90%, black);
   --primary-foreground: oklch(0.16 0.02 60);
   --primary-glow: oklch(0.88 0.13 92);
 
   /* Champagne gold from the logo, used sparingly */
-  --gold: oklch(0.82 0.07 80);
+  --gold: #d9a85b;
 
   --secondary: oklch(0.28 0.005 40);
   --secondary-foreground: oklch(0.92 0.03 85);
@@ -86,8 +86,8 @@
 }
 
 .dark {
-  --background: oklch(0.04 0.002 40);
-  --foreground: #e8e2d6;
+  --background: #000000;
+  --foreground: #f2ede4;
 }
 
 @layer base {
@@ -112,7 +112,7 @@
 
   h1, h2, h3, h4, h5 {
     font-family: var(--font-serif);
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: 0;
   }
 
@@ -205,7 +205,7 @@
 @layer base {
   button, a[class*="inline-flex"] { font-size: 0.875rem; letter-spacing: 0.1em; }
   h1, h2, h3, h4, h5 { color: var(--foreground); }
-  h1, h2 { font-weight: 600; line-height: 1; }
+  h1, h2 { line-height: 1; }
   .uppercase { letter-spacing: 0.12em; }
 }
 @media (prefers-reduced-motion: reduce) {
