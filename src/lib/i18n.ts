@@ -82,6 +82,8 @@ export const heroCopy = {
     primary: "Découvrir le spectacle",
     primaryTo: "/fr/show",
     secondary: "Voir la bande-annonce",
+    pauseVideo: "Mettre la vidéo en pause",
+    playVideo: "Lire la vidéo",
   },
   en: {
     titleA: "Where tango",
@@ -90,6 +92,8 @@ export const heroCopy = {
     primary: "Discover the show",
     primaryTo: "/show",
     secondary: "Watch the trailer",
+    pauseVideo: "Pause video",
+    playVideo: "Play video",
   },
   es: {
     titleA: "Donde el tango",
@@ -98,6 +102,8 @@ export const heroCopy = {
     primary: "Conocé el show",
     primaryTo: "/es/show",
     secondary: "Ver el trailer",
+    pauseVideo: "Pausar video",
+    playVideo: "Reproducir video",
   },
 } as const;
 

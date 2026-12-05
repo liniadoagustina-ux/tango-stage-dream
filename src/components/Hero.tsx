@@ -1,58 +1,75 @@
 import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { heroCopy, type Lang } from "@/lib/i18n";
-import stage1 from "@/assets/hero-crop/stage-1.webp";
-import stage3 from "@/assets/hero-crop/stage-3.webp";
-import stage4 from "@/assets/hero-crop/stage-4.webp";
-import stage5 from "@/assets/hero-crop/stage-5.webp";
-const slides = [
-  { url: stage1, width: 1920, height: 1024 },
-  { url: stage3, width: 1920, height: 1152 },
-  { url: stage5, width: 1920, height: 1024 },
-  { url: stage4, width: 1920, height: 1024 },
-];
 
 export function Hero({ lang = "en" }: { lang?: Lang }) {
   const copy = heroCopy[lang];
   const reducedMotion = useReducedMotion();
-  const [index, setIndex] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % slides.length), 3000);
-    return () => clearInterval(id);
+    const video = videoRef.current;
+    if (!video) return;
+    if (reducedMotion) {
+      video.pause();
+    } else if (video.paused) {
+      video.play().catch(() => {});
+    }
   }, [reducedMotion]);
 
-  return (
-    <section className="relative h-[calc(100vh-4rem)] min-h-[600px] w-full overflow-hidden vignette bg-background">
-      {/* Stage photography backdrop */}
-      <AnimatePresence mode="sync">
-        <motion.img
-          key={index}
-          src={slides[index]?.url}
-          width={slides[index]?.width}
-          height={slides[index]?.height}
-          alt="Luizaga Brothers on stage"
-          fetchPriority="high"
-          initial={reducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: reducedMotion ? 0 : 0.4 }}
-          className="absolute inset-0 h-full w-full object-cover object-top"
-        />
-      </AnimatePresence>
-      <div className="absolute inset-0 bg-gradient-to-b from-background/25 via-background/15 to-background" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,oklch(0.13_0.01_20/0.6)_90%)]" />
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
 
-      <div className="relative z-10 h-full flex flex-col justify-end pb-24 md:pb-32 px-site">
+  return (
+    <section className="w-full bg-background">
+      <div className="relative w-full h-[70vh] md:h-[80vh] overflow-hidden bg-black">
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/videos/hero-poster.jpg"
+          onPlay={() => setIsPlaying(true)}
+          onPause={() => setIsPlaying(false)}
+        >
+          <source media="(max-width: 767px)" src="/videos/hero-mobile.mp4" type="video/mp4" />
+          <source src="/videos/hero-desktop.mp4" type="video/mp4" />
+        </video>
+
+        <button
+          type="button"
+          onClick={togglePlayback}
+          aria-label={isPlaying ? copy.pauseVideo : copy.playVideo}
+          className="absolute bottom-6 right-6 md:bottom-8 md:right-8 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          {isPlaying ? (
+            <Pause className="h-5 w-5" fill="currentColor" />
+          ) : (
+            <Play className="h-5 w-5 translate-x-0.5" fill="currentColor" />
+          )}
+        </button>
+      </div>
+
+      <div className="px-site py-16 md:py-24">
         <div className="max-w-7xl mx-auto w-full">
           <motion.h1
             initial={reducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.4 }}
-            className="font-serif text-5xl md:text-7xl lg:text-[6rem] leading-none text-balance text-foreground text-shadow-dramatic max-w-5xl"
+            className="font-serif text-5xl md:text-7xl lg:text-[6rem] leading-none text-balance text-foreground max-w-5xl"
           >
             {copy.titleA}
             <br />
