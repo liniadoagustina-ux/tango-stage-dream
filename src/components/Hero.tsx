@@ -37,10 +37,12 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover object-center"
+          style={{ transform: "translateZ(0)" }}
           muted
           loop
           playsInline
-          preload="metadata"
+          autoPlay
+          preload="auto"
           poster="/videos/hero-poster.jpg"
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
