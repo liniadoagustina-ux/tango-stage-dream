@@ -1,18 +1,6 @@
 import { images } from "@/data/images";
-import p_federica_tobares from "@/assets/webp/federica-tobares-portrait.webp.asset.json";
-import p_francisco_munoz from "@/assets/webp/francisco-munoz-portrait.webp.asset.json";
-import p_sofia_orlando from "@/assets/webp/sofia-orlando-portrait.webp.asset.json";
 
-// 2026 studio photoshoot — replaces the images above where a new photo exists.
-import leonardo2026 from "@/assets/cast-2026/leonardo-luizaga.jpg";
-import edgar2026 from "@/assets/cast-2026/edgar-luizaga.jpg";
-import maiaRoldan2026 from "@/assets/cast-2026/maia-roldan.jpg";
-import camilaAlegre2026 from "@/assets/cast-2026/camila-alegre.jpg";
-import ezequielLopez2026 from "@/assets/cast-2026/ezequiel-lopez.jpg";
-import evangelinaMartinez2026 from "@/assets/cast-2026/evangelina-martinez.jpg";
-import nelsonLeiva2026 from "@/assets/cast-2026/nelson-leiva.jpg";
-import soledadMangia2026 from "@/assets/cast-2026/soledad-mangia.jpg";
-import heberMallorquin2026 from "@/assets/cast-2026/heber-mallorquin.jpg";
+// Musicians and lighting design keep the 2026 studio photoshoot images.
 import matiasRubino2026 from "@/assets/cast-2026/matias-rubino.jpg";
 import robertoMinondi2026 from "@/assets/cast-2026/roberto-minondi.jpg";
 import sergioMilman2026 from "@/assets/cast-2026/sergio-milman.jpg";
@@ -20,7 +8,21 @@ import luizaAnastasio2026 from "@/assets/cast-2026/luiza-anastasio.jpg";
 import patricioCotella2026 from "@/assets/cast-2026/patricio-cotella.png";
 import francoZilocchi2026 from "@/assets/cast-2026/franco-zilocchi.jpg";
 import arielPonce2026 from "@/assets/cast-2026/ariel-ponce.jpg";
-import luciaOhyama2026 from "@/assets/cast-2026/lucia-ohyama.jpg";
+
+// Cast portraits — square crops with the face at a consistent size and height.
+import leonardoPortrait from "@/assets/cast-portraits/leonardo-luizaga.jpg";
+import edgarPortrait from "@/assets/cast-portraits/edgar-luizaga.jpg";
+import maiaRoldanPortrait from "@/assets/cast-portraits/maia-roldan.jpg";
+import camilaAlegrePortrait from "@/assets/cast-portraits/camila-alegre.jpg";
+import ezequielLopezPortrait from "@/assets/cast-portraits/ezequiel-lopez.jpg";
+import evangelinaMartinezPortrait from "@/assets/cast-portraits/evangelina-martinez.jpg";
+import nelsonLeivaPortrait from "@/assets/cast-portraits/nelson-leiva.jpg";
+import soledadMangiaPortrait from "@/assets/cast-portraits/soledad-mangia.jpg";
+import fabrizioMunozPortrait from "@/assets/cast-portraits/fabrizio-munoz.jpg";
+import federicaTobaresPortrait from "@/assets/cast-portraits/federica-tobares.jpg";
+import sofiaOrlandoPortrait from "@/assets/cast-portraits/sofia-orlando.jpg";
+import heberMallorquinPortrait from "@/assets/cast-portraits/heber-mallorquin.jpg";
+import luciaOhyamaPortrait from "@/assets/cast-portraits/lucia-ohyama.jpg";
 
 export type Artist = {
   slug: string;
@@ -32,6 +34,9 @@ export type Artist = {
   imageWidth?: number;
   imageHeight?: number;
   portraits?: string[];
+  // True for the square cast-portraits crops: face already centered and
+  // consistently sized, so ArtistCard should not re-crop with a custom offset.
+  squarePortrait?: boolean;
   poetic: string;
   bio: string[];
 };
@@ -43,7 +48,8 @@ export const artists: Artist[] = [
     role: "Co-Founder, Artistic Director",
     discipline: "Tango, Choreography, Direction",
     character: "Gabino",
-    image: leonardo2026,
+    image: leonardoPortrait,
+    squarePortrait: true,
     poetic:
       "He carries the silence of the bandoneón in his bones — a dancer of intensity who turns embrace into architecture.",
     bio: [
@@ -58,7 +64,8 @@ export const artists: Artist[] = [
     role: "Co-Founder, Artistic Director",
     discipline: "Tango, Aerial Performance, Direction",
     character: "Charon",
-    image: edgar2026,
+    image: edgarPortrait,
+    squarePortrait: true,
     poetic:
       "Half dancer, half flight. He invented a vocabulary where the embrace lifts off the ground.",
     bio: [
@@ -73,7 +80,8 @@ export const artists: Artist[] = [
     role: "Dancer, Choreographer",
     discipline: "Contemporary, Musical Theatre, Tango",
     character: "Amanda",
-    image: maiaRoldan2026,
+    image: maiaRoldanPortrait,
+    squarePortrait: true,
     poetic: "A versatile body that speaks tango, theatre and contemporary in the same breath.",
     bio: [
       "Argentine dancer and choreographer, widely recognised for her versatility and strong presence across musical theatre, television, and international productions. She has received numerous awards and scholarships throughout her career, including a scholarship to the Summer Dance Intensive at Point Park University (Pittsburgh, USA), awarded by Gustavo Zajac, and further training through Fundación Julio Bocca in Buenos Aires.",
@@ -90,7 +98,8 @@ export const artists: Artist[] = [
     role: "Principal Dancer",
     discipline: "Tango Escenario, World Champion",
     character: "Co-Choreographer",
-    image: camilaAlegre2026,
+    image: camilaAlegrePortrait,
+    squarePortrait: true,
     poetic: "World Champion of Tango Escenario — she writes entire stories in a single embrace.",
     bio: [
       "World Champion of Tango Escenario. Judge of the World and European Tango Championships, alongside her partner Ezequiel López. Member of Tango Legends, Tanguera, Tango Fire, Break the Tango and Tango After Dark (Peacock Theatre, London).",
@@ -104,7 +113,8 @@ export const artists: Artist[] = [
     role: "Principal Dancer",
     discipline: "Tango Escenario, World Champion",
     character: "Co-Choreographer",
-    image: ezequielLopez2026,
+    image: ezequielLopezPortrait,
+    squarePortrait: true,
     poetic: "World Champion of Tango Escenario — he writes entire stories in a single embrace.",
     bio: [
       "World Champion of Tango Escenario. Judge of the World and European Tango Championships, alongside his partner Camila Alegre. Member of Tango Legends, Tanguera, Tango Fire, Break the Tango and Tango After Dark (Peacock Theatre, London).",
@@ -118,7 +128,8 @@ export const artists: Artist[] = [
     role: "Principal Dancer",
     discipline: "Tango, Folklore",
     character: "Griseta",
-    image: evangelinaMartinez2026,
+    image: evangelinaMartinezPortrait,
+    squarePortrait: true,
     poetic:
       "World Vice-Champion whose dance bridges the dust of the pampas with the velvet of the theatre.",
     bio: [
@@ -133,7 +144,8 @@ export const artists: Artist[] = [
     role: "Principal Dancer",
     discipline: "Tango, Folklore",
     character: "Osvaldo",
-    image: nelsonLeiva2026,
+    image: nelsonLeivaPortrait,
+    squarePortrait: true,
     poetic:
       "World Vice-Champion whose dance bridges the dust of the pampas with the velvet of the theatre.",
     bio: [
@@ -148,7 +160,8 @@ export const artists: Artist[] = [
     role: "Dancer, Choreographer",
     discipline: "Folklore, Classical, Contemporary",
     character: "Nocturna",
-    image: soledadMangia2026,
+    image: soledadMangiaPortrait,
+    squarePortrait: true,
     poetic:
       "A champion of Cosquín whose body crosses ballet, folklore and the modern stage with the same gravity.",
     bio: [
@@ -166,7 +179,8 @@ export const artists: Artist[] = [
     role: "Principal Dancer",
     discipline: "Tango Escenario",
     character: "El Niño Bien",
-    image: p_francisco_munoz.url,
+    image: fabrizioMunozPortrait,
+    squarePortrait: true,
     poetic:
       "A new generation of tango — refinement, versatility and a presence that belongs to the international stage.",
     bio: [
@@ -183,7 +197,8 @@ export const artists: Artist[] = [
     role: "Principal Dancer",
     discipline: "Tango Escenario",
     character: "Ivone",
-    image: p_federica_tobares.url,
+    image: federicaTobaresPortrait,
+    squarePortrait: true,
     poetic:
       "A new generation of tango — refinement, versatility and a presence that belongs to the international stage.",
     bio: [
@@ -200,7 +215,8 @@ export const artists: Artist[] = [
     role: "Principal Dancer",
     discipline: "Tango, Folklore",
     character: "Esthercita",
-    image: p_sofia_orlando.url,
+    image: sofiaOrlandoPortrait,
+    squarePortrait: true,
     poetic:
       "Classical line meets the dust of the Malambo — she carries tradition into every stage she touches.",
     bio: [
@@ -218,7 +234,8 @@ export const artists: Artist[] = [
     role: "Principal Dancer",
     discipline: "Tango, Folklore",
     character: "Charro",
-    image: heberMallorquin2026,
+    image: heberMallorquinPortrait,
+    squarePortrait: true,
     poetic:
       "Classical line meets the dust of the Malambo — he carries tradition into every stage he touches.",
     bio: [
@@ -330,7 +347,8 @@ export const artists: Artist[] = [
     name: "Lucía Ohyama",
     role: "Executive Producer",
     discipline: "Production, Curation",
-    image: luciaOhyama2026,
+    image: luciaOhyamaPortrait,
+    squarePortrait: true,
     poetic: "The invisible hand behind the scene — turning vision into a living, touring reality.",
     bio: [
       "Accomplished stage producer with extensive experience in the audiovisual field, specialising in tango and live arts projects. Her work revolves around creative development, comprehensive production management, and the international projection of cultural initiatives, blending traditional elements with contemporary artistic languages.",
@@ -366,17 +384,22 @@ for (const artist of artists) {
   artist.imageHeight = image?.height;
 }
 
-// 2026 studio photoshoot: intrinsic dimensions for the images that bypass images.ts.
+// Cast portraits: all square crops at the same intrinsic size.
 const dims2026: Record<string, string> = {
-  [leonardo2026]: "1600x1066",
-  [edgar2026]: "1600x1066",
-  [maiaRoldan2026]: "1374x1145",
-  [camilaAlegre2026]: "627x650",
-  [ezequielLopez2026]: "620x607",
-  [evangelinaMartinez2026]: "1066x1600",
-  [nelsonLeiva2026]: "1066x1600",
-  [soledadMangia2026]: "1600x1066",
-  [heberMallorquin2026]: "1600x1066",
+  [leonardoPortrait]: "800x800",
+  [edgarPortrait]: "800x800",
+  [maiaRoldanPortrait]: "800x800",
+  [camilaAlegrePortrait]: "800x800",
+  [ezequielLopezPortrait]: "800x800",
+  [evangelinaMartinezPortrait]: "800x800",
+  [nelsonLeivaPortrait]: "800x800",
+  [soledadMangiaPortrait]: "800x800",
+  [fabrizioMunozPortrait]: "800x800",
+  [federicaTobaresPortrait]: "800x800",
+  [sofiaOrlandoPortrait]: "800x800",
+  [heberMallorquinPortrait]: "800x800",
+  [luciaOhyamaPortrait]: "800x800",
+  // 2026 studio photoshoot: intrinsic dimensions for the images that bypass images.ts.
   [matiasRubino2026]: "1024x683",
   [robertoMinondi2026]: "1600x1066",
   [sergioMilman2026]: "936x1037",
@@ -384,7 +407,6 @@ const dims2026: Record<string, string> = {
   [patricioCotella2026]: "420x416",
   [francoZilocchi2026]: "916x1140",
   [arielPonce2026]: "640x640",
-  [luciaOhyama2026]: "1536x1024",
 };
 for (const artist of artists) {
   const dims = dims2026[artist.image];

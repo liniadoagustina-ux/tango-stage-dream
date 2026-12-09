@@ -34,7 +34,7 @@ export function ArtistCard({
               alt={i === 0 ? artist.name : ""}
               loading="lazy"
               decoding="async"
-              className="block w-full aspect-square object-cover object-[50%_22%]"
+              className={`block w-full aspect-square object-cover ${artist.squarePortrait ? "object-center" : "object-[50%_22%]"}`}
             />
           ))}
         </div>
