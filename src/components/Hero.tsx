@@ -5,7 +5,7 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { heroCopy, type Lang } from "@/lib/i18n";
 
-const HERO_VIDEO_VERSION = "4";
+const HERO_VIDEO_VERSION = "6";
 
 export function Hero({ lang = "en" }: { lang?: Lang }) {
   const copy = heroCopy[lang];
