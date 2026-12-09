@@ -146,20 +146,6 @@ export function ShowGallery({ lang = "en" }: { lang?: Lang }) {
             ))}
           </div>
         </div>
-
-        <div className="mt-3 grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-4">
-          {[0, 1, 2].map((offset) => {
-            const index = (current + offset) % gallery.length;
-            return (
-              <p
-                key={offset}
-                className={`text-sm text-foreground/80 ${offset === 0 ? "" : "hidden md:block"}`}
-              >
-                {copy.alts[index]}
-              </p>
-            );
-          })}
-        </div>
       </div>
 
       <Dialog

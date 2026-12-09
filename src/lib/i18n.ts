@@ -188,7 +188,6 @@ export const showCopyEs = {
   heroTagline: "El mito de Caronte, contado con tango, folklore, danza aérea y banda en vivo.",
   availabilityLabel: "Disponible para giras",
   datesCta: "Consultar fechas",
-  block1Caption: "Acto I — La belleza de la vida",
   storyHeading: "La Historia",
   story: [
     "Buenos Aires, años 80. Amanda y Gabino viven un amor apasionado hasta que Caronte, el mítico barquero de los muertos, llega al mundo de los vivos para reclamar el alma de Amanda.",
@@ -198,7 +197,6 @@ export const showCopyEs = {
   proposalHeading: "Un Lenguaje Compartido",
   proposalText:
     "Narrada a través del lenguaje expresivo del tango argentino, enriquecido con elementos del folklore y de la danza aérea en straps, aro y arnés, La Muerte del Ángel reimagina el mito de Caronte, el barquero del inframundo, desde la cultura argentina. Una obra de danza teatro que une mito, movimiento y emoción, con orquesta en vivo sobre el escenario.",
-  block2Caption: "Bandoneón, piano, violín, contrabajo, batería y voz: la orquesta en escena.",
   trailerHeading: "Adelanto",
   galleryHeading: "Galería",
   creditsHeading: "Créditos",
@@ -683,7 +681,6 @@ export const showCopyFr = {
     "Le mythe de Charon, raconté à travers le tango, le folklore, la danse aérienne et un orchestre en direct.",
   availabilityLabel: "Disponible en tournée",
   datesCta: "Demander des dates",
-  block1Caption: "Acte I — La beauté de la vie",
   storyHeading: "L'Histoire",
   story: [
     "Buenos Aires, les années 1980. Amanda et Gabino vivent un amour passionné jusqu'à ce que Charon, le mythique passeur des morts, pénètre dans le monde des vivants pour réclamer l'âme d'Amanda.",
@@ -693,7 +690,6 @@ export const showCopyFr = {
   proposalHeading: "Un Langage Partagé",
   proposalText:
     "Portée par le langage expressif du tango argentin, enrichie d'éléments du folklore et de danse aérienne sur sangles, cerceau et harnais, La Muerte del Ángel réinvente le mythe de Charon, le passeur des enfers, à travers la culture argentine. Une œuvre de danse-théâtre qui unit mythe, mouvement et émotion, avec un orchestre sur scène.",
-  block2Caption: "Bandonéon, piano, violon, contrebasse, batterie et voix : l'orchestre sur scène.",
   trailerHeading: "Aperçu",
   galleryHeading: "Galerie",
   creditsHeading: "Générique",

@@ -20,9 +20,16 @@ const heroParagraphsEn = [
 const proposalHeadingEn = "One Shared Language";
 const proposalTextEn =
   "Narrated through the expressive language of Argentine tango, enriched by elements of folklore and aerial dance on straps, hoop and harness, Tango — La Muerte del Ángel reimagines the myth of Charon, the ferryman of the underworld, through Argentine culture. A dance-theatre production that unites myth, movement and emotion, with a live orchestra on stage.";
-const block1CaptionEn = "Act I — The beauty of life";
-const block2CaptionEn =
-  "Bandoneon, piano, violin, double bass, drums and voice: the orchestra on stage.";
+const block1Alt = {
+  en: "Dancers embracing on stage during Act I",
+  es: "Bailarines abrazados en escena durante el Acto I",
+  fr: "Danseurs enlacés sur scène pendant l'Acte I",
+};
+const block2Alt = {
+  en: "The live orchestra performing on stage",
+  es: "La orquesta en vivo sobre el escenario",
+  fr: "L'orchestre en direct sur scène",
+};
 
 export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const copy = lang === "fr" ? showCopyFr : lang === "es" ? showCopyEs : undefined;
@@ -78,7 +85,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
 
       {/* Bloque 1 — texto izq. / foto der. */}
       <section className="section-y px-site bg-background surface-1">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[45%_55%] gap-10 lg:gap-16 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-10 lg:gap-16 items-start">
           <div>
             <h1 className="font-serif uppercase text-primary text-[40px] leading-[1.05] lg:text-[48px] 2xl:text-[64px]">
               {copy?.heroTitle ?? "Welcome to the Underworld"}
@@ -99,31 +106,25 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
               width={block1Image.width}
               height={block1Image.height}
               loading="lazy"
-              alt={copy?.block1Caption ?? block1CaptionEn}
+              alt={block1Alt[lang]}
               className="w-full h-auto aspect-[4/3] object-cover"
             />
-            <figcaption className="mt-3 text-sm text-foreground/70">
-              {copy?.block1Caption ?? block1CaptionEn}
-            </figcaption>
           </figure>
         </div>
       </section>
 
       {/* Bloque 2 — foto izq. / texto der. (alternado) */}
       <section className="section-y px-site bg-background surface-2">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55%_45%] gap-10 lg:gap-16 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-start">
           <figure className="order-first">
             <img
               src={block2Image.url}
               width={block2Image.width}
               height={block2Image.height}
               loading="lazy"
-              alt={copy?.block2Caption ?? block2CaptionEn}
+              alt={block2Alt[lang]}
               className="w-full h-auto aspect-[4/3] object-cover"
             />
-            <figcaption className="mt-3 text-sm text-foreground/70">
-              {copy?.block2Caption ?? block2CaptionEn}
-            </figcaption>
           </figure>
           <div>
             <h2 className="font-serif uppercase text-primary text-[32px] leading-[1.05] lg:text-[40px] 2xl:text-[56px]">
