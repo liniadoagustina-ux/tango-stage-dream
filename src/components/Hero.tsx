@@ -5,6 +5,8 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { heroCopy, type Lang } from "@/lib/i18n";
 
+const HERO_VIDEO_VERSION = "4";
+
 export function Hero({ lang = "en" }: { lang?: Lang }) {
   const copy = heroCopy[lang];
   const reducedMotion = useReducedMotion();
@@ -43,12 +45,16 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
           playsInline
           autoPlay
           preload="auto"
-          poster="/videos/hero-poster.jpg"
+          poster={`/videos/hero-poster.jpg?v=${HERO_VIDEO_VERSION}`}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
         >
-          <source media="(max-width: 767px)" src="/videos/hero-mobile.mp4" type="video/mp4" />
-          <source src="/videos/hero-desktop.mp4" type="video/mp4" />
+          <source
+            media="(max-width: 767px)"
+            src={`/videos/hero-mobile.mp4?v=${HERO_VIDEO_VERSION}`}
+            type="video/mp4"
+          />
+          <source src={`/videos/hero-desktop.mp4?v=${HERO_VIDEO_VERSION}`} type="video/mp4" />
         </video>
 
         <button
