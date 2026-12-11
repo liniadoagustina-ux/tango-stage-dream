@@ -9,6 +9,7 @@ import { artists } from "@/data/artists";
 import { showCopyEs, showCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 import maiaRoldanDossierPortrait from "@/assets/cast-portraits/maia-roldan-dossier.jpg";
+import nelsonLeivaDossierPortrait from "@/assets/cast-portraits/nelson-leiva-dossier.jpg";
 
 const showLogoAsset = images["la-muerte-del-angel-137"];
 const block1Image = images["stage-2"];
@@ -41,7 +42,7 @@ const castColumnsEn = [
     members: [
       { slug: "leonardo-luizaga", character: "Gabino" },
       { slug: "edgar-luizaga", character: "Charon" },
-      { slug: "nelson-leiva" },
+      { slug: "nelson-leiva", portraitOverride: nelsonLeivaDossierPortrait },
       { slug: "heber-mallorquin" },
       { slug: "fabrizio-munoz" },
     ],

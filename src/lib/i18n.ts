@@ -420,6 +420,12 @@ export const artistsCopyEs: Record<
     responsibilities: null,
     credit: "Producción ejecutiva y dirección de gira.",
   },
+  "adamantia-andrianou": {
+    name: "Adamantia Andrianou",
+    role: "Social Media Manager",
+    responsibilities: null,
+    credit: "Formación en Estudios Teatrales; oriunda de Patras, Grecia.",
+  },
 };
 
 export const artistGroupHeadingsEs: Record<string, string> = {
@@ -631,6 +637,12 @@ export const artistsCopyFr: typeof artistsCopyEs = {
     role: "Production",
     responsibilities: null,
     credit: "Production exécutive et direction de tournée.",
+  },
+  "adamantia-andrianou": {
+    name: "Adamantia Andrianou",
+    role: "Responsable des réseaux sociaux",
+    responsibilities: null,
+    credit: "Formation en études théâtrales ; originaire de Patras, en Grèce.",
   },
 };
 
@@ -866,6 +878,14 @@ export const artistBiographiesEs: Record<string, string[]> = {
     "Es parte fundamental de Luizaga Brothers Production, donde se desempeña como productora ejecutiva y acompaña todo el proceso creativo de los hermanos: supervisa la logística, gestiona la curaduría artística y asegura el desarrollo de las iniciativas internacionales de la compañía.",
     "Es además creadora de Tango en Vivo, una plataforma digital internacional dedicada a la difusión del tango en el mundo, y cocreadora de Duelo Criollo, un innovador juego escénico con identidad propia.",
   ],
+  "adamantia-andrianou": [
+    "Oriunda de Patras, Grecia. Adamantia es Social Media Manager y su perfil profesional reúne las artes escénicas, la comunicación estratégica y la innovación digital. Su pasión por el teatro y la danza moldeó una identidad profesional arraigada en la sensibilidad artística, la creatividad y la cultura digital contemporánea.",
+    "Es licenciada en Estudios Teatrales y actualmente cursa una Maestría en Innovación y Gestión Digital en la Universidad de Patras, con especialización en Marketing Digital. Su formación académica le aporta una mirada multidisciplinaria, que combina la comprensión de la expresión artística con las demandas cambiantes de la comunicación digital.",
+    "Su experiencia profesional abarca colaboraciones con artistas, academias de danza y organizaciones culturales. A través de su participación en la comunidad del tango argentino, profundizó su comprensión de la relación entre identidad artística, promoción cultural y vínculo con el público.",
+    "Más allá de la difusión de proyectos artísticos, a Adamantia le interesan especialmente los procesos creativos que les dan vida. Desde la concepción y el desarrollo iniciales hasta su realización y presentación pública, valora la posibilidad de aportar al recorrido detrás de cada producción, reconociendo la importancia de comunicar no solo la obra final sino también la visión artística que la inspira.",
+    "Su enfoque de la comunicación digital combina pensamiento creativo, desarrollo de contenidos y marketing estratégico. Entiende las redes sociales como una plataforma poderosa para el intercambio cultural, la visibilidad artística y vínculos genuinos entre artistas y público, donde la autenticidad y la coherencia visual cumplen un rol esencial.",
+    "En Luizaga Brothers, Adamantia contribuye al desarrollo de la identidad digital de la compañía, su posicionamiento artístico y su comunicación internacional. A través de un enfoque cuidado de la estrategia de contenidos y el storytelling digital, busca reflejar la filosofía creativa de la compañía, fortalecer su presencia online y construir vínculos duraderos con públicos de distintas culturas y territorios.",
+  ],
 };
 
 // Only complete supplied translations replace original biographies.
@@ -998,5 +1018,13 @@ export const artistBiographiesFr: Record<string, string[]> = {
     "Elle a pris part à de grandes productions théâtrales et à des projets pluridisciplinaires en tant que coordinatrice de production, régisseuse, productrice exécutive et directrice de tournée ; son leadership et sa capacité à résoudre les difficultés sont reconnus dans les contextes les plus exigeants.",
     "Pilier de Luizaga Brothers Production, elle en est la productrice exécutive et accompagne l'ensemble du processus créatif des deux frères : logistique de production, curation artistique et développement des projets internationaux de la compagnie.",
     "Elle est aussi la créatrice de « Tango en Vivo », plateforme numérique internationale consacrée au rayonnement du tango dans le monde, et la cocréatrice de « Duelo Criollo », un jeu scénique innovant à l'identité singulière.",
+  ],
+  "adamantia-andrianou": [
+    "Originaire de Patras, en Grèce, Adamantia est Social Media Manager et son profil professionnel réunit les arts de la scène, la communication stratégique et l'innovation numérique. Sa passion pour le théâtre et la danse a façonné une identité professionnelle enracinée dans la sensibilité artistique, la créativité et la culture numérique contemporaine.",
+    "Elle est titulaire d'une licence en études théâtrales et poursuit actuellement un master en innovation et gestion numériques à l'Université de Patras, avec une spécialisation en marketing digital. Sa formation universitaire lui offre une perspective pluridisciplinaire, alliant la compréhension de l'expression artistique aux exigences changeantes de la communication numérique.",
+    "Son expérience professionnelle comprend des collaborations avec des artistes, des écoles de danse et des organisations culturelles. Son engagement au sein de la communauté du tango argentin lui a permis d'approfondir sa compréhension du lien entre identité artistique, promotion culturelle et relation avec le public.",
+    "Au-delà de la promotion des projets artistiques, Adamantia s'intéresse particulièrement aux processus créatifs qui leur donnent vie. De leur conception et de leur développement initial jusqu'à leur réalisation et leur présentation au public, elle apprécie de pouvoir contribuer au parcours qui se cache derrière chaque production, consciente qu'il importe de communiquer non seulement l'œuvre finale, mais aussi la vision artistique qui l'inspire.",
+    "Son approche de la communication numérique allie pensée créative, développement de contenus et marketing stratégique. Elle considère les réseaux sociaux comme une plateforme puissante d'échange culturel, de visibilité artistique et de connexion authentique entre artistes et public, où l'authenticité et la cohérence visuelle jouent un rôle essentiel.",
+    "Chez Luizaga Brothers, Adamantia contribue au développement de l'identité numérique de la compagnie, à son positionnement artistique et à sa communication internationale. Grâce à une approche réfléchie de la stratégie de contenu et du storytelling numérique, elle s'efforce de refléter la philosophie créative de la compagnie, de renforcer sa présence en ligne et de nouer des liens durables avec des publics issus de cultures et de territoires différents.",
   ],
 };

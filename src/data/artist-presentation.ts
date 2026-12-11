@@ -137,6 +137,11 @@ const presentation = [
         role: "Production",
         credit: "Executive production and tour management.",
       },
+      {
+        slug: "adamantia-andrianou",
+        role: "Social Media Manager",
+        credit: "Degree in Theatre Studies; originally from Patras, Greece.",
+      },
     ],
   },
 ];

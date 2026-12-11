@@ -1,13 +1,11 @@
 import { images } from "@/data/images";
 
-// Musicians and lighting design keep the 2026 studio photoshoot images.
+// Musicians keep the 2026 studio photoshoot images.
 import matiasRubino2026 from "@/assets/cast-2026/matias-rubino.jpg";
 import robertoMinondi2026 from "@/assets/cast-2026/roberto-minondi.jpg";
 import sergioMilman2026 from "@/assets/cast-2026/sergio-milman.jpg";
 import luizaAnastasio2026 from "@/assets/cast-2026/luiza-anastasio.jpg";
 import patricioCotella2026 from "@/assets/cast-2026/patricio-cotella.png";
-import francoZilocchi2026 from "@/assets/cast-2026/franco-zilocchi.jpg";
-import arielPonce2026 from "@/assets/cast-2026/ariel-ponce.jpg";
 
 // Cast portraits — square crops with the face at a consistent size and height.
 import leonardoPortrait from "@/assets/cast-portraits/leonardo-luizaga.jpg";
@@ -23,6 +21,9 @@ import federicaTobaresPortrait from "@/assets/cast-portraits/federica-tobares.jp
 import sofiaOrlandoPortrait from "@/assets/cast-portraits/sofia-orlando.jpg";
 import heberMallorquinPortrait from "@/assets/cast-portraits/heber-mallorquin.jpg";
 import luciaOhyamaPortrait from "@/assets/cast-portraits/lucia-ohyama.jpg";
+import arielPoncePortrait from "@/assets/cast-portraits/ariel-ponce.jpg";
+import francoZilocchiPortrait from "@/assets/cast-portraits/franco-zilocchi.jpg";
+import adamantiaAndrianouPortrait from "@/assets/cast-portraits/adamantia-andrianou.jpg";
 
 export type Artist = {
   slug: string;
@@ -330,7 +331,8 @@ export const artists: Artist[] = [
     name: "Franco Zilocchi",
     role: "Music Producer, Drummer",
     discipline: "Production, Drums, Composition",
-    image: francoZilocchi2026,
+    image: francoZilocchiPortrait,
+    squarePortrait: true,
     poetic:
       "Where acoustic and electronic collide — he sculpts the contemporary pulse of the Luizaga sound.",
     bio: [
@@ -364,7 +366,8 @@ export const artists: Artist[] = [
     name: "Jorge Ariel Ponce",
     role: "Lighting Director & Lighting Designer",
     discipline: "Lighting, Design",
-    image: arielPonce2026,
+    image: arielPoncePortrait,
+    squarePortrait: true,
     poetic: "He writes with light — shaping space, atmosphere and emotion on every stage.",
     bio: [
       "Born in Buenos Aires, Argentina, on 10 November 1976, Jorge Ariel Ponce is an Argentine Lighting Director and Lighting Designer with a career spanning nearly three decades across theatre, musical theatre, live entertainment, concerts and large-scale productions.",
@@ -374,6 +377,23 @@ export const artists: Artist[] = [
       "Ponce approaches lighting as an essential artistic and dramaturgical language, using light to shape space, atmosphere, rhythm and emotion while integrating seamlessly with direction, performance, music and scenography.",
       "His nearly 30-year career has earned recognition through nominations for the Estrella de Mar Awards, Carlos Awards and ACE Awards, as well as two Hugo Award .",
       "From the theatres of Avenida Corrientes to major musicals, festivals and arena productions, Ariel Ponce brings to every project a distinctive combination of artistic vision, technical expertise and extensive production experience, making him a versatile creative professional for international theatre and live performance.",
+    ],
+  },
+  {
+    slug: "adamantia-andrianou",
+    name: "Adamantia Andrianou",
+    role: "Social Media Manager",
+    discipline: "Digital Communication, Social Media",
+    image: adamantiaAndrianouPortrait,
+    squarePortrait: true,
+    poetic: "She turns the company's artistry into a story the world can follow.",
+    bio: [
+      "Originally from Patras, Greece. Adamantia is a Social Media Manager whose professional profile brings together the performing arts, strategic communication and digital innovation. Her passion for theatre and dance has shaped a professional identity rooted in artistic sensitivity, creativity and contemporary digital culture.",
+      "She holds a degree in Theatre Studies and is currently pursuing a Master's degree in Digital Innovation and Management at the University of Patras, specialising in Digital Marketing. Her academic background provides a multidisciplinary perspective, combining an understanding of artistic expression with the evolving demands of digital communication.",
+      "Her professional experience encompasses collaborations with artists, dance academies and cultural organisations. Through her involvement in the Argentine tango community, she has further developed her understanding of the relationship between artistic identity, cultural promotion and audience engagement.",
+      "Beyond the promotion of artistic projects, Adamantia takes a particular interest in the creative processes that bring them to life. From their initial conception and development to their realisation and public presentation, she values the opportunity to contribute to the journey behind each production, recognising the importance of communicating not only the final work but also the artistic vision that inspires it.",
+      "Her approach to digital communication combines creative thinking, content development and strategic marketing. She understands social media as a powerful platform for cultural exchange, artistic visibility and meaningful connections between artists and audiences, where authenticity and visual coherence play an essential role.",
+      "At Luizaga Brothers, Adamantia contributes to the development of the company's digital identity, artistic positioning and international communication. Through a thoughtful approach to content strategy and digital storytelling, she seeks to reflect the company's creative philosophy, strengthen its online presence and establish lasting connections with audiences across different cultures and territories.",
     ],
   },
 ];
@@ -399,14 +419,15 @@ const dims2026: Record<string, string> = {
   [sofiaOrlandoPortrait]: "800x800",
   [heberMallorquinPortrait]: "800x800",
   [luciaOhyamaPortrait]: "800x800",
+  [arielPoncePortrait]: "800x800",
+  [francoZilocchiPortrait]: "800x800",
+  [adamantiaAndrianouPortrait]: "800x800",
   // 2026 studio photoshoot: intrinsic dimensions for the images that bypass images.ts.
   [matiasRubino2026]: "1024x683",
   [robertoMinondi2026]: "1600x1066",
   [sergioMilman2026]: "936x1037",
   [luizaAnastasio2026]: "1066x1600",
   [patricioCotella2026]: "420x416",
-  [francoZilocchi2026]: "916x1140",
-  [arielPonce2026]: "640x640",
 };
 for (const artist of artists) {
   const dims = dims2026[artist.image];
