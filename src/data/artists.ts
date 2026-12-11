@@ -175,7 +175,7 @@ export const artists: Artist[] = [
   },
   {
     slug: "fabrizio-munoz",
-    name: "Fabrizio Muñoz",
+    name: "Francisco Muñoz",
     role: "Principal Dancer",
     discipline: "Tango Escenario",
     character: "El Niño Bien",
@@ -187,7 +187,7 @@ export const artists: Artist[] = [
       "A distinguished Argentine tango dancer representing a new generation of artists who bring refinement, versatility, and a compelling stage presence to the international tango scene. Based in Buenos Aires, his partnership with Federica Tobares is defined by a seamless fusion of technical precision, musical sensitivity, and emotional depth.",
       "Trained extensively in Argentine tango, classical ballet, contemporary dance, jazz, and folklore, under renowned tango masters Vanesa Villalba and Facundo Piñero, shaping a sophisticated and dynamic style, rooted in tradition yet designed for the demands of contemporary stage performance.",
       "He has performed in some of Buenos Aires' most prestigious tango venues, including Rojo Tango Show at the Faena Hotel, Café de los Angelitos, and Señor Tango, in high-level productions for international audiences.",
-      "Fabrizio has distinguished himself within the competitive tango circuit, reaching the semi-finals of the Buenos Aires Tango World Championship in 2025, demonstrating both technical excellence and artistic maturity. He was chosen by Luizaga Brothers to be part of the tango spectacle La Muerte del Ángel.",
+      "Francisco has distinguished himself within the competitive tango circuit, reaching the semi-finals of the Buenos Aires Tango World Championship in 2025, demonstrating both technical excellence and artistic maturity. He was chosen by Luizaga Brothers to be part of the tango spectacle La Muerte del Ángel.",
       "Together with Federica, he embodies a refined and contemporary vision of tango escénico, combining elegance, strength, and expressive clarity.",
     ],
   },
@@ -202,11 +202,11 @@ export const artists: Artist[] = [
     poetic:
       "A new generation of tango — refinement, versatility and a presence that belongs to the international stage.",
     bio: [
-      "A distinguished Argentine tango dancer representing a new generation of artists who bring refinement, versatility, and a compelling stage presence to the international tango scene. Based in Buenos Aires, her partnership with Fabrizio Muñoz is defined by a seamless fusion of technical precision, musical sensitivity, and emotional depth.",
+      "A distinguished Argentine tango dancer representing a new generation of artists who bring refinement, versatility, and a compelling stage presence to the international tango scene. Based in Buenos Aires, her partnership with Francisco Muñoz is defined by a seamless fusion of technical precision, musical sensitivity, and emotional depth.",
       "Trained extensively in Argentine tango, classical ballet, contemporary dance, jazz, and folklore, under renowned tango masters Vanesa Villalba and Facundo Piñero, shaping a sophisticated and dynamic style, rooted in tradition yet designed for the demands of contemporary stage performance.",
       "She has performed in some of Buenos Aires' most prestigious tango venues, including Rojo Tango Show at the Faena Hotel, Café de los Angelitos, and Señor Tango, in high-level productions for international audiences.",
       "Federica has performed in acclaimed shows such as El Show Debe Continuar, directed by Hernán Piquín, as well as in large-scale productions including Servian El Circo and Circo Rodas. Her background as a dancer, actress, and model contributes to a strong theatrical presence and versatility on stage. She was chosen by Luizaga Brothers to be part of the tango spectacle La Muerte del Ángel.",
-      "Together with Fabrizio, she embodies a refined and contemporary vision of tango escénico, combining elegance, strength, and expressive clarity.",
+      "Together with Francisco, she embodies a refined and contemporary vision of tango escénico, combining elegance, strength, and expressive clarity.",
     ],
   },
   {

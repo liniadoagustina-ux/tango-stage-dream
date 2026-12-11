@@ -5,8 +5,10 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { useReducedMotion } from "framer-motion";
 import { images } from "@/data/images";
 import { credits } from "@/data/show";
+import { artists } from "@/data/artists";
 import { showCopyEs, showCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
+import maiaRoldanDossierPortrait from "@/assets/cast-portraits/maia-roldan-dossier.jpg";
 
 const showLogoAsset = images["la-muerte-del-angel-137"];
 const block1Image = images["stage-2"];
@@ -31,10 +33,57 @@ const block2Alt = {
   fr: "L'orchestre en direct sur scène",
 };
 
+// "The Cast" section: two columns of five members each. Order matches the
+// castTexts arrays in showCopyEs/showCopyFr — keep them in sync if this changes.
+const castColumnsEn = [
+  {
+    heading: "The characters",
+    members: [
+      { slug: "leonardo-luizaga", character: "Gabino" },
+      { slug: "edgar-luizaga", character: "Charon" },
+      { slug: "nelson-leiva" },
+      { slug: "heber-mallorquin" },
+      { slug: "fabrizio-munoz" },
+    ],
+  },
+  {
+    heading: "Their stories",
+    members: [
+      { slug: "maia-roldan", character: "Amanda", portraitOverride: maiaRoldanDossierPortrait },
+      { slug: "soledad-mangia" },
+      { slug: "evangelina-martinez" },
+      { slug: "sofia-orlando" },
+      { slug: "federica-tobares" },
+    ],
+  },
+] as const;
+
+const castTextsEn = [
+  "Amanda's love, drawn beyond the limits of this life.",
+  "The ferryman between the living and the afterlife.",
+  "Griseta's husband: strength with a tender heart.",
+  "A warm-hearted neighbour with a touch of humour.",
+  "The sophisticated young man of the neighbourhood.",
+  "A symbol of life, tenderness and human purity.",
+  "A mystical presence connected to the world of night.",
+  "Amanda's sister, full of warmth and sensitivity.",
+  "An optimistic presence in the neighbourhood.",
+  "A working-class girl with a spirit of her own.",
+];
+
+function characterLabel(character: string | undefined, lang: Lang) {
+  if (!character) return undefined;
+  if (character === "Charon" && lang === "es") return "Caronte";
+  return character;
+}
+
 export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const copy = lang === "fr" ? showCopyFr : lang === "es" ? showCopyEs : undefined;
   const pageCredits = copy?.credits ?? credits;
   const heroParagraphs = copy?.story ?? heroParagraphsEn;
+  const castColumnHeadings = copy?.castColumnHeadings ?? ["The characters", "Their stories"];
+  const castTexts = copy?.castTexts ?? castTextsEn;
+  let castTextIndex = -1;
   const reducedMotion = useReducedMotion();
   const [barVisible, setBarVisible] = useState(true);
   const sentinelRef = useRef<HTMLDivElement>(null);
@@ -133,6 +182,57 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
             <p className="mt-6 max-w-[620px] text-base lg:text-xl leading-relaxed text-foreground/90">
               {copy?.proposalText ?? proposalTextEn}
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* The Cast */}
+      <section className="section-y px-site bg-background surface-3">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading>{copy?.castSectionHeading ?? "The Cast"}</SectionHeading>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+            {castColumnsEn.map((column, columnIndex) => (
+              <div key={column.heading}>
+                <h3 className="font-serif uppercase text-foreground text-xl md:text-2xl mb-6">
+                  {castColumnHeadings[columnIndex]}
+                </h3>
+                <div className="space-y-8">
+                  {column.members.map((member) => {
+                    castTextIndex += 1;
+                    const artist = artists.find((a) => a.slug === member.slug);
+                    if (!artist) return null;
+                    const text = castTexts[castTextIndex];
+                    const character = characterLabel(
+                      "character" in member ? member.character : undefined,
+                      lang,
+                    );
+                    const portrait =
+                      "portraitOverride" in member ? member.portraitOverride : artist.image;
+                    return (
+                      <div key={member.slug} className="flex items-start gap-4">
+                        <img
+                          src={portrait}
+                          width={96}
+                          height={96}
+                          loading="lazy"
+                          alt={artist.name}
+                          className="h-24 w-24 shrink-0 object-cover object-center"
+                        />
+                        <div className="pt-1">
+                          <p className="font-medium text-foreground">{artist.name}</p>
+                          {character && (
+                            <p className="mt-0.5 text-sm uppercase tracking-[0.12em] text-gold">
+                              {character}
+                            </p>
+                          )}
+                          <p className="mt-1 text-base text-foreground leading-relaxed">{text}</p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

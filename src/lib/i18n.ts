@@ -197,6 +197,20 @@ export const showCopyEs = {
   proposalHeading: "Un Lenguaje Compartido",
   proposalText:
     "Narrada a través del lenguaje expresivo del tango argentino, enriquecido con elementos del folklore y de la danza aérea en straps, aro y arnés, La Muerte del Ángel reimagina el mito de Caronte, el barquero del inframundo, desde la cultura argentina. Una obra de danza teatro que une mito, movimiento y emoción, con orquesta en vivo sobre el escenario.",
+  castSectionHeading: "El Elenco",
+  castColumnHeadings: ["Los personajes", "Sus historias"] as [string, string],
+  castTexts: [
+    "El amor de Amanda, llevado más allá de los límites de esta vida.",
+    "El barquero entre los vivos y el más allá.",
+    "El esposo de Griseta: fuerza con un corazón tierno.",
+    "Un vecino de buen corazón, con un toque de humor.",
+    "El joven sofisticado del barrio.",
+    "Un símbolo de vida, ternura y pureza humana.",
+    "Una presencia mística conectada con el mundo de la noche.",
+    "La hermana de Amanda, llena de calidez y sensibilidad.",
+    "Una presencia optimista del barrio.",
+    "Una joven trabajadora, con espíritu propio.",
+  ],
   trailerHeading: "Adelanto",
   galleryHeading: "Galería",
   creditsHeading: "Créditos",
@@ -327,7 +341,7 @@ export const artistsCopyEs: Record<
     credit: "Campeona del Festival Nacional de Cosquín y partenaire de Julio Bocca.",
   },
   "fabrizio-munoz": {
-    name: "Fabrizio Muñoz",
+    name: "Francisco Muñoz",
     role: "El Niño Bien",
     responsibilities: null,
     credit:
@@ -539,7 +553,7 @@ export const artistsCopyFr: typeof artistsCopyEs = {
     credit: "Championne du « Festival Nacional de Cosquín » et partenaire de Julio Bocca.",
   },
   "fabrizio-munoz": {
-    name: "Fabrizio Muñoz",
+    name: "Francisco Muñoz",
     role: "El Niño Bien",
     responsibilities: null,
     credit:
@@ -690,6 +704,20 @@ export const showCopyFr = {
   proposalHeading: "Un Langage Partagé",
   proposalText:
     "Portée par le langage expressif du tango argentin, enrichie d'éléments du folklore et de danse aérienne sur sangles, cerceau et harnais, La Muerte del Ángel réinvente le mythe de Charon, le passeur des enfers, à travers la culture argentine. Une œuvre de danse-théâtre qui unit mythe, mouvement et émotion, avec un orchestre sur scène.",
+  castSectionHeading: "La Distribution",
+  castColumnHeadings: ["Les personnages", "Leurs histoires"] as [string, string],
+  castTexts: [
+    "L'amour d'Amanda, entraîné au-delà des limites de cette vie.",
+    "Le passeur entre les vivants et l'au-delà.",
+    "Le mari de Griseta : la force dans un cœur tendre.",
+    "Un voisin chaleureux, avec une pointe d'humour.",
+    "Le jeune homme raffiné du quartier.",
+    "Un symbole de vie, de tendresse et de pureté humaine.",
+    "Une présence mystique liée au monde de la nuit.",
+    "La sœur d'Amanda, pleine de chaleur et de sensibilité.",
+    "Une présence optimiste du quartier.",
+    "Une jeune femme du peuple, à l'esprit bien à elle.",
+  ],
   trailerHeading: "Aperçu",
   galleryHeading: "Galerie",
   creditsHeading: "Générique",
@@ -763,11 +791,11 @@ export const artistBiographiesEs: Record<string, string[]> = {
     "Junto a Federica, encarna una visión refinada y contemporánea del tango escenario, que combina elegancia, fuerza y claridad expresiva.",
   ],
   "federica-tobares": [
-    "Una destacada bailarina de tango argentino que representa a una nueva generación de artistas y aporta refinamiento, versatilidad y una presencia escénica cautivante a la escena internacional. Radicada en Buenos Aires, su dupla con Fabrizio Muñoz se define por una fusión natural de precisión técnica, sensibilidad musical y profundidad emocional.",
+    "Una destacada bailarina de tango argentino que representa a una nueva generación de artistas y aporta refinamiento, versatilidad y una presencia escénica cautivante a la escena internacional. Radicada en Buenos Aires, su dupla con Francisco Muñoz se define por una fusión natural de precisión técnica, sensibilidad musical y profundidad emocional.",
     "Se formó en tango argentino, ballet clásico, danza contemporánea, jazz y folklore, junto a los maestros Vanesa Villalba y Facundo Piñero, lo que moldeó un estilo sofisticado y dinámico, arraigado en la tradición y concebido para las exigencias del escenario contemporáneo.",
     "Se presentó en algunas de las casas de tango más prestigiosas de Buenos Aires, como Rojo Tango en el Faena Hotel, Café de los Angelitos y Señor Tango, en producciones de alto nivel para públicos internacionales.",
     "Participó en espectáculos como El Show Debe Continuar, dirigido por Hernán Piquín, y en producciones de gran escala como Servian El Circo y Circo Rodas; su experiencia como bailarina, actriz y modelo le aporta una fuerte presencia teatral. Fue elegida por Luizaga Brothers para formar parte de La Muerte del Ángel.",
-    "Junto a Fabrizio, encarna una visión refinada y contemporánea del tango escenario, que combina elegancia, fuerza y claridad expresiva.",
+    "Junto a Francisco, encarna una visión refinada y contemporánea del tango escenario, que combina elegancia, fuerza y claridad expresiva.",
   ],
   "sofia-orlando": [
     "Perfeccionó su técnica clásica en el ballet del Teatro Colón, lo que le aporta a su dupla con Heber Mallorquín un refinado sentido de la línea, el control y la musicalidad.",
@@ -892,15 +920,15 @@ export const artistBiographiesFr: Record<string, string[]> = {
     "Un danseur de tango argentin distingué, représentant d'une nouvelle génération d'artistes qui apporte raffinement, polyvalence et une présence scénique saisissante à la scène internationale. Établi à Buenos Aires, son duo avec Federica Tobares allie avec naturel précision technique, sensibilité musicale et profondeur émotionnelle.",
     "Formé au tango argentin, au ballet classique, à la danse contemporaine, au jazz et au folklore, auprès des maîtres Vanesa Villalba et Facundo Piñero, qui ont façonné un style sophistiqué et dynamique, ancré dans la tradition et pensé pour les exigences de la scène contemporaine.",
     "Il s'est produit dans quelques-unes des plus prestigieuses maisons de tango de Buenos Aires, comme « Rojo Tango » au Faena Hotel, le « Café de los Angelitos » et « Señor Tango », dans des productions de haut niveau destinées à un public international.",
-    "Fabrizio s'est distingué dans le circuit compétitif du tango, atteignant les demi-finales du Championnat du monde de tango de Buenos Aires en 2025. Il a été choisi par Luizaga Brothers pour La Muerte del Ángel.",
+    "Francisco s'est distingué dans le circuit compétitif du tango, atteignant les demi-finales du Championnat du monde de tango de Buenos Aires en 2025. Il a été choisi par Luizaga Brothers pour La Muerte del Ángel.",
     "Avec Federica, il incarne une vision raffinée et contemporaine du tango de scène, alliant élégance, force et clarté expressive.",
   ],
   "federica-tobares": [
-    "Une danseuse de tango argentin distinguée, représentant d'une nouvelle génération d'artistes qui apporte raffinement, polyvalence et une présence scénique saisissante à la scène internationale. Établie à Buenos Aires, son duo avec Fabrizio Muñoz allie avec naturel précision technique, sensibilité musicale et profondeur émotionnelle.",
+    "Une danseuse de tango argentin distinguée, représentant d'une nouvelle génération d'artistes qui apporte raffinement, polyvalence et une présence scénique saisissante à la scène internationale. Établie à Buenos Aires, son duo avec Francisco Muñoz allie avec naturel précision technique, sensibilité musicale et profondeur émotionnelle.",
     "Formée au tango argentin, au ballet classique, à la danse contemporaine, au jazz et au folklore, auprès des maîtres Vanesa Villalba et Facundo Piñero, qui ont façonné un style sophistiqué et dynamique, ancré dans la tradition et pensé pour les exigences de la scène contemporaine.",
     "Elle s'est produite dans quelques-unes des plus prestigieuses maisons de tango de Buenos Aires, comme « Rojo Tango » au Faena Hotel, le « Café de los Angelitos » et « Señor Tango », dans des productions de haut niveau destinées à un public international.",
     "Federica a joué dans « El Show Debe Continuar », mis en scène par Hernán Piquín, et dans de grandes productions comme « Servian El Circo » et « Circo Rodas » ; son parcours de danseuse, comédienne et mannequin lui confère une forte présence théâtrale. Elle a été choisie par Luizaga Brothers pour La Muerte del Ángel.",
-    "Avec Fabrizio, elle incarne une vision raffinée et contemporaine du tango de scène, alliant élégance, force et clarté expressive.",
+    "Avec Francisco, elle incarne une vision raffinée et contemporaine du tango de scène, alliant élégance, force et clarté expressive.",
   ],
   "sofia-orlando": [
     "Elle a perfectionné sa technique classique au ballet du « Teatro Colón », ce qui donne à son duo avec Heber Mallorquín un sens raffiné de la ligne, de la maîtrise et de la musicalité.",
