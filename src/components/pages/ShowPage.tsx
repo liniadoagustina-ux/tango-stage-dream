@@ -14,6 +14,7 @@ import nelsonLeivaDossierPortrait from "@/assets/cast-portraits/nelson-leiva-dos
 const showLogoAsset = images["la-muerte-del-angel-137"];
 const block1Image = images["stage-2"];
 const block2Image = images["stage-3"];
+const HERO_VIDEO_VERSION = "7";
 
 const heroParagraphsEn = [
   "Buenos Aires, the 1980s. Amanda and Gabino have a passionate love until Charon, the mythical ferryman of the dead, enters the world of the living to claim Amanda's soul.",
@@ -125,10 +126,16 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
             muted
             playsInline
             preload="auto"
+            poster={`/videos/hero-poster.jpg?v=${HERO_VIDEO_VERSION}`}
             aria-label="La Muerte del Ángel — Luizaga Brothers"
             className="absolute inset-0 h-full w-full object-cover"
           >
-            <source src="/video/la-muerte-del-angel-loop.mp4" type="video/mp4" />
+            <source
+              media="(max-width: 767px)"
+              src={`/videos/hero-mobile.mp4?v=${HERO_VIDEO_VERSION}`}
+              type="video/mp4"
+            />
+            <source src={`/videos/hero-desktop.mp4?v=${HERO_VIDEO_VERSION}`} type="video/mp4" />
           </video>
         )}
       </section>
