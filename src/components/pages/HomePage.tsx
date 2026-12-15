@@ -37,14 +37,25 @@ export function HomePage({ lang }: { lang: Lang }) {
             <p className="mt-6 text-foreground/90 text-base md:text-lg leading-relaxed">
               {copy.welcomeText}
             </p>
-            <Button asChild className="h-auto mt-8">
-              <Link
-                to={copy.companyTo}
-                className="inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.12em] rounded-sm"
-              >
-                {copy.welcomeCta}
-              </Link>
-            </Button>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <Button asChild className="h-auto w-full sm:w-auto">
+                <Link
+                  to={copy.companyTo}
+                  className="inline-flex items-center justify-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.12em] rounded-sm"
+                >
+                  {copy.welcomeCta}
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-auto w-full sm:w-auto">
+                <Link
+                  to={copy.showTo}
+                  hash="trailer"
+                  className="inline-flex items-center justify-center px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.12em] rounded-sm hover:bg-foreground hover:text-background transition-colors duration-200"
+                >
+                  {copy.trailerCta}
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

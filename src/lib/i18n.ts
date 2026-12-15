@@ -73,32 +73,14 @@ export const footerCopy = {
 
 export const heroCopy = {
   fr: {
-    titleA: "Là où le tango",
-    titleB: "prend son envol.",
-    text: "Leonardo et Edgar Luizaga fondent le tango argentin, la danse aérienne et le théâtre physique en un langage scénique singulier.",
-    primary: "Découvrir le spectacle",
-    primaryTo: "/fr/show",
-    secondary: "Voir la bande-annonce",
     pauseVideo: "Mettre la vidéo en pause",
     playVideo: "Lire la vidéo",
   },
   en: {
-    titleA: "Where tango",
-    titleB: "takes flight.",
-    text: "Leonardo and Edgar Luizaga fuse Argentine tango, aerial performance and physical theatre.",
-    primary: "Discover the show",
-    primaryTo: "/show",
-    secondary: "Watch the trailer",
     pauseVideo: "Pause video",
     playVideo: "Play video",
   },
   es: {
-    titleA: "Donde el tango",
-    titleB: "alza vuelo.",
-    text: "Leonardo y Edgar Luizaga funden el tango argentino con la danza aérea y el teatro físico en un lenguaje escénico propio.",
-    primary: "Conocé el show",
-    primaryTo: "/es/show",
-    secondary: "Ver el trailer",
     pauseVideo: "Pausar video",
     playVideo: "Reproducir video",
   },
@@ -110,6 +92,7 @@ export const homeCopy = {
     welcomeText:
       "Leonardo et Edgar Luizaga fondent le tango argentin, la danse aérienne et le théâtre physique en un langage scénique singulier. Le tango est leur point de départ : un langage vivant qu'ils déconstruisent et recomposent en dialogue avec le cirque, le théâtre physique et la création visuelle.",
     welcomeCta: "Découvrir la compagnie",
+    trailerCta: "Voir la bande-annonce",
     companyTo: "/fr/company",
     ourShowsHeading: "Nos spectacles",
     showName: "La Muerte del Ángel",
@@ -145,6 +128,7 @@ export const homeCopy = {
     welcomeText:
       "Leonardo and Edgar Luizaga fuse Argentine tango, aerial performance and physical theatre. Tango is their starting point: taken apart and rebuilt with circus, physical theatre and visual design.",
     welcomeCta: "Meet the company",
+    trailerCta: "Watch the trailer",
     companyTo: "/company",
     ourShowsHeading: "Our shows",
     showName: "La Muerte del Ángel",
@@ -179,6 +163,7 @@ export const homeCopy = {
     welcomeText:
       "Leonardo y Edgar Luizaga funden el tango argentino con la danza aérea y el teatro físico en un lenguaje escénico propio. El tango es su punto de partida: un lenguaje vivo que deconstruyen y reconfiguran en diálogo con el circo, el teatro físico y el diseño visual.",
     welcomeCta: "Conocé la compañía",
+    trailerCta: "Ver el tráiler",
     companyTo: "/es/company",
     ourShowsHeading: "Nuestros espectáculos",
     showName: "La Muerte del Ángel",

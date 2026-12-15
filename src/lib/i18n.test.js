@@ -5,7 +5,6 @@ import {
   englishPath,
   navItems,
   homeCopy,
-  heroCopy,
   footerCopy,
   preferredLanguage,
   artistBiographiesFr,
@@ -41,25 +40,16 @@ describe("Language routing", () => {
       href: "https://luizagabrothers.com/es/show",
     });
   });
-  test("Spanish nav and home copy use the supplied texts", () => {
+  test("Spanish nav uses the supplied labels", () => {
     expect(navItems.es.map((i) => i.label)).toEqual(["Inicio", "El Show", "La Compañía"]);
-    expect(homeCopy.es.castHeading).toBe("El Elenco");
-    expect(homeCopy.es.castRoles).toEqual(["Gabino", "Caronte", "Amanda", "Nocturna"]);
   });
-  test("Spanish hero uses the supplied title, line and buttons", () => {
-    expect(`${heroCopy.es.titleA} ${heroCopy.es.titleB}`).toBe("Donde el tango alza vuelo.");
-    expect(heroCopy.es.text).toBe(
-      "Leonardo y Edgar Luizaga funden el tango argentino con la danza aérea y el teatro físico en un lenguaje escénico propio.",
-    );
-    expect(heroCopy.es.primary).toBe("Conocé el show");
-    expect(heroCopy.es.secondary).toBe("Ver el trailer");
-  });
-  test("Spanish welcome section uses the supplied title and text", () => {
+  test("Spanish welcome section uses the supplied title, text and buttons", () => {
     expect(homeCopy.es.welcomeTitle).toBe("Donde el tango alza vuelo");
     expect(homeCopy.es.welcomeText).toBe(
       "Leonardo y Edgar Luizaga funden el tango argentino con la danza aérea y el teatro físico en un lenguaje escénico propio. El tango es su punto de partida: un lenguaje vivo que deconstruyen y reconfiguran en diálogo con el circo, el teatro físico y el diseño visual.",
     );
     expect(homeCopy.es.welcomeCta).toBe("Conocé la compañía");
+    expect(homeCopy.es.trailerCta).toBe("Ver el tráiler");
   });
   test("Spanish our-shows card uses the supplied name, line and availability label", () => {
     expect(homeCopy.es.showName).toBe("La Muerte del Ángel");

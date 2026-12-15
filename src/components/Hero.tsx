@@ -1,6 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { motion, useReducedMotion } from "framer-motion";
-import { Link } from "@tanstack/react-router";
+import { useReducedMotion } from "framer-motion";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { heroCopy, type Lang } from "@/lib/i18n";
@@ -69,54 +67,6 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
             <Play className="h-5 w-5 translate-x-0.5" fill="currentColor" />
           )}
         </button>
-      </div>
-
-      <div className="px-site py-16 md:py-24">
-        <div className="max-w-7xl mx-auto w-full">
-          <motion.h1
-            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.4 }}
-            className="font-serif text-5xl md:text-7xl lg:text-[6rem] leading-none text-balance text-foreground max-w-5xl"
-          >
-            {copy.titleA}
-            <br />
-            <span className="text-foreground">{copy.titleB}</span>
-          </motion.h1>
-          <motion.p
-            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: reducedMotion ? 0 : 0.4 }}
-            className="mt-8 max-w-xl text-base md:text-lg text-foreground/80 leading-relaxed"
-          >
-            {copy.text}
-          </motion.p>
-
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reducedMotion ? 0 : 0.4 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
-            <Button asChild className="h-auto">
-              <Link
-                to={copy.primaryTo}
-                className="inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm"
-              >
-                {copy.primary}
-              </Link>
-            </Button>
-            <Button asChild variant="outline" className="h-auto">
-              <Link
-                to={copy.primaryTo}
-                hash="trailer"
-                className="inline-flex items-center px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm hover:bg-foreground hover:text-background transition-colors duration-200"
-              >
-                {copy.secondary}
-              </Link>
-            </Button>
-          </motion.div>
-        </div>
       </div>
     </section>
   );

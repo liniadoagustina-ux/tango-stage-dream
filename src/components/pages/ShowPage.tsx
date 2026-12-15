@@ -176,6 +176,19 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
     : null;
 
   useEffect(() => {
+    if (window.location.hash !== "#trailer") return;
+    let cancelled = false;
+    const scrollToTrailer = () => {
+      if (!cancelled) document.getElementById("trailer")?.scrollIntoView({ block: "start" });
+    };
+    const ready = document.fonts?.ready ?? Promise.resolve();
+    ready.then(() => requestAnimationFrame(scrollToTrailer));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     const checkSentinel = () => {
       const el = sentinelRef.current;
       if (!el) return;
