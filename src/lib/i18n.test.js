@@ -64,12 +64,7 @@ describe("Language routing", () => {
     });
   });
   test("Spanish nav and home copy use the supplied texts", () => {
-    expect(navItems.es.map((i) => i.label)).toEqual([
-      "Inicio",
-      "El Show",
-      "La Compañía",
-      "Artistas",
-    ]);
+    expect(navItems.es.map((i) => i.label)).toEqual(["Inicio", "El Show", "La Compañía"]);
     expect(homeCopy.es.castHeading).toBe("El Elenco");
     expect(homeCopy.es.castRoles).toEqual(["Gabino", "Caronte", "Amanda", "Nocturna"]);
   });

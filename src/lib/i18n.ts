@@ -31,19 +31,16 @@ export const navItems = {
     { to: "/fr", label: "Accueil" },
     { to: "/fr/show", label: "Le Spectacle" },
     { to: "/fr/company", label: "La Compagnie" },
-    { to: "/fr/artists", label: "Artistes" },
   ],
   en: [
     { to: "/", label: "Home" },
     { to: "/show", label: "The Show" },
     { to: "/company", label: "The Company" },
-    { to: "/artists", label: "Artists" },
   ],
   es: [
     { to: "/es", label: "Inicio" },
     { to: "/es/show", label: "El Show" },
     { to: "/es/company", label: "La Compañía" },
-    { to: "/es/artists", label: "Artistas" },
   ],
 } as const;
 
@@ -129,7 +126,7 @@ export const homeCopy = {
     showTo: "/fr/show",
     castHeading: "La Distribution",
     castLink: "Découvrir les artistes",
-    castLinkTo: "/fr/artists",
+    castLinkTo: "/fr/show",
     castRoles: ["Gabino", "Charon", "Amanda", "Nocturna"],
   },
   en: {
@@ -152,7 +149,7 @@ export const homeCopy = {
     showTo: "/show",
     castHeading: "The Cast",
     castLink: "See all artists",
-    castLinkTo: "/artists",
+    castLinkTo: "/show",
     castRoles: ["Gabino", "Charon", "Amanda", "Nocturna"],
   },
   es: {
@@ -176,7 +173,7 @@ export const homeCopy = {
     showTo: "/es/show",
     castHeading: "El Elenco",
     castLink: "Conocé a los artistas",
-    castLinkTo: "/es/artists",
+    castLinkTo: "/es/show",
     castRoles: ["Gabino", "Caronte", "Amanda", "Nocturna"],
   },
 } as const;
@@ -209,6 +206,27 @@ export const showCopyEs = {
     "La hermana de Amanda, llena de calidez y sensibilidad.",
     "Una presencia optimista del barrio.",
     "Una joven trabajadora, con espíritu propio.",
+  ],
+  bioHint: "Tocá cada foto para conocer su historia",
+  musiciansHeading: "Músicos",
+  musiciansRoles: [
+    "Dirección musical y bandoneón",
+    "Voz y guitarra",
+    "Piano",
+    "Violín",
+    "Contrabajo",
+    "Producción musical y batería",
+  ],
+  creativeTeamHeading: "Equipo Creativo",
+  creativeTeamRoles: [
+    "Dirección, coreografía y vestuario",
+    "Dirección y coreografía aérea",
+    "Coreografía",
+    "Coreógrafa asociada",
+    "Coreógrafo asociado",
+    "Diseño de iluminación",
+    "Producción ejecutiva",
+    "Social Media Manager",
   ],
   trailerHeading: "Adelanto",
   galleryHeading: "Galería",
@@ -280,160 +298,6 @@ export const companyCopyEs = {
   ],
 };
 
-export const artistsCopyEs: Record<
-  string,
-  { name: string; role: string; responsibilities: string | null; credit: string }
-> = {
-  "leonardo-luizaga": {
-    name: "Leonardo Luizaga",
-    role: "Gabino",
-    responsibilities: "Dirección general, coreografía y vestuario",
-    credit:
-      "Bailarín más joven de Tango Pasión, integrante de la compañía de Juan Carlos Copes y Premio Carlos al Mejor Bailarín.",
-  },
-  "edgar-luizaga": {
-    name: "Edgar Luizaga",
-    role: "Caronte",
-    responsibilities: "Dirección general y coreografía aérea",
-    credit:
-      "Formado en ballet en el Teatro Colón y en disciplinas aéreas en L'Académie Fratellini de París.",
-  },
-  "maia-roldan": {
-    name: "Maia Roldán",
-    role: "Amanda",
-    responsibilities: "Coreografía",
-    credit:
-      "Bailarina de la gira Soy de Lali Espósito y de Wild Tango en Londres; Premio Hugo a la Mejor Coreografía Infantil.",
-  },
-  "camila-alegre": {
-    name: "Camila Alegre",
-    role: "Coreógrafa asociada",
-    responsibilities: null,
-    credit:
-      "Campeona mundial de Tango Escenario y jurado del Campeonato Mundial y del Campeonato Europeo de Tango.",
-  },
-  "ezequiel-lopez": {
-    name: "Ezequiel López",
-    role: "Coreógrafo asociado",
-    responsibilities: null,
-    credit:
-      "Campeón mundial de Tango Escenario y jurado del Campeonato Mundial y del Campeonato Europeo de Tango.",
-  },
-  "evangelina-martinez": {
-    name: "Evangelina Martínez",
-    role: "Griseta",
-    responsibilities: null,
-    credit:
-      "Subcampeona mundial de Tango Escenario, con una danza que tiende puentes entre el tango y el folklore.",
-  },
-  "nelson-leiva": {
-    name: "Nelson Leiva",
-    role: "Osvaldo",
-    responsibilities: null,
-    credit:
-      "Subcampeón mundial de Tango Escenario, con una danza que tiende puentes entre el tango y el folklore.",
-  },
-  "soledad-mangia": {
-    name: "Soledad Mangia",
-    role: "Nocturna",
-    responsibilities: null,
-    credit: "Campeona del Festival Nacional de Cosquín y partenaire de Julio Bocca.",
-  },
-  "fabrizio-munoz": {
-    name: "Francisco Muñoz",
-    role: "El Niño Bien",
-    responsibilities: null,
-    credit:
-      "Parte de una nueva generación del tango, con presentaciones en Rojo Tango (Faena Hotel), Café de los Angelitos y Señor Tango.",
-  },
-  "federica-tobares": {
-    name: "Federica Tobares",
-    role: "Ivone",
-    responsibilities: null,
-    credit:
-      "Parte de una nueva generación del tango, con presentaciones en Rojo Tango (Faena Hotel), Café de los Angelitos y Señor Tango.",
-  },
-  "sofia-orlando": {
-    name: "Sofía Orlando",
-    role: "Esthercita",
-    responsibilities: null,
-    credit:
-      "Parte de la pareja protagonista de Buenos Ayres Wine en Corea del Sur y de la gira europea de El Sonido de mi Tierra, de Luis Pereyra.",
-  },
-  "heber-mallorquin": {
-    name: "Heber Mallorquín",
-    role: "Charro",
-    responsibilities: null,
-    credit:
-      "Parte de la pareja protagonista de Buenos Ayres Wine en Corea del Sur y de la gira europea de El Sonido de mi Tierra, de Luis Pereyra.",
-  },
-  "matias-rubino": {
-    name: "Matías Rubino",
-    role: "Dirección musical y bandoneón",
-    responsibilities: null,
-    credit:
-      "Integrante de la Orquesta Típica de Rodolfo Mederos y de Otros Aires, Tanghetto y Narcotango.",
-  },
-  "roberto-minondi": {
-    name: "Roberto Minondi",
-    role: "Voz y guitarra (El Tano)",
-    responsibilities: null,
-    credit:
-      "Cinco años en Esquina Carlos Gardel; cantor de la Orquesta Típica Tanturi y de Romántica Milonguera.",
-  },
-  "sergio-milman": {
-    name: "Sergio Milman",
-    role: "Piano",
-    responsibilities: null,
-    credit:
-      "Durante doce años, pianista, arreglador y director musical de la Orquesta Típica Percal.",
-  },
-  "luiza-anastasio": {
-    name: "Luiza Anastásio",
-    role: "Violín",
-    responsibilities: null,
-    credit: "Doctora en Música por la Universidad Federal de Minas Gerais, Brasil.",
-  },
-  "patricio-cotella": {
-    name: "Patricio Cotella",
-    role: "Contrabajo",
-    responsibilities: null,
-    credit: "Formado en la Orquesta Escuela de Tango dirigida por Emilio Balcarce.",
-  },
-  "franco-zilocchi": {
-    name: "Franco Zilocchi",
-    role: "Batería y producción musical",
-    responsibilities: null,
-    credit: "Ingeniero de sonido y productor musical.",
-  },
-  "ariel-ponce": {
-    name: "Jorge Ariel Ponce",
-    role: "Diseño de iluminación",
-    responsibilities: null,
-    credit:
-      "Casi tres décadas en los teatros de la avenida Corrientes, con títulos como Stravaganza, Rent y Pretty Woman.",
-  },
-  "lucia-ohyama": {
-    name: "Lucía Ohyama",
-    role: "Producción",
-    responsibilities: null,
-    credit: "Producción ejecutiva y dirección de gira.",
-  },
-  "adamantia-andrianou": {
-    name: "Adamantia Andrianou",
-    role: "Social Media Manager",
-    responsibilities: null,
-    credit: "Formación en Estudios Teatrales; oriunda de Patras, Grecia.",
-  },
-};
-
-export const artistGroupHeadingsEs: Record<string, string> = {
-  Direction: "Dirección",
-  Dancers: "Bailarines",
-  Musicians: "Músicos",
-  "Creative Team": "Equipo Creativo",
-};
-
 const baseMediaCopy = {
   en: {
     play: "Play the official trailer",
@@ -491,157 +355,6 @@ export const mediaCopy = {
     gallery: "Galerie de La Muerte del Ángel, photo",
     previous: "Photo précédente",
     next: "Photo suivante",
-  },
-};
-
-export const artistGroupHeadingsFr: Record<string, string> = {
-  Direction: "Direction Artistique",
-  Dancers: "Danseurs",
-  Musicians: "Musiciens",
-  "Creative Team": "Équipe de Création",
-};
-
-export const artistsCopyFr: typeof artistsCopyEs = {
-  "leonardo-luizaga": {
-    name: "Leonardo Luizaga",
-    role: "Gabino",
-    responsibilities: "Mise en scène, chorégraphie et costumes",
-    credit:
-      "Plus jeune danseur de « Tango Pasión », membre de la compagnie de Juan Carlos Copes et lauréat du prix du Meilleur danseur aux « Premios Carlos ».",
-  },
-  "edgar-luizaga": {
-    name: "Edgar Luizaga",
-    role: "Charon",
-    responsibilities: "Mise en scène et chorégraphie aérienne",
-    credit:
-      "Formé au ballet au « Teatro Colón » et aux disciplines aériennes à l'Académie Fratellini, à Paris.",
-  },
-  "maia-roldan": {
-    name: "Maia Roldán",
-    role: "Amanda",
-    responsibilities: "Chorégraphie",
-    credit:
-      "Danseuse de la tournée « Soy » de Lali Espósito et de Wild Tango à Londres ; prix de la Meilleure chorégraphie jeune public aux « Premios Hugo ».",
-  },
-  "camila-alegre": {
-    name: "Camila Alegre",
-    role: "Chorégraphe associée",
-    responsibilities: null,
-    credit:
-      "Championne du monde de « Tango Escenario » et membre du jury des championnats du monde et d'Europe de tango.",
-  },
-  "ezequiel-lopez": {
-    name: "Ezequiel López",
-    role: "Chorégraphe associé",
-    responsibilities: null,
-    credit:
-      "Champion du monde de « Tango Escenario » et membre du jury des championnats du monde et d'Europe de tango.",
-  },
-  "evangelina-martinez": {
-    name: "Evangelina Martínez",
-    role: "Griseta",
-    responsibilities: null,
-    credit:
-      "Vice-championne du monde de « Tango Escenario », dont la danse jette des ponts entre tango et folklore.",
-  },
-  "nelson-leiva": {
-    name: "Nelson Leiva",
-    role: "Osvaldo",
-    responsibilities: null,
-    credit:
-      "Vice-champion du monde de « Tango Escenario », dont la danse jette des ponts entre tango et folklore.",
-  },
-  "soledad-mangia": {
-    name: "Soledad Mangia",
-    role: "Nocturna",
-    responsibilities: null,
-    credit: "Championne du « Festival Nacional de Cosquín » et partenaire de Julio Bocca.",
-  },
-  "fabrizio-munoz": {
-    name: "Francisco Muñoz",
-    role: "El Niño Bien",
-    responsibilities: null,
-    credit:
-      "Membre d'une nouvelle génération du tango, à l'affiche de « Rojo Tango » (Faena Hotel), du « Café de los Angelitos » et de « Señor Tango ».",
-  },
-  "federica-tobares": {
-    name: "Federica Tobares",
-    role: "Ivone",
-    responsibilities: null,
-    credit:
-      "Membre d'une nouvelle génération du tango, à l'affiche de « Rojo Tango » (Faena Hotel), du « Café de los Angelitos » et de « Señor Tango ».",
-  },
-  "sofia-orlando": {
-    name: "Sofía Orlando",
-    role: "Esthercita",
-    responsibilities: null,
-    credit:
-      "Membre du couple vedette de Buenos Ayres Wine en Corée du Sud et de la tournée européenne d'« El Sonido de mi Tierra », de Luis Pereyra.",
-  },
-  "heber-mallorquin": {
-    name: "Heber Mallorquín",
-    role: "Charro",
-    responsibilities: null,
-    credit:
-      "Membre du couple vedette de Buenos Ayres Wine en Corée du Sud et de la tournée européenne d'« El Sonido de mi Tierra », de Luis Pereyra.",
-  },
-  "matias-rubino": {
-    name: "Matías Rubino",
-    role: "Direction musicale et bandonéon",
-    responsibilities: null,
-    credit:
-      "Membre de l'« Orquesta Típica » de Rodolfo Mederos et des formations Otros Aires, Tanghetto et Narcotango.",
-  },
-  "roberto-minondi": {
-    name: "Roberto Minondi",
-    role: "Chant et guitare (El Tano)",
-    responsibilities: null,
-    credit:
-      "Cinq ans à l'« Esquina Carlos Gardel » ; chanteur de l'« Orquesta Típica Tanturi » et de « Romántica Milonguera ».",
-  },
-  "sergio-milman": {
-    name: "Sergio Milman",
-    role: "Piano",
-    responsibilities: null,
-    credit:
-      "Pendant douze ans, pianiste, arrangeur et directeur musical de l'« Orquesta Típica Percal ».",
-  },
-  "luiza-anastasio": {
-    name: "Luiza Anastásio",
-    role: "Violon",
-    responsibilities: null,
-    credit: "Docteure en musique de l'Université fédérale du Minas Gerais, au Brésil.",
-  },
-  "patricio-cotella": {
-    name: "Patricio Cotella",
-    role: "Contrebasse",
-    responsibilities: null,
-    credit: "Formé au sein de l'« Orquesta Escuela de Tango » dirigée par Emilio Balcarce.",
-  },
-  "franco-zilocchi": {
-    name: "Franco Zilocchi",
-    role: "Batterie et production musicale",
-    responsibilities: null,
-    credit: "Ingénieur du son et producteur.",
-  },
-  "ariel-ponce": {
-    name: "Jorge Ariel Ponce",
-    role: "Création lumière",
-    responsibilities: null,
-    credit:
-      "Près de trente ans dans les théâtres de l'« Avenida Corrientes », avec des spectacles tels que « Stravaganza », Rent et Pretty Woman.",
-  },
-  "lucia-ohyama": {
-    name: "Lucía Ohyama",
-    role: "Production",
-    responsibilities: null,
-    credit: "Production exécutive et direction de tournée.",
-  },
-  "adamantia-andrianou": {
-    name: "Adamantia Andrianou",
-    role: "Responsable des réseaux sociaux",
-    responsibilities: null,
-    credit: "Formation en études théâtrales ; originaire de Patras, en Grèce.",
   },
 };
 
@@ -727,6 +440,27 @@ export const showCopyFr = {
     "La sœur d'Amanda, pleine de chaleur et de sensibilité.",
     "Une présence optimiste du quartier.",
     "Une jeune femme du peuple, à l'esprit bien à elle.",
+  ],
+  bioHint: "Touchez chaque photo pour découvrir son histoire",
+  musiciansHeading: "Musiciens",
+  musiciansRoles: [
+    "Direction musicale et bandonéon",
+    "Voix et guitare",
+    "Piano",
+    "Violon",
+    "Contrebasse",
+    "Production musicale et batterie",
+  ],
+  creativeTeamHeading: "Équipe Créative",
+  creativeTeamRoles: [
+    "Mise en scène, chorégraphie et costumes",
+    "Mise en scène et chorégraphie aérienne",
+    "Chorégraphie",
+    "Chorégraphe associée",
+    "Chorégraphe associé",
+    "Création lumière",
+    "Production exécutive",
+    "Responsable des réseaux sociaux",
   ],
   trailerHeading: "Aperçu",
   galleryHeading: "Galerie",

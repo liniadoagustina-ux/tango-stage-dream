@@ -2,14 +2,28 @@ import { useEffect, useRef, useState } from "react";
 import { Trailer } from "@/components/Trailer";
 import { ShowGallery } from "@/components/ShowGallery";
 import { SectionHeading } from "@/components/SectionHeading";
+import { CastRow } from "@/components/CastRow";
+import { BioModal } from "@/components/BioModal";
 import { useReducedMotion } from "framer-motion";
 import { images } from "@/data/images";
 import { credits } from "@/data/show";
 import { artists } from "@/data/artists";
-import { showCopyEs, showCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
+import {
+  showCopyEs,
+  showCopyFr,
+  bookingLabel,
+  artistBiographiesEs,
+  artistBiographiesFr,
+  type Lang,
+} from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 import maiaRoldanDossierPortrait from "@/assets/cast-portraits/maia-roldan-dossier.jpg";
 import nelsonLeivaDossierPortrait from "@/assets/cast-portraits/nelson-leiva-dossier.jpg";
+import matiasRubinoPortrait from "@/assets/cast-portraits/matias-rubino.jpg";
+import robertoMinondiPortrait from "@/assets/cast-portraits/roberto-minondi.jpg";
+import sergioMilmanPortrait from "@/assets/cast-portraits/sergio-milman.jpg";
+import luizaAnastasioPortrait from "@/assets/cast-portraits/luiza-anastasio.jpg";
+import patricioCotellaPortrait from "@/assets/cast-portraits/patricio-cotella.jpg";
 
 const showLogoAsset = images["la-muerte-del-angel-137"];
 const block1Image = images["stage-2"];
@@ -73,15 +87,70 @@ function characterLabel(character: string | undefined, lang: Lang) {
   return character;
 }
 
+const bioHintEn = "Tap each photo to read their story";
+
+// "Musicians" section: two columns of three. Order matches musiciansRoles in
+// showCopyEs/showCopyFr — keep them in sync if this changes.
+const musiciansHeadingEn = "Musicians";
+const musiciansColumnsEn = [
+  [
+    {
+      slug: "matias-rubino",
+      role: "Musical Direction & Bandoneon",
+      portraitOverride: matiasRubinoPortrait,
+    },
+    { slug: "roberto-minondi", role: "Voice & Guitar", portraitOverride: robertoMinondiPortrait },
+    { slug: "sergio-milman", role: "Piano", portraitOverride: sergioMilmanPortrait },
+  ],
+  [
+    { slug: "luiza-anastasio", role: "Violin", portraitOverride: luizaAnastasioPortrait },
+    { slug: "patricio-cotella", role: "Double Bass", portraitOverride: patricioCotellaPortrait },
+    { slug: "franco-zilocchi", role: "Music Production & Drums" },
+  ],
+] as const;
+
+// "Creative Team" section: two columns of four. Order matches creativeTeamRoles
+// in showCopyEs/showCopyFr — keep them in sync if this changes.
+const creativeTeamHeadingEn = "Creative Team";
+const creativeTeamColumnsEn = [
+  [
+    { slug: "leonardo-luizaga", role: "Direction, Choreography & Costumes" },
+    { slug: "edgar-luizaga", role: "Direction & Aerial Choreography" },
+    { slug: "maia-roldan", role: "Choreography" },
+    { slug: "camila-alegre", role: "Associate Choreographer" },
+  ],
+  [
+    { slug: "ezequiel-lopez", role: "Associate Choreographer" },
+    { slug: "ariel-ponce", role: "Lighting Design" },
+    { slug: "lucia-ohyama", role: "Executive Production" },
+    { slug: "adamantia-andrianou", role: "Social Media Manager" },
+  ],
+] as const;
+
 export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const copy = lang === "fr" ? showCopyFr : lang === "es" ? showCopyEs : undefined;
   const pageCredits = copy?.credits ?? credits;
   const heroParagraphs = copy?.story ?? heroParagraphsEn;
   const castTexts = copy?.castTexts ?? castTextsEn;
+  const musiciansRoles = copy?.musiciansRoles;
+  const creativeTeamRoles = copy?.creativeTeamRoles;
   let castTextIndex = -1;
   const reducedMotion = useReducedMotion();
   const [barVisible, setBarVisible] = useState(true);
   const sentinelRef = useRef<HTMLDivElement>(null);
+
+  const [activeBio, setActiveBio] = useState<{ slug: string; label?: string } | null>(null);
+  const biographies =
+    lang === "fr" ? artistBiographiesFr : lang === "es" ? artistBiographiesEs : null;
+  const activeArtistData = activeBio ? artists.find((a) => a.slug === activeBio.slug) : undefined;
+  const modalArtist = activeArtistData
+    ? {
+        name: activeArtistData.name,
+        image: activeArtistData.image,
+        label: activeBio?.label,
+        bio: biographies?.[activeArtistData.slug] ?? activeArtistData.bio,
+      }
+    : null;
 
   useEffect(() => {
     const checkSentinel = () => {
@@ -187,10 +256,11 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
         </div>
       </section>
 
-      {/* The Cast */}
+      {/* The Characters */}
       <section className="section-y px-site bg-background surface-3">
         <div className="max-w-6xl mx-auto">
           <SectionHeading>{copy?.castSectionHeading ?? "The Characters"}</SectionHeading>
+          <p className="-mt-6 mb-8 text-sm text-foreground/70">{copy?.bioHint ?? bioHintEn}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
             {castColumnsEn.map((column, columnIndex) => (
               <div key={columnIndex}>
@@ -206,26 +276,94 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
                     );
                     const portrait =
                       "portraitOverride" in member ? member.portraitOverride : artist.image;
+                    const hasBio = artist.bio.length > 0;
                     return (
-                      <div key={member.slug} className="flex items-start gap-4">
-                        <img
-                          src={portrait}
-                          width={96}
-                          height={96}
-                          loading="lazy"
-                          alt={artist.name}
-                          className="h-24 w-24 shrink-0 object-cover object-center"
-                        />
-                        <div className="pt-1">
-                          <p className="font-medium text-foreground">{artist.name}</p>
-                          {character && (
-                            <p className="mt-0.5 text-sm uppercase tracking-[0.12em] text-gold">
-                              {character}
-                            </p>
-                          )}
-                          <p className="mt-1 text-base text-foreground leading-relaxed">{text}</p>
-                        </div>
-                      </div>
+                      <CastRow
+                        key={member.slug}
+                        name={artist.name}
+                        label={character}
+                        image={portrait}
+                        description={text}
+                        onOpen={
+                          hasBio
+                            ? () => setActiveBio({ slug: artist.slug, label: character })
+                            : undefined
+                        }
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Musicians */}
+      <section className="section-y px-site bg-background surface-1">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading>{copy?.musiciansHeading ?? musiciansHeadingEn}</SectionHeading>
+          <p className="-mt-6 mb-8 text-sm text-foreground/70">{copy?.bioHint ?? bioHintEn}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+            {musiciansColumnsEn.map((column, columnIndex) => (
+              <div key={columnIndex}>
+                <div className="space-y-8">
+                  {column.map((member, memberIndex) => {
+                    const artist = artists.find((a) => a.slug === member.slug);
+                    if (!artist) return null;
+                    const flatIndex = columnIndex * musiciansColumnsEn[0].length + memberIndex;
+                    const role = musiciansRoles?.[flatIndex] ?? member.role;
+                    const portrait =
+                      "portraitOverride" in member ? member.portraitOverride : artist.image;
+                    const hasBio = artist.bio.length > 0;
+                    return (
+                      <CastRow
+                        key={member.slug}
+                        name={artist.name}
+                        label={role}
+                        image={portrait}
+                        onOpen={
+                          hasBio
+                            ? () => setActiveBio({ slug: artist.slug, label: role })
+                            : undefined
+                        }
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Creative Team */}
+      <section className="section-y px-site bg-background surface-2">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeading>{copy?.creativeTeamHeading ?? creativeTeamHeadingEn}</SectionHeading>
+          <p className="-mt-6 mb-8 text-sm text-foreground/70">{copy?.bioHint ?? bioHintEn}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+            {creativeTeamColumnsEn.map((column, columnIndex) => (
+              <div key={columnIndex}>
+                <div className="space-y-8">
+                  {column.map((member, memberIndex) => {
+                    const artist = artists.find((a) => a.slug === member.slug);
+                    if (!artist) return null;
+                    const flatIndex = columnIndex * creativeTeamColumnsEn[0].length + memberIndex;
+                    const role = creativeTeamRoles?.[flatIndex] ?? member.role;
+                    const hasBio = artist.bio.length > 0;
+                    return (
+                      <CastRow
+                        key={member.slug}
+                        name={artist.name}
+                        label={role}
+                        image={artist.image}
+                        onOpen={
+                          hasBio
+                            ? () => setActiveBio({ slug: artist.slug, label: role })
+                            : undefined
+                        }
+                      />
                     );
                   })}
                 </div>
@@ -309,6 +447,8 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
           {copy?.datesCta ?? "Enquire about dates"}
         </a>
       </div>
+
+      <BioModal artist={modalArtist} lang={lang} onClose={() => setActiveBio(null)} />
     </div>
   );
 }
