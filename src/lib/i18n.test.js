@@ -51,10 +51,9 @@ describe("Language routing", () => {
     expect(homeCopy.es.welcomeCta).toBe("Conocé la compañía");
     expect(homeCopy.es.trailerCta).toBe("Ver el tráiler");
   });
-  test("Spanish our-shows card uses the supplied name, line and availability label", () => {
+  test("Spanish our-shows card uses the supplied name and line", () => {
     expect(homeCopy.es.showName).toBe("La Muerte del Ángel");
     expect(homeCopy.es.showLine).toBe("En Buenos Aires, la muerte baila al ritmo del tango.");
-    expect(homeCopy.es.availabilityLabel).toBe("Disponible para giras");
   });
   test("Spanish footer line uses the supplied text", () => {
     expect(footerCopy.es.tagline).toBe("Tango argentino, danza aérea y teatro físico.");

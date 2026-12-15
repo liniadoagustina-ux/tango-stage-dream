@@ -448,14 +448,9 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
             loading="lazy"
             className="h-[56px] w-[56px] md:h-[72px] md:w-[72px] object-contain flex-shrink-0"
           />
-          <div className="min-w-0">
-            <p className="font-serif uppercase text-primary text-base md:text-xl leading-tight">
-              La Muerte del Ángel
-            </p>
-            <span className="mt-2 inline-block bg-amber-400 text-black text-xs uppercase tracking-wide px-3 py-1 rounded-sm">
-              {copy?.availabilityLabel ?? "Available for touring"}
-            </span>
-          </div>
+          <p className="min-w-0 font-serif uppercase text-primary text-base md:text-xl leading-tight">
+            La Muerte del Ángel
+          </p>
         </div>
         <a
           href="mailto:luizagabros@gmail.com"
