@@ -233,19 +233,6 @@ export const showCopyEs = {
   ],
   trailerHeading: "Adelanto",
   galleryHeading: "Galería",
-  creditsHeading: "Créditos",
-  credits: [
-    { role: "Idea, dirección y producción general", name: "Leonardo Luizaga y Edgar Luizaga" },
-    { role: "Coreografía", name: "Leonardo Luizaga, Edgar Luizaga y Maia Roldán" },
-    { role: "Coreógrafos asociados", name: "Camila Alegre y Ezequiel López" },
-    { role: "Coreografía aérea", name: "Edgar Luizaga" },
-    { role: "Dirección musical", name: "Matías Rubino" },
-    { role: "Producción musical", name: "Franco Zilocchi" },
-    { role: "Diseño de vestuario", name: "Leonardo Luizaga, con la asistencia de Silvana Ursula" },
-    { role: "Diseño de iluminación", name: "Jorge Ariel Ponce" },
-    { role: "Técnicos aéreos", name: "Flavio Lilli y Darío Diaco" },
-    { role: "Asistencia de producción", name: "Lucía Ohyama" },
-  ],
 };
 
 export const companyCopyEs = {
@@ -470,19 +457,6 @@ export const showCopyFr = {
   ],
   trailerHeading: "Aperçu",
   galleryHeading: "Galerie",
-  creditsHeading: "Générique",
-  credits: [
-    { role: "Idée, mise en scène et production", name: "Leonardo Luizaga et Edgar Luizaga" },
-    { role: "Chorégraphie", name: "Leonardo Luizaga, Edgar Luizaga et Maia Roldán" },
-    { role: "Chorégraphes associés", name: "Camila Alegre et Ezequiel López" },
-    { role: "Chorégraphie aérienne", name: "Edgar Luizaga" },
-    { role: "Direction musicale", name: "Matías Rubino" },
-    { role: "Production musicale", name: "Franco Zilocchi" },
-    { role: "Costumes", name: "Leonardo Luizaga, assisté de Silvana Ursula" },
-    { role: "Création lumière", name: "Jorge Ariel Ponce" },
-    { role: "Techniciens aériens", name: "Flavio Lilli et Darío Diaco" },
-    { role: "Assistante de production", name: "Lucía Ohyama" },
-  ],
 };
 
 // Supplied Spanish full biographies; artists not listed retain their original biography.

@@ -7,34 +7,12 @@ import {
   homeCopy,
   heroCopy,
   footerCopy,
-  showCopyEs,
-  showCopyFr,
   preferredLanguage,
   artistBiographiesFr,
 } from "./i18n";
 import { pageSEO } from "./seo";
 
 describe("Language routing", () => {
-  test("French aerial choreography is credited to Edgar Luizaga", () => {
-    expect(showCopyFr.credits.find((credit) => credit.role === "Chorégraphie aérienne")?.name).toBe(
-      "Edgar Luizaga",
-    );
-  });
-  test("French production assistance is credited to Lucía Ohyama", () => {
-    expect(
-      showCopyFr.credits.find((credit) => credit.role === "Assistante de production")?.name,
-    ).toBe("Lucía Ohyama");
-  });
-  test("Spanish aerial choreography is credited to Edgar Luizaga", () => {
-    expect(showCopyEs.credits.find((credit) => credit.role === "Coreografía aérea")?.name).toBe(
-      "Edgar Luizaga",
-    );
-  });
-  test("Spanish production assistance is credited to Lucía Ohyama", () => {
-    expect(
-      showCopyEs.credits.find((credit) => credit.role === "Asistencia de producción")?.name,
-    ).toBe("Lucía Ohyama");
-  });
   test("Spanish pages live under /es and English paths stay unchanged", () => {
     expect(pathForLang("/", "es")).toBe("/es");
     expect(pathForLang("/show", "es")).toBe("/es/show");
