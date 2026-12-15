@@ -14,7 +14,7 @@ import nelsonLeivaDossierPortrait from "@/assets/cast-portraits/nelson-leiva-dos
 const showLogoAsset = images["la-muerte-del-angel-137"];
 const block1Image = images["stage-2"];
 const block2Image = images["stage-3"];
-const HERO_VIDEO_VERSION = "7";
+const HERO_VIDEO_VERSION = "8";
 
 const heroParagraphsEn = [
   "Buenos Aires, the 1980s. Amanda and Gabino have a passionate love until Charon, the mythical ferryman of the dead, enters the world of the living to claim Amanda's soul.",
@@ -35,29 +35,23 @@ const block2Alt = {
   fr: "L'orchestre en direct sur scène",
 };
 
-// "The Cast" section: two columns of five members each. Order matches the
-// castTexts arrays in showCopyEs/showCopyFr — keep them in sync if this changes.
+// "The Characters" section: two columns of five members each. Order matches
+// the castTexts arrays in showCopyEs/showCopyFr — keep them in sync if this changes.
 const castColumnsEn = [
-  {
-    heading: "The characters",
-    members: [
-      { slug: "leonardo-luizaga", character: "Gabino" },
-      { slug: "edgar-luizaga", character: "Charon" },
-      { slug: "nelson-leiva", portraitOverride: nelsonLeivaDossierPortrait },
-      { slug: "heber-mallorquin" },
-      { slug: "fabrizio-munoz" },
-    ],
-  },
-  {
-    heading: "Their stories",
-    members: [
-      { slug: "maia-roldan", character: "Amanda", portraitOverride: maiaRoldanDossierPortrait },
-      { slug: "soledad-mangia" },
-      { slug: "evangelina-martinez" },
-      { slug: "sofia-orlando" },
-      { slug: "federica-tobares" },
-    ],
-  },
+  [
+    { slug: "leonardo-luizaga", character: "Gabino" },
+    { slug: "edgar-luizaga", character: "Charon" },
+    { slug: "nelson-leiva", character: "Osvaldo", portraitOverride: nelsonLeivaDossierPortrait },
+    { slug: "heber-mallorquin", character: "Charro" },
+    { slug: "fabrizio-munoz", character: "Niño Bien" },
+  ],
+  [
+    { slug: "maia-roldan", character: "Amanda", portraitOverride: maiaRoldanDossierPortrait },
+    { slug: "soledad-mangia", character: "Nocturna" },
+    { slug: "evangelina-martinez", character: "Griseta" },
+    { slug: "sofia-orlando", character: "Esthercita" },
+    { slug: "federica-tobares", character: "Ivone" },
+  ],
 ] as const;
 
 const castTextsEn = [
@@ -83,7 +77,6 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const copy = lang === "fr" ? showCopyFr : lang === "es" ? showCopyEs : undefined;
   const pageCredits = copy?.credits ?? credits;
   const heroParagraphs = copy?.story ?? heroParagraphsEn;
-  const castColumnHeadings = copy?.castColumnHeadings ?? ["The characters", "Their stories"];
   const castTexts = copy?.castTexts ?? castTextsEn;
   let castTextIndex = -1;
   const reducedMotion = useReducedMotion();
@@ -197,15 +190,12 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
       {/* The Cast */}
       <section className="section-y px-site bg-background surface-3">
         <div className="max-w-6xl mx-auto">
-          <SectionHeading>{copy?.castSectionHeading ?? "The Cast"}</SectionHeading>
+          <SectionHeading>{copy?.castSectionHeading ?? "The Characters"}</SectionHeading>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
             {castColumnsEn.map((column, columnIndex) => (
-              <div key={column.heading}>
-                <h3 className="font-serif uppercase text-foreground text-xl md:text-2xl mb-6">
-                  {castColumnHeadings[columnIndex]}
-                </h3>
+              <div key={columnIndex}>
                 <div className="space-y-8">
-                  {column.members.map((member) => {
+                  {column.map((member) => {
                     castTextIndex += 1;
                     const artist = artists.find((a) => a.slug === member.slug);
                     if (!artist) return null;

@@ -197,8 +197,7 @@ export const showCopyEs = {
   proposalHeading: "Un Lenguaje Compartido",
   proposalText:
     "Narrada a través del lenguaje expresivo del tango argentino, enriquecido con elementos del folklore y de la danza aérea en straps, aro y arnés, La Muerte del Ángel reimagina el mito de Caronte, el barquero del inframundo, desde la cultura argentina. Una obra de danza teatro que une mito, movimiento y emoción, con orquesta en vivo sobre el escenario.",
-  castSectionHeading: "El Elenco",
-  castColumnHeadings: ["Los personajes", "Sus historias"] as [string, string],
+  castSectionHeading: "Los Personajes",
   castTexts: [
     "El amor de Amanda, llevado más allá de los límites de esta vida.",
     "El barquero entre los vivos y el más allá.",
@@ -716,8 +715,7 @@ export const showCopyFr = {
   proposalHeading: "Un Langage Partagé",
   proposalText:
     "Portée par le langage expressif du tango argentin, enrichie d'éléments du folklore et de danse aérienne sur sangles, cerceau et harnais, La Muerte del Ángel réinvente le mythe de Charon, le passeur des enfers, à travers la culture argentine. Une œuvre de danse-théâtre qui unit mythe, mouvement et émotion, avec un orchestre sur scène.",
-  castSectionHeading: "La Distribution",
-  castColumnHeadings: ["Les personnages", "Leurs histoires"] as [string, string],
+  castSectionHeading: "Les Personnages",
   castTexts: [
     "L'amour d'Amanda, entraîné au-delà des limites de cette vie.",
     "Le passeur entre les vivants et l'au-delà.",
