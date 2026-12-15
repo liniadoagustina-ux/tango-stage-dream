@@ -49,7 +49,7 @@ const block2Alt = {
   fr: "L'orchestre en direct sur scène",
 };
 
-// "The Characters" section: two columns of five members each. Order matches
+// "The Cast" section: two columns of five members each. Order matches
 // the castTexts arrays in showCopyEs/showCopyFr — keep them in sync if this changes.
 const castColumnsEn = [
   [
@@ -88,10 +88,12 @@ function characterLabel(character: string | undefined, lang: Lang) {
 }
 
 const bioHintEn = "Tap each photo to read their story";
+const castTaglineEn = "The characters and their stories";
 
 // "Musicians" section: two columns of three. Order matches musiciansRoles in
 // showCopyEs/showCopyFr — keep them in sync if this changes.
 const musiciansHeadingEn = "Musicians";
+const musiciansTaglineEn = "The sound of the story";
 const musiciansColumnsEn = [
   [
     {
@@ -112,6 +114,7 @@ const musiciansColumnsEn = [
 // "Creative Team" section: two columns of four. Order matches creativeTeamRoles
 // in showCopyEs/showCopyFr — keep them in sync if this changes.
 const creativeTeamHeadingEn = "Creative Team";
+const creativeTeamTaglineEn = "Behind the performance";
 const creativeTeamColumnsEn = [
   [
     { slug: "leonardo-luizaga", role: "Direction, Choreography & Costumes" },
@@ -126,6 +129,29 @@ const creativeTeamColumnsEn = [
     { slug: "adamantia-andrianou", role: "Social Media Manager" },
   ],
 ] as const;
+
+function PeopleSectionHeading({
+  title,
+  tagline,
+  hint,
+}: {
+  title: string;
+  tagline: string;
+  hint: string;
+}) {
+  return (
+    <div className="mb-12 text-center">
+      <span className="mx-auto mb-4 block h-px w-16 bg-primary" />
+      <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] text-balance leading-none">
+        {title}
+      </h2>
+      <p className="mx-auto mt-6 max-w-[760px] text-balance text-[18px] md:text-[22px] text-foreground">
+        {tagline}
+      </p>
+      <p className="mt-3 text-sm text-foreground/70">{hint}</p>
+    </div>
+  );
+}
 
 export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const copy = lang === "fr" ? showCopyFr : lang === "es" ? showCopyEs : undefined;
@@ -256,11 +282,14 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
         </div>
       </section>
 
-      {/* The Characters */}
+      {/* The Cast */}
       <section className="section-y px-site bg-background surface-3">
         <div className="max-w-6xl mx-auto">
-          <SectionHeading>{copy?.castSectionHeading ?? "The Characters"}</SectionHeading>
-          <p className="-mt-6 mb-8 text-sm text-foreground/70">{copy?.bioHint ?? bioHintEn}</p>
+          <PeopleSectionHeading
+            title={copy?.castSectionHeading ?? "The Cast"}
+            tagline={copy?.castTagline ?? castTaglineEn}
+            hint={copy?.bioHint ?? bioHintEn}
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
             {castColumnsEn.map((column, columnIndex) => (
               <div key={columnIndex}>
@@ -302,8 +331,11 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
       {/* Musicians */}
       <section className="section-y px-site bg-background surface-1">
         <div className="max-w-6xl mx-auto">
-          <SectionHeading>{copy?.musiciansHeading ?? musiciansHeadingEn}</SectionHeading>
-          <p className="-mt-6 mb-8 text-sm text-foreground/70">{copy?.bioHint ?? bioHintEn}</p>
+          <PeopleSectionHeading
+            title={copy?.musiciansHeading ?? musiciansHeadingEn}
+            tagline={copy?.musiciansTagline ?? musiciansTaglineEn}
+            hint={copy?.bioHint ?? bioHintEn}
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
             {musiciansColumnsEn.map((column, columnIndex) => (
               <div key={columnIndex}>
@@ -340,8 +372,11 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
       {/* Creative Team */}
       <section className="section-y px-site bg-background surface-2">
         <div className="max-w-6xl mx-auto">
-          <SectionHeading>{copy?.creativeTeamHeading ?? creativeTeamHeadingEn}</SectionHeading>
-          <p className="-mt-6 mb-8 text-sm text-foreground/70">{copy?.bioHint ?? bioHintEn}</p>
+          <PeopleSectionHeading
+            title={copy?.creativeTeamHeading ?? creativeTeamHeadingEn}
+            tagline={copy?.creativeTeamTagline ?? creativeTeamTaglineEn}
+            hint={copy?.bioHint ?? bioHintEn}
+          />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
             {creativeTeamColumnsEn.map((column, columnIndex) => (
               <div key={columnIndex}>

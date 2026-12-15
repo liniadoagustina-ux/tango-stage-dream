@@ -194,7 +194,8 @@ export const showCopyEs = {
   proposalHeading: "Un Lenguaje Compartido",
   proposalText:
     "Narrada a través del lenguaje expresivo del tango argentino, enriquecido con elementos del folklore y de la danza aérea en straps, aro y arnés, La Muerte del Ángel reimagina el mito de Caronte, el barquero del inframundo, desde la cultura argentina. Una obra de danza teatro que une mito, movimiento y emoción, con orquesta en vivo sobre el escenario.",
-  castSectionHeading: "Los Personajes",
+  castSectionHeading: "El Elenco",
+  castTagline: "Los personajes y sus historias",
   castTexts: [
     "El amor de Amanda, llevado más allá de los límites de esta vida.",
     "El barquero entre los vivos y el más allá.",
@@ -209,6 +210,7 @@ export const showCopyEs = {
   ],
   bioHint: "Tocá cada foto para conocer su historia",
   musiciansHeading: "Músicos",
+  musiciansTagline: "El sonido de la historia",
   musiciansRoles: [
     "Dirección musical y bandoneón",
     "Voz y guitarra",
@@ -218,6 +220,7 @@ export const showCopyEs = {
     "Producción musical y batería",
   ],
   creativeTeamHeading: "Equipo Creativo",
+  creativeTeamTagline: "Detrás de la puesta",
   creativeTeamRoles: [
     "Dirección, coreografía y vestuario",
     "Dirección y coreografía aérea",
@@ -428,7 +431,8 @@ export const showCopyFr = {
   proposalHeading: "Un Langage Partagé",
   proposalText:
     "Portée par le langage expressif du tango argentin, enrichie d'éléments du folklore et de danse aérienne sur sangles, cerceau et harnais, La Muerte del Ángel réinvente le mythe de Charon, le passeur des enfers, à travers la culture argentine. Une œuvre de danse-théâtre qui unit mythe, mouvement et émotion, avec un orchestre sur scène.",
-  castSectionHeading: "Les Personnages",
+  castSectionHeading: "La Distribution",
+  castTagline: "Les personnages et leurs histoires",
   castTexts: [
     "L'amour d'Amanda, entraîné au-delà des limites de cette vie.",
     "Le passeur entre les vivants et l'au-delà.",
@@ -443,6 +447,7 @@ export const showCopyFr = {
   ],
   bioHint: "Touchez chaque photo pour découvrir son histoire",
   musiciansHeading: "Musiciens",
+  musiciansTagline: "Le son de l'histoire",
   musiciansRoles: [
     "Direction musicale et bandonéon",
     "Voix et guitare",
@@ -452,6 +457,7 @@ export const showCopyFr = {
     "Production musicale et batterie",
   ],
   creativeTeamHeading: "Équipe Créative",
+  creativeTeamTagline: "Derrière le spectacle",
   creativeTeamRoles: [
     "Mise en scène, chorégraphie et costumes",
     "Mise en scène et chorégraphie aérienne",
