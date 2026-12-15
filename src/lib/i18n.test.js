@@ -54,23 +54,21 @@ describe("Language routing", () => {
     expect(heroCopy.es.primary).toBe("Conocé el show");
     expect(heroCopy.es.secondary).toBe("Ver el trailer");
   });
-  test("Spanish home line under the hero and the three cards use the supplied texts", () => {
-    expect(homeCopy.es.manifesto).toBe(
-      "El tango es su punto de partida: un lenguaje vivo que deconstruyen y reconfiguran en diálogo con el circo, el teatro físico y el diseño visual.",
+  test("Spanish intro section uses the supplied title and text", () => {
+    expect(homeCopy.es.introTitle).toBe("El amor, más allá de los límites de la vida");
+    expect(homeCopy.es.introText).toBe(
+      "Tango – La Muerte del Ángel es una producción de danza-teatro que reinventa el mito de Caronte, el barquero del inframundo, a través de la mirada de la cultura argentina.",
     );
-    expect(homeCopy.es.pillars.map((p) => p.text)).toEqual([
-      "La pareja, origen y centro de cada escena.",
-      "Straps, aro y arnés: cuerpos suspendidos sobre la orquesta en vivo.",
-      "Una historia narrada sin palabras, desde una celebración de barrio hasta los umbrales del inframundo.",
-    ]);
+    expect(homeCopy.es.introCta).toBe("Conocé el show");
   });
-  test("Spanish production card drops the duration and keeps the supplied line", () => {
-    expect(homeCopy.es.showText).toBe(
-      "El mito de Caronte, narrado a través del tango, el folklore y la danza aérea, con orquesta en vivo.",
-    );
-    expect(homeCopy.es.showText).not.toContain("70 minutos");
-    expect(homeCopy.es.showCta).toBe("Conocé el show");
-    expect(homeCopy.es.castLink).toBe("Conocé a los artistas");
+  test("Spanish production-at-a-glance rows drop the duration and keep the supplied values", () => {
+    expect(homeCopy.es.glanceRows.map((r) => r.value)).toEqual([
+      "Buenos Aires, años 80",
+      "Un amor que desafió a la muerte",
+      "Tango, teatro, folklore, danza aérea y música en vivo",
+      "Leonardo Luizaga y Edgar Luizaga",
+    ]);
+    expect(JSON.stringify(homeCopy.es.glanceRows)).not.toContain("70 minutos");
   });
   test("Spanish footer line uses the supplied text", () => {
     expect(footerCopy.es.tagline).toBe("Tango argentino, danza aérea y teatro físico.");
