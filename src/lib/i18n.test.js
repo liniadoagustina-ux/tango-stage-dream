@@ -54,21 +54,17 @@ describe("Language routing", () => {
     expect(heroCopy.es.primary).toBe("Conocé el show");
     expect(heroCopy.es.secondary).toBe("Ver el trailer");
   });
-  test("Spanish intro section uses the supplied title and text", () => {
-    expect(homeCopy.es.introTitle).toBe("El amor, más allá de los límites de la vida");
-    expect(homeCopy.es.introText).toBe(
-      "Tango – La Muerte del Ángel es una producción de danza-teatro que reinventa el mito de Caronte, el barquero del inframundo, a través de la mirada de la cultura argentina.",
+  test("Spanish welcome section uses the supplied title and text", () => {
+    expect(homeCopy.es.welcomeTitle).toBe("Donde el tango alza vuelo");
+    expect(homeCopy.es.welcomeText).toBe(
+      "Leonardo y Edgar Luizaga funden el tango argentino con la danza aérea y el teatro físico en un lenguaje escénico propio. El tango es su punto de partida: un lenguaje vivo que deconstruyen y reconfiguran en diálogo con el circo, el teatro físico y el diseño visual.",
     );
-    expect(homeCopy.es.introCta).toBe("Conocé el show");
+    expect(homeCopy.es.welcomeCta).toBe("Conocé la compañía");
   });
-  test("Spanish production-at-a-glance rows drop the duration and keep the supplied values", () => {
-    expect(homeCopy.es.glanceRows.map((r) => r.value)).toEqual([
-      "Buenos Aires, años 80",
-      "Un amor que desafió a la muerte",
-      "Tango, teatro, folklore, danza aérea y música en vivo",
-      "Leonardo Luizaga y Edgar Luizaga",
-    ]);
-    expect(JSON.stringify(homeCopy.es.glanceRows)).not.toContain("70 minutos");
+  test("Spanish our-shows card uses the supplied name, line and availability label", () => {
+    expect(homeCopy.es.showName).toBe("La Muerte del Ángel");
+    expect(homeCopy.es.showLine).toBe("En Buenos Aires, la muerte baila al ritmo del tango.");
+    expect(homeCopy.es.availabilityLabel).toBe("Disponible para giras");
   });
   test("Spanish footer line uses the supplied text", () => {
     expect(footerCopy.es.tagline).toBe("Tango argentino, danza aérea y teatro físico.");

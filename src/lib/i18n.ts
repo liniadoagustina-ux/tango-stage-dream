@@ -106,13 +106,17 @@ export const heroCopy = {
 
 export const homeCopy = {
   fr: {
-    introTitle: "L'amour, au-delà des limites de la vie",
-    introTagline: "À Buenos Aires, la mort danse au rythme du tango.",
-    introText:
-      "Tango – La Muerte del Ángel est une production de danse-théâtre qui réinvente le mythe de Charon, le passeur des enfers, à travers le regard de la culture argentine.",
-    introCta: "Découvrir le spectacle",
-    introPosterAlt: "Affiche de Tango – La Muerte del Ángel",
+    welcomeTitle: "Là où le tango prend son envol",
+    welcomeText:
+      "Leonardo et Edgar Luizaga fondent le tango argentin, la danse aérienne et le théâtre physique en un langage scénique singulier. Le tango est leur point de départ : un langage vivant qu'ils déconstruisent et recomposent en dialogue avec le cirque, le théâtre physique et la création visuelle.",
+    welcomeCta: "Découvrir la compagnie",
+    companyTo: "/fr/company",
+    ourShowsHeading: "Nos spectacles",
+    showName: "La Muerte del Ángel",
+    showLine: "À Buenos Aires, la mort danse au rythme du tango.",
+    availabilityLabel: "Disponible en tournée",
     showTo: "/fr/show",
+    showPosterAlt: "Affiche de Tango – La Muerte del Ángel",
     languagesTitle: "Un même langage",
     languagesLabels: ["Tango", "Théâtre", "Musique", "Aérien"],
     languagesAlts: [
@@ -120,18 +124,6 @@ export const homeCopy = {
       "Un interprète chantant au micro sous une lumière dramatique",
       "Une violoniste jouant sur une scène plongée dans la pénombre",
       "Une artiste suspendue dans les airs avec un harnais aérien",
-    ],
-    loveQuote: "Un amour qui défie la mort",
-    loveAlt: "Un couple de tango dans une étreinte intense sur scène, entouré de fleurs",
-    glanceHeading: "Le spectacle, en un coup d'œil",
-    glanceRows: [
-      { label: "Lieu", value: "Buenos Aires, dans les années 1980" },
-      { label: "Inspiration", value: "Un amour qui a défié la mort" },
-      {
-        label: "Sur scène",
-        value: "Tango, théâtre, folklore, danse aérienne et musique en direct",
-      },
-      { label: "Mise en scène", value: "Leonardo Luizaga et Edgar Luizaga" },
     ],
     creatorsKicker: "Les Créateurs",
     creatorsTitle: "Luizaga Brothers",
@@ -143,20 +135,23 @@ export const homeCopy = {
     creatorsLink: "Découvrir la compagnie",
     creatorsPhotoAlt:
       "Leonardo et Edgar Luizaga souriant ensemble dans un portrait en noir et blanc",
-    companyTo: "/fr/company",
     closingKicker: "Réservations et Programmation",
     closingTitle: "Portez l'histoire sur votre scène",
     closingPhotoAlt:
       "L'ensemble des danseurs et musiciens réunis sur scène sous des lumières éclatantes",
   },
   en: {
-    introTitle: "Love, beyond the limits of life",
-    introTagline: "In Buenos Aires, death dances to the rhythm of tango.",
-    introText:
-      "Tango – La Muerte del Ángel is a dance-theatre production that reimagines the myth of Charon, the ferryman of the underworld, through the lens of Argentine culture.",
-    introCta: "Discover the show",
-    introPosterAlt: "Poster for Tango – La Muerte del Ángel",
+    welcomeTitle: "Where tango takes flight",
+    welcomeText:
+      "Leonardo and Edgar Luizaga fuse Argentine tango, aerial performance and physical theatre. Tango is their starting point: taken apart and rebuilt with circus, physical theatre and visual design.",
+    welcomeCta: "Meet the company",
+    companyTo: "/company",
+    ourShowsHeading: "Our shows",
+    showName: "La Muerte del Ángel",
+    showLine: "In Buenos Aires, death dances to the rhythm of tango.",
+    availabilityLabel: "Available for touring",
     showTo: "/show",
+    showPosterAlt: "Poster for Tango – La Muerte del Ángel",
     languagesTitle: "One shared language",
     languagesLabels: ["Tango", "Theatre", "Music", "Aerial"],
     languagesAlts: [
@@ -164,15 +159,6 @@ export const homeCopy = {
       "A performer singing into a microphone under dramatic stage light",
       "A violinist playing on a dimly lit stage",
       "A performer suspended in the air on an aerial harness",
-    ],
-    loveQuote: "A love that defies death",
-    loveAlt: "A tango couple locked in an intense embrace on the stage floor, flowers scattered beside them",
-    glanceHeading: "The Production at a Glance",
-    glanceRows: [
-      { label: "Setting", value: "Buenos Aires, the 1980s" },
-      { label: "Inspiration", value: "A love that defied death" },
-      { label: "Onstage", value: "Tango, theatre, folklore, aerial and live music" },
-      { label: "Direction", value: "Leonardo Luizaga & Edgar Luizaga" },
     ],
     creatorsKicker: "The Creators",
     creatorsTitle: "Luizaga Brothers",
@@ -183,20 +169,23 @@ export const homeCopy = {
     ],
     creatorsLink: "Meet the company",
     creatorsPhotoAlt: "Leonardo and Edgar Luizaga smiling together in a black-and-white portrait",
-    companyTo: "/company",
     closingKicker: "Booking & Programming",
     closingTitle: "Bring the Story to Your Stage",
     closingPhotoAlt:
       "The full ensemble of dancers and musicians standing together on stage under bright lights",
   },
   es: {
-    introTitle: "El amor, más allá de los límites de la vida",
-    introTagline: "En Buenos Aires, la muerte baila al ritmo del tango.",
-    introText:
-      "Tango – La Muerte del Ángel es una producción de danza-teatro que reinventa el mito de Caronte, el barquero del inframundo, a través de la mirada de la cultura argentina.",
-    introCta: "Conocé el show",
-    introPosterAlt: "Afiche de Tango – La Muerte del Ángel",
+    welcomeTitle: "Donde el tango alza vuelo",
+    welcomeText:
+      "Leonardo y Edgar Luizaga funden el tango argentino con la danza aérea y el teatro físico en un lenguaje escénico propio. El tango es su punto de partida: un lenguaje vivo que deconstruyen y reconfiguran en diálogo con el circo, el teatro físico y el diseño visual.",
+    welcomeCta: "Conocé la compañía",
+    companyTo: "/es/company",
+    ourShowsHeading: "Nuestros espectáculos",
+    showName: "La Muerte del Ángel",
+    showLine: "En Buenos Aires, la muerte baila al ritmo del tango.",
+    availabilityLabel: "Disponible para giras",
     showTo: "/es/show",
+    showPosterAlt: "Afiche de Tango – La Muerte del Ángel",
     languagesTitle: "Un mismo lenguaje",
     languagesLabels: ["Tango", "Teatro", "Música", "Aéreo"],
     languagesAlts: [
@@ -204,18 +193,6 @@ export const homeCopy = {
       "Un intérprete cantando con un micrófono bajo una luz dramática",
       "Una violinista tocando en un escenario en penumbra",
       "Una artista suspendida en el aire con un arnés aéreo",
-    ],
-    loveQuote: "Un amor que desafía a la muerte",
-    loveAlt: "Una pareja de tango en un abrazo intenso sobre el escenario, con flores a su lado",
-    glanceHeading: "La producción, de un vistazo",
-    glanceRows: [
-      { label: "Escenario", value: "Buenos Aires, años 80" },
-      { label: "Inspiración", value: "Un amor que desafió a la muerte" },
-      {
-        label: "En escena",
-        value: "Tango, teatro, folklore, danza aérea y música en vivo",
-      },
-      { label: "Dirección", value: "Leonardo Luizaga y Edgar Luizaga" },
     ],
     creatorsKicker: "Los Creadores",
     creatorsTitle: "Luizaga Brothers",
@@ -226,7 +203,6 @@ export const homeCopy = {
     ],
     creatorsLink: "Conocé la compañía",
     creatorsPhotoAlt: "Leonardo y Edgar Luizaga sonriendo juntos en un retrato en blanco y negro",
-    companyTo: "/es/company",
     closingKicker: "Reservas y Programación",
     closingTitle: "Llevá la Historia a tu Escenario",
     closingPhotoAlt:

@@ -1,14 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Hero } from "@/components/Hero";
-import { SectionHeading } from "@/components/SectionHeading";
-import { homeCopy, bookingLabel, type Lang } from "@/lib/i18n";
+import { homeCopy, footerCopy, bookingLabel, type Lang } from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 import tangoPhoto from "@/assets/home-languages/tango.jpg";
 import theatrePhoto from "@/assets/home-languages/theatre.jpg";
 import musicPhoto from "@/assets/home-languages/music.jpg";
 import aerialPhoto from "@/assets/home-languages/aerial.jpg";
-import loveDefiesDeath from "@/assets/home/love-defies-death.jpg";
 import luizagaBrothers from "@/assets/home/luizaga-brothers.jpg";
 import companyEnsemble from "@/assets/home/company-ensemble.jpg";
 
@@ -26,43 +24,63 @@ export function HomePage({ lang }: { lang: Lang }) {
     <>
       <Hero lang={lang} />
 
-      {/* Introduction */}
+      {/* Welcome to the company */}
       <section className="section-y px-site bg-background surface-2">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-[45fr_55fr] gap-10 md:gap-16 items-center">
-          <div>
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-[760px]">
             <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] leading-none text-balance">
-              {copy.introTitle}
+              {copy.welcomeTitle}
             </h2>
             <p className="mt-6 text-gold text-[22px] md:text-[28px] leading-snug text-balance">
-              {copy.introTagline}
+              {footerCopy[lang].tagline}
             </p>
-            <p className="mt-6 max-w-xl text-foreground/90 text-base md:text-lg leading-relaxed">
-              {copy.introText}
+            <p className="mt-6 text-foreground/90 text-base md:text-lg leading-relaxed">
+              {copy.welcomeText}
             </p>
             <Button asChild className="h-auto mt-8">
               <Link
-                to={copy.showTo}
+                to={copy.companyTo}
                 className="inline-flex items-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.12em] rounded-sm"
               >
-                {copy.introCta}
+                {copy.welcomeCta}
               </Link>
             </Button>
           </div>
-          <div>
-            <img
-              src={showPoster}
-              alt={copy.introPosterAlt}
-              loading="lazy"
-              width={1448}
-              height={1086}
-              className="w-full h-auto"
-            />
+        </div>
+      </section>
+
+      {/* Our shows */}
+      <section className="section-y px-site bg-background surface-1">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] leading-none mb-10">
+            {copy.ourShowsHeading}
+          </h2>
+          <div className="flex gap-6 overflow-x-auto">
+            <Link to={copy.showTo} className="group block w-full md:w-[360px] shrink-0">
+              <div className="aspect-[3/4] overflow-hidden">
+                <img
+                  src={showPoster}
+                  alt={copy.showPosterAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-center transition-transform duration-[400ms] ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+              <div className="mt-4">
+                <h3 className="font-serif uppercase text-gold text-2xl leading-none">
+                  {copy.showName}
+                </h3>
+                <span className="mt-2 inline-block bg-amber-400 text-black text-xs uppercase tracking-wide px-3 py-1 rounded-sm">
+                  {copy.availabilityLabel}
+                </span>
+                <p className="mt-3 text-foreground/90">{copy.showLine}</p>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* One shared language */}
-      <section className="section-y bg-background surface-1">
+      <section className="section-y bg-background surface-2">
         <div className="px-6 md:px-0">
           <div className="relative mx-auto max-w-[1100px] aspect-[1.07/1] overflow-hidden">
             <div className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-black/70 to-transparent pt-4 pb-10 md:pt-6 md:pb-14">
@@ -88,40 +106,6 @@ export function HomePage({ lang }: { lang: Lang }) {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* A love that defies death */}
-      <section className="relative w-full h-[70svh] md:h-[80vh] overflow-hidden bg-background">
-        <img
-          src={loveDefiesDeath}
-          alt={copy.loveAlt}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
-        <div className="relative z-10 flex h-full items-center px-site">
-          <p className="max-w-[320px] md:max-w-[600px] font-serif italic font-semibold text-foreground text-[40px] md:text-[72px] leading-[1.05] text-balance">
-            {copy.loveQuote}
-          </p>
-        </div>
-      </section>
-
-      {/* The production at a glance */}
-      <section className="section-y px-site bg-background surface-2">
-        <div className="max-w-4xl mx-auto">
-          <SectionHeading align="center">{copy.glanceHeading}</SectionHeading>
-          <dl className="mx-auto max-w-[760px] border-t border-foreground/15">
-            {copy.glanceRows.map((row) => (
-              <div
-                key={row.label}
-                className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-1 md:gap-6 py-5 border-b border-foreground/15"
-              >
-                <dt className="uppercase text-gold text-sm tracking-[0.15em]">{row.label}</dt>
-                <dd className="text-foreground text-lg">{row.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
