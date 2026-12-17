@@ -4,7 +4,7 @@ import { Hero } from "@/components/Hero";
 import { homeCopy, footerCopy, bookingLabel, mediaCopy, type Lang } from "@/lib/i18n";
 import { images } from "@/data/images";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
-import luizagaBrothers from "@/assets/home/luizaga-brothers-v3.jpg";
+import luizagaBrothers from "@/assets/home/luizaga-brothers-v4.jpg";
 import companyEnsemble from "@/assets/home/company-ensemble.jpg";
 
 const galleryTeaserIndexes = [0, 4, 6, 8];
