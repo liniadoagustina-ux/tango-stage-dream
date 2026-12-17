@@ -435,6 +435,3 @@ for (const artist of artists) {
 }
 
 for (const artist of artists) artist.portraits = [artist.image];
-
-// The four leads shown in the Home page cast strip.
-export const featuredSlugs = ["leonardo-luizaga", "edgar-luizaga", "maia-roldan", "soledad-mangia"];

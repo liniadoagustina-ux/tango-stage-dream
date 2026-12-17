@@ -30,10 +30,10 @@ describe("Language routing", () => {
     const head = pageSEO("/es/show", "T", "D");
     const alternates = head.links.filter((l) => l.rel === "alternate");
     expect(alternates).toEqual([
-      { rel: "alternate", hreflang: "en", href: "https://luizagabrothers.com/show" },
-      { rel: "alternate", hreflang: "es", href: "https://luizagabrothers.com/es/show" },
-      { rel: "alternate", hreflang: "fr", href: "https://luizagabrothers.com/fr/show" },
-      { rel: "alternate", hreflang: "x-default", href: "https://luizagabrothers.com/show" },
+      { rel: "alternate", hrefLang: "en", href: "https://luizagabrothers.com/show" },
+      { rel: "alternate", hrefLang: "es", href: "https://luizagabrothers.com/es/show" },
+      { rel: "alternate", hrefLang: "fr", href: "https://luizagabrothers.com/fr/show" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://luizagabrothers.com/show" },
     ]);
     expect(head.links[0]).toEqual({
       rel: "canonical",
@@ -88,7 +88,7 @@ describe("Language routing", () => {
     for (const path of ["/fr", "/fr/show", "/fr/company", "/fr/artists"]) {
       const head = pageSEO(path, "Title", "Description");
       expect(head.links[0].href).toBe(`https://luizagabrothers.com${path}`);
-      expect(head.links.find((link) => link.hreflang === "fr")?.href).toBe(
+      expect(head.links.find((link) => link.hrefLang === "fr")?.href).toBe(
         `https://luizagabrothers.com${path}`,
       );
     }

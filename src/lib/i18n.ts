@@ -109,6 +109,8 @@ export const homeCopy = {
     creatorsLink: "Découvrir la compagnie",
     creatorsPhotoAlt:
       "Leonardo et Edgar Luizaga souriant ensemble dans un portrait en noir et blanc",
+    galleryTeaserHeading: "Galerie",
+    galleryTeaserLink: "Voir la galerie complète",
     closingKicker: "Réservations et Programmation",
     closingTitle: "Portez l'histoire sur votre scène",
     closingPhotoAlt:
@@ -135,6 +137,8 @@ export const homeCopy = {
     ],
     creatorsLink: "Meet the company",
     creatorsPhotoAlt: "Leonardo and Edgar Luizaga smiling together in a black-and-white portrait",
+    galleryTeaserHeading: "Gallery",
+    galleryTeaserLink: "See the full gallery",
     closingKicker: "Booking & Programming",
     closingTitle: "Bring the Story to Your Stage",
     closingPhotoAlt:
@@ -161,6 +165,8 @@ export const homeCopy = {
     ],
     creatorsLink: "Conocé la compañía",
     creatorsPhotoAlt: "Leonardo y Edgar Luizaga sonriendo juntos en un retrato en blanco y negro",
+    galleryTeaserHeading: "Galería",
+    galleryTeaserLink: "Ver la galería completa",
     closingKicker: "Reservas y Programación",
     closingTitle: "Llevá la Historia a tu Escenario",
     closingPhotoAlt:

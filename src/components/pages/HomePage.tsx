@@ -1,13 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Hero } from "@/components/Hero";
-import { homeCopy, footerCopy, bookingLabel, type Lang } from "@/lib/i18n";
+import { homeCopy, footerCopy, bookingLabel, mediaCopy, type Lang } from "@/lib/i18n";
+import { images } from "@/data/images";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
-import luizagaBrothers from "@/assets/home/luizaga-brothers.jpg";
+import luizagaBrothers from "@/assets/home/luizaga-brothers-v2.jpg";
 import companyEnsemble from "@/assets/home/company-ensemble.jpg";
+
+const galleryTeaserIndexes = [0, 4, 6, 8];
 
 export function HomePage({ lang }: { lang: Lang }) {
   const copy = homeCopy[lang];
+  const alts = mediaCopy[lang].alts;
+  const galleryTeaserPhotos = galleryTeaserIndexes.map((i) => ({
+    ...images[`gallery-${i + 1}` as keyof typeof images],
+    alt: alts[i],
+  }));
 
   return (
     <>
@@ -106,6 +114,37 @@ export function HomePage({ lang }: { lang: Lang }) {
             >
               {copy.creatorsLink}
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery teaser */}
+      <section className="section-y px-site bg-background surface-1">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+            <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] leading-none">
+              {copy.galleryTeaserHeading}
+            </h2>
+            <Link
+              to={copy.showTo}
+              className="text-xs uppercase tracking-luxe text-foreground/80 hover:text-foreground border-b border-foreground/30 pb-1"
+            >
+              {copy.galleryTeaserLink}
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {galleryTeaserPhotos.map((photo) => (
+              <Link key={photo.url} to={copy.showTo} className="block aspect-[3/2] overflow-hidden">
+                <img
+                  src={photo.url}
+                  width={photo.width}
+                  height={photo.height}
+                  alt={photo.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

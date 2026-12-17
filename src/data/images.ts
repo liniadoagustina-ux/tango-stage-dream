@@ -2,9 +2,6 @@
 import stage_1 from '@/assets/webp/stage-1.webp.asset.json';
 import stage_2 from '@/assets/webp/stage-2.webp.asset.json';
 import stage_3 from '@/assets/webp/stage-3.webp.asset.json';
-import stage_4 from '@/assets/webp/stage-4.webp.asset.json';
-import stage_5 from '@/assets/webp/stage-5.webp.asset.json';
-import stage_tango from '@/assets/webp/stage-tango.webp.asset.json';
 import logo from '@/assets/webp/logo.webp.asset.json';
 import edgar from '@/assets/webp/edgar.webp.asset.json';
 import ariel_ponce from '@/assets/webp/ariel-ponce.webp.asset.json';
@@ -37,9 +34,6 @@ export const images = {
   'stage-1': { url: stage_1.url, width: 1920, height: 1280 },
   'stage-2': { url: stage_2.url, width: 1920, height: 1280 },
   'stage-3': { url: stage_3.url, width: 1920, height: 1280 },
-  'stage-4': { url: stage_4.url, width: 1920, height: 1280 },
-  'stage-5': { url: stage_5.url, width: 1920, height: 1280 },
-  'stage-tango': { url: stage_tango.url, width: 1920, height: 1280 },
   'logo': { url: logo.url, width: 827, height: 398 },
   'edgar': { url: edgar.url, width: 1061, height: 975 },
   'ariel-ponce': { url: ariel_ponce.url, width: 746, height: 846 },
