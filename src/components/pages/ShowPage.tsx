@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Download } from "lucide-react";
 import { Trailer } from "@/components/Trailer";
 import { ShowGallery } from "@/components/ShowGallery";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -33,6 +34,7 @@ const heroParagraphsEn = [
   "As Gabino struggles with her absence, the community gathers around him. Music gives voice to his sorrow, while Nocturna, a spiritual medium, helps him reach Amanda's spirit.",
   "Through memory, desire and the embrace of tango, their story explores the fragile boundary between love, loss and the afterlife.",
 ];
+const dossierCtaEn = "Download the show dossier";
 const proposalHeadingEn = "One Shared Language";
 const proposalTextEn =
   "Narrated through the expressive language of Argentine tango, enriched by elements of folklore and aerial dance on straps, hoop and harness, Tango — La Muerte del Ángel reimagines the myth of Charon, the ferryman of the underworld, through Argentine culture. A dance-theatre production that unites myth, movement and emotion, with a live orchestra on stage.";
@@ -254,6 +256,17 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            <a
+              href="/downloads/dossier-la-muerte-del-angel.pdf"
+              download="Dossier - La Muerte del Angel - Luizaga Brothers.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm hover:bg-foreground hover:text-background transition-colors duration-200"
+            >
+              <Download className="h-4 w-4" />
+              {copy?.dossierCta ?? dossierCtaEn}
+            </a>
+            <p className="mt-2 text-xs text-foreground/70">PDF · 9 MB</p>
           </div>
           <figure className="order-first lg:order-last">
             <img

@@ -179,6 +179,7 @@ export const showCopyEs = {
   line: "En Buenos Aires, la muerte baila al ritmo del tango.",
   heroTitle: "Bienvenidos al Inframundo",
   heroTagline: "El mito de Caronte, contado con tango, folklore, danza aérea y banda en vivo.",
+  dossierCta: "Descargar dossier de la obra",
   datesCta: "Consultar fechas",
   storyHeading: "La Historia",
   story: [
@@ -398,6 +399,7 @@ export const showCopyFr = {
   heroTitle: "Bienvenue aux Enfers",
   heroTagline:
     "Le mythe de Charon, raconté à travers le tango, le folklore, la danse aérienne et un orchestre en direct.",
+  dossierCta: "Télécharger le dossier du spectacle",
   datesCta: "Demander des dates",
   storyHeading: "L'Histoire",
   story: [
