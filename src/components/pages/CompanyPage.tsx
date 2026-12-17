@@ -26,7 +26,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
           <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
         </div>
         <div className="relative z-10 -mt-10 md:-mt-16 bg-background pt-2 pb-8 pl-6 pr-6 md:pb-16 md:pl-16">
-          <h1 className="font-serif uppercase text-4xl sm:text-5xl md:text-7xl leading-[0.95] text-balance">
+          <h1 className="font-serif uppercase text-gold text-4xl sm:text-5xl md:text-7xl leading-[0.95] text-balance">
             {copy?.title ?? "The Company"}
           </h1>
           <span className="mt-6 block h-px w-24 bg-gold" />

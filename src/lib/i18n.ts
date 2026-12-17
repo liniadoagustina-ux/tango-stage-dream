@@ -262,9 +262,7 @@ export const companyCopyEs = {
       name: "Edgar Luizaga",
       achievements: [
         "Formación profesional en ballet en el Instituto Superior de Arte del Teatro Colón",
-        "Integrante del Ballet del Mercosur y de la compañía TangoX2 en Europa",
         "Especialización en disciplinas aéreas en L'Académie Fratellini (París) y La Central (Barcelona)",
-        "Giras por teatros y festivales de Europa y Asia con Wild Tango y Break the Tango",
         "Artista invitado en Park Chinois, Londres",
         "Presentaciones en America's Got Talent y Spain's Got Talent",
       ],
@@ -375,9 +373,7 @@ export const companyCopyFr = {
       name: "Edgar Luizaga",
       achievements: [
         "Formation professionnelle en ballet à l'« Instituto Superior de Arte » du « Teatro Colón »",
-        "Membre du « Ballet del Mercosur » et de la compagnie TangoX2 en Europe",
         "Spécialisation dans les disciplines aériennes à l'Académie Fratellini (Paris) et à « La Central » (Barcelone)",
-        "Tournées dans les théâtres et festivals d'Europe et d'Asie avec Wild Tango et Break the Tango",
         "Artiste invité au Park Chinois, Londres",
         "Prestations dans America's Got Talent et Spain's Got Talent",
       ],

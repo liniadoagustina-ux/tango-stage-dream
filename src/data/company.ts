@@ -21,9 +21,7 @@ export const trajectories = [
     name: 'Edgar Luizaga',
     achievements: [
       'Professional ballet programme at the "Instituto Superior de Arte" of the "Teatro Colón"',
-      'Member of the "Ballet del Mercosur" and TangoX2 in Europe',
       "Aerial training at L'Académie Fratellini (Paris) and \"La Central\" (Barcelona)",
-      'Toured Europe and Asia with Wild Tango and Break the Tango',
       'Guest artist at Park Chinois, London',
       "Featured on America's Got Talent and Spain's Got Talent",
     ],
