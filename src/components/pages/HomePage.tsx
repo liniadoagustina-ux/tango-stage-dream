@@ -1,21 +1,17 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Hero } from "@/components/Hero";
-import { homeCopy, footerCopy, bookingLabel, mediaCopy, type Lang } from "@/lib/i18n";
-import { images } from "@/data/images";
+import { homeCopy, footerCopy, bookingLabel, type Lang } from "@/lib/i18n";
+import { gallery } from "@/data/gallery";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
 import luizagaBrothers from "@/assets/home/luizaga-brothers-v4.jpg";
 import companyEnsemble from "@/assets/home/company-ensemble.jpg";
 
-const galleryTeaserIndexes = [0, 4, 6, 8];
+const galleryTeaserIndexes = [2, 4, 7, 13];
 
 export function HomePage({ lang }: { lang: Lang }) {
   const copy = homeCopy[lang];
-  const alts = mediaCopy[lang].alts;
-  const galleryTeaserPhotos = galleryTeaserIndexes.map((i) => ({
-    ...images[`gallery-${i + 1}` as keyof typeof images],
-    alt: alts[i],
-  }));
+  const galleryTeaserPhotos = galleryTeaserIndexes.map((i) => gallery[i]);
 
   return (
     <>
@@ -134,12 +130,14 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {galleryTeaserPhotos.map((photo) => (
-              <Link key={photo.url} to={copy.showTo} className="block aspect-[3/2] overflow-hidden">
+              <Link key={photo.key} to={copy.showTo} className="block aspect-[3/2] overflow-hidden">
                 <img
-                  src={photo.url}
+                  src={photo.desktopUrl}
+                  srcSet={`${photo.mobileUrl} 800w, ${photo.desktopUrl} 2000w`}
+                  sizes="(min-width: 768px) 25vw, 50vw"
                   width={photo.width}
                   height={photo.height}
-                  alt={photo.alt}
+                  alt={photo.alts[lang]}
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />

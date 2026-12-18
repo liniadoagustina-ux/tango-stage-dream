@@ -9,23 +9,13 @@ import {
   CarouselItem,
   type CarouselApi,
 } from "@/components/ui/carousel";
-import { images } from "@/data/images";
+import { gallery } from "@/data/gallery";
 
 import { mediaCopy, type Lang } from "@/lib/i18n";
 
 const AUTOPLAY_MS = 2000;
-
-const gallery = [
-  { ...images["gallery-1"], alt: "A tango couple embraces with the live band behind them" },
-  { ...images["gallery-2"], alt: "The ensemble dances beneath pink stage lights" },
-  { ...images["gallery-3"], alt: "Two couples perform tango on stage" },
-  { ...images["gallery-4"], alt: "A tango couple in a sweeping embrace" },
-  { ...images["gallery-5"], alt: "Aerial straps rise above the dancers" },
-  { ...images["gallery-6"], alt: "A dancer lifts his partner in the spotlight" },
-  { ...images["gallery-7"], alt: "The ensemble in a dramatic blue and pink stage scene" },
-  { ...images["gallery-8"], alt: "Two characters wearing hats against a red theatre curtain" },
-  { ...images["gallery-9"], alt: "An aerial performer suspended over the ensemble" },
-];
+const THUMB_SIZES = "(min-width: 768px) 33vw, 100vw";
+const LIGHTBOX_SIZES = "(min-width: 768px) 1152px, 100vw";
 
 export function ShowGallery({ lang = "en" }: { lang?: Lang }) {
   const copy = mediaCopy[lang];
@@ -93,8 +83,8 @@ export function ShowGallery({ lang = "en" }: { lang?: Lang }) {
         >
           <Carousel setApi={setApi} opts={{ loop: true }} className="overflow-hidden">
             <CarouselContent className="-ml-0 md:-ml-4">
-              {gallery.map((image, index) => (
-                <CarouselItem key={image.url} className="pl-0 md:basis-1/3 md:pl-4">
+              {gallery.map((photo, index) => (
+                <CarouselItem key={photo.key} className="pl-0 md:basis-1/3 md:pl-4">
                   <Button
                     variant="ghost"
                     className="relative h-auto w-full rounded-none p-0 bg-card overflow-hidden aspect-[3/2]"
@@ -102,15 +92,16 @@ export function ShowGallery({ lang = "en" }: { lang?: Lang }) {
                     onClick={() => setSelected(index)}
                   >
                     <img
-                      src={image.url}
-                      width={image.width}
-                      height={image.height}
-                      alt={copy.alts[index]}
+                      src={photo.desktopUrl}
+                      srcSet={`${photo.mobileUrl} 800w, ${photo.desktopUrl} 2000w`}
+                      sizes={THUMB_SIZES}
+                      width={photo.width}
+                      height={photo.height}
+                      alt={photo.alts[lang]}
                       loading={index === 0 ? "eager" : undefined}
                       fetchPriority={index === 0 ? "high" : undefined}
                       className="absolute inset-0 h-full w-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
                   </Button>
                 </CarouselItem>
               ))}
@@ -135,9 +126,9 @@ export function ShowGallery({ lang = "en" }: { lang?: Lang }) {
           </button>
 
           <div className="absolute inset-x-0 bottom-4 flex items-center justify-center gap-2">
-            {gallery.map((image, index) => (
+            {gallery.map((photo, index) => (
               <button
-                key={image.url}
+                key={photo.key}
                 type="button"
                 aria-label={`${copy.gallery} ${index + 1}`}
                 onClick={() => api?.scrollTo(index)}
@@ -164,10 +155,12 @@ export function ShowGallery({ lang = "en" }: { lang?: Lang }) {
           </DialogTitle>
           {active && (
             <img
-              src={active.url}
+              src={active.desktopUrl}
+              srcSet={`${active.mobileUrl} 800w, ${active.desktopUrl} 2000w`}
+              sizes={LIGHTBOX_SIZES}
               width={active.width}
               height={active.height}
-              alt={selected === null ? "" : copy.alts[selected]}
+              alt={active.alts[lang]}
               className="block w-full h-auto max-h-[calc(90dvh-8rem)] object-contain"
             />
           )}
