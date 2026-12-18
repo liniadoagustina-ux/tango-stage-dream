@@ -15,6 +15,8 @@ import {
   type Lang,
 } from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
+import leonardoLuizagaCreativePortrait from "@/assets/cast-portraits/leonardo-luizaga-creative.jpg";
+import edgarLuizagaCreativePortrait from "@/assets/cast-portraits/edgar-luizaga-creative.jpg";
 import block1Desktop from "@/assets/show/bienvenidos-inframundo.webp";
 import block1Mobile from "@/assets/show/bienvenidos-inframundo-800.webp";
 import block2Desktop from "@/assets/show/lenguaje-compartido.webp";
@@ -120,8 +122,16 @@ const creativeTeamHeadingEn = "Creative Team";
 const creativeTeamTaglineEn = "Behind the performance";
 const creativeTeamColumnsEn = [
   [
-    { slug: "leonardo-luizaga", role: "Direction, Choreography & Costumes" },
-    { slug: "edgar-luizaga", role: "Direction & Aerial Choreography" },
+    {
+      slug: "leonardo-luizaga",
+      role: "Direction, Choreography & Costumes",
+      portraitOverride: leonardoLuizagaCreativePortrait,
+    },
+    {
+      slug: "edgar-luizaga",
+      role: "Direction & Aerial Choreography",
+      portraitOverride: edgarLuizagaCreativePortrait,
+    },
     { slug: "maia-roldan", role: "Choreography" },
     { slug: "camila-alegre", role: "Associate Choreographer" },
   ],
@@ -399,13 +409,15 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
                     if (!artist) return null;
                     const flatIndex = columnIndex * creativeTeamColumnsEn[0].length + memberIndex;
                     const role = creativeTeamRoles?.[flatIndex] ?? member.role;
+                    const portrait =
+                      "portraitOverride" in member ? member.portraitOverride : artist.image;
                     const hasBio = artist.bio.length > 0;
                     return (
                       <CastRow
                         key={member.slug}
                         name={artist.name}
                         label={role}
-                        image={artist.image}
+                        image={portrait}
                         onOpen={
                           hasBio
                             ? () => setActiveBio({ slug: artist.slug, label: role })
