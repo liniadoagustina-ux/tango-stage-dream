@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Download } from "lucide-react";
+import { Hero } from "@/components/Hero";
 import { Trailer } from "@/components/Trailer";
 import { ShowGallery } from "@/components/ShowGallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CastRow } from "@/components/CastRow";
 import { BioModal } from "@/components/BioModal";
-import { useReducedMotion } from "framer-motion";
 import { images } from "@/data/images";
 import { artists } from "@/data/artists";
 import {
@@ -24,10 +24,8 @@ import sergioMilmanPortrait from "@/assets/cast-portraits/sergio-milman.jpg";
 import luizaAnastasioPortrait from "@/assets/cast-portraits/luiza-anastasio.jpg";
 import patricioCotellaPortrait from "@/assets/cast-portraits/patricio-cotella.jpg";
 
-const showLogoAsset = images["la-muerte-del-angel-137"];
 const block1Image = images["stage-2"];
 const block2Image = images["stage-3"];
-const HERO_VIDEO_VERSION = "8";
 
 const heroParagraphsEn = [
   "Buenos Aires, the 1980s. Amanda and Gabino have a passionate love until Charon, the mythical ferryman of the dead, enters the world of the living to claim Amanda's soul.",
@@ -160,7 +158,6 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
   const musiciansRoles = copy?.musiciansRoles;
   const creativeTeamRoles = copy?.creativeTeamRoles;
   let castTextIndex = -1;
-  const reducedMotion = useReducedMotion();
   const [barVisible, setBarVisible] = useState(true);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -208,37 +205,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
 
   return (
     <div className="relative">
-      {/* Portada */}
-      <section className="relative h-screen w-full overflow-hidden vignette bg-background">
-        {reducedMotion ? (
-          <img
-            src={showLogoAsset.url}
-            width={showLogoAsset.width}
-            height={showLogoAsset.height}
-            alt="La Muerte del Ángel — Luizaga Brothers"
-            fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        ) : (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            poster={`/videos/hero-poster.jpg?v=${HERO_VIDEO_VERSION}`}
-            aria-label="La Muerte del Ángel — Luizaga Brothers"
-            className="absolute inset-0 h-full w-full object-cover"
-          >
-            <source
-              media="(max-width: 767px)"
-              src={`/videos/hero-mobile.mp4?v=${HERO_VIDEO_VERSION}`}
-              type="video/mp4"
-            />
-            <source src={`/videos/hero-desktop.mp4?v=${HERO_VIDEO_VERSION}`} type="video/mp4" />
-          </video>
-        )}
-      </section>
+      <Hero lang={lang} />
 
       {/* Bloque 1 — texto izq. / foto der. */}
       <section className="section-y px-site bg-background surface-1">

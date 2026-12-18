@@ -3,13 +3,23 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { heroCopy, type Lang } from "@/lib/i18n";
 
-const HERO_VIDEO_VERSION = "8";
+const HERO_VIDEO_VERSION = "9";
 
 export function Hero({ lang = "en" }: { lang?: Lang }) {
   const copy = heroCopy[lang];
   const reducedMotion = useReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [poster, setPoster] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    setPoster(
+      isMobile
+        ? `/videos/hero-poster-mobile.jpg?v=${HERO_VIDEO_VERSION}`
+        : `/videos/hero-poster.jpg?v=${HERO_VIDEO_VERSION}`,
+    );
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -33,7 +43,7 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
 
   return (
     <section className="w-full bg-background">
-      <div className="relative w-full h-[70vh] md:h-[80vh] overflow-hidden bg-black">
+      <div className="relative w-full aspect-[4/5] md:aspect-auto md:h-[80vh] overflow-hidden bg-black">
         <video
           ref={videoRef}
           className="absolute inset-0 h-full w-full object-cover object-center"
@@ -43,7 +53,7 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
           playsInline
           autoPlay
           preload="auto"
-          poster={`/videos/hero-poster.jpg?v=${HERO_VIDEO_VERSION}`}
+          poster={poster}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
         >
