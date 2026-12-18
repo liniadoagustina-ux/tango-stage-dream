@@ -6,7 +6,6 @@ import { ShowGallery } from "@/components/ShowGallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { CastRow } from "@/components/CastRow";
 import { BioModal } from "@/components/BioModal";
-import { images } from "@/data/images";
 import { artists } from "@/data/artists";
 import {
   showCopyEs,
@@ -16,6 +15,10 @@ import {
   type Lang,
 } from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
+import block1Desktop from "@/assets/show/bienvenidos-inframundo.webp";
+import block1Mobile from "@/assets/show/bienvenidos-inframundo-800.webp";
+import block2Desktop from "@/assets/show/lenguaje-compartido.webp";
+import block2Mobile from "@/assets/show/lenguaje-compartido-800.webp";
 import maiaRoldanDossierPortrait from "@/assets/cast-portraits/maia-roldan-dossier.jpg";
 import nelsonLeivaDossierPortrait from "@/assets/cast-portraits/nelson-leiva-dossier.jpg";
 import matiasRubinoPortrait from "@/assets/cast-portraits/matias-rubino.jpg";
@@ -24,8 +27,10 @@ import sergioMilmanPortrait from "@/assets/cast-portraits/sergio-milman.jpg";
 import luizaAnastasioPortrait from "@/assets/cast-portraits/luiza-anastasio.jpg";
 import patricioCotellaPortrait from "@/assets/cast-portraits/patricio-cotella.jpg";
 
-const block1Image = images["stage-2"];
-const block2Image = images["stage-3"];
+const block1Width = 1536;
+const block1Height = 1024;
+const block2Width = 2000;
+const block2Height = 1333;
 
 const heroParagraphsEn = [
   "Buenos Aires, the 1980s. Amanda and Gabino have a passionate love until Charon, the mythical ferryman of the dead, enters the world of the living to claim Amanda's soul.",
@@ -37,14 +42,14 @@ const proposalHeadingEn = "One Shared Language";
 const proposalTextEn =
   "Narrated through the expressive language of Argentine tango, enriched by elements of folklore and aerial dance on straps, hoop and harness, Tango — La Muerte del Ángel reimagines the myth of Charon, the ferryman of the underworld, through Argentine culture. A dance-theatre production that unites myth, movement and emotion, with a live orchestra on stage.";
 const block1Alt = {
-  en: "Dancers embracing on stage during Act I",
-  es: "Bailarines abrazados en escena durante el Acto I",
-  fr: "Danseurs enlacés sur scène pendant l'Acte I",
+  en: "A dramatic scene beside a bouquet of daisies on the stage",
+  es: "Escena dramática junto a un ramo de margaritas sobre el escenario",
+  fr: "Une scène dramatique à côté d'un bouquet de marguerites sur la scène",
 };
 const block2Alt = {
-  en: "The live orchestra performing on stage",
-  es: "La orquesta en vivo sobre el escenario",
-  fr: "L'orchestre en direct sur scène",
+  en: "A couple dancing tango while the singer performs live, with the orchestra behind them",
+  es: "Pareja bailando tango mientras el cantor interpreta en vivo, con la orquesta detrás",
+  fr: "Un couple dansant le tango pendant que le chanteur chante en direct, avec l'orchestre derrière eux",
 };
 
 // "The Cast" section: two columns of five members each. Order matches
@@ -224,8 +229,8 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
               ))}
             </div>
             <a
-              href="/downloads/dossier-la-muerte-del-angel.pdf"
-              download="Dossier - La Muerte del Angel - Luizaga Brothers.pdf"
+              href="/downloads/dossier-la-muerte-del-angel.pdf?v=2"
+              download="DOSSIER - LA MUERTE DEL ANGEL.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2 px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.1em] font-medium rounded-sm hover:bg-foreground hover:text-background transition-colors duration-200"
@@ -237,12 +242,14 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
           </div>
           <figure className="order-first lg:order-last">
             <img
-              src={block1Image.url}
-              width={block1Image.width}
-              height={block1Image.height}
+              src={block1Desktop}
+              srcSet={`${block1Mobile} 800w, ${block1Desktop} 1536w`}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              width={block1Width}
+              height={block1Height}
               loading="lazy"
               alt={block1Alt[lang]}
-              className="w-full h-auto aspect-[4/3] object-cover"
+              className="w-full h-auto aspect-[4/3] object-cover object-[70%_50%]"
             />
           </figure>
         </div>
@@ -253,12 +260,14 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-start">
           <figure className="order-first">
             <img
-              src={block2Image.url}
-              width={block2Image.width}
-              height={block2Image.height}
+              src={block2Desktop}
+              srcSet={`${block2Mobile} 800w, ${block2Desktop} 2000w`}
+              sizes="(min-width: 1024px) 55vw, 100vw"
+              width={block2Width}
+              height={block2Height}
               loading="lazy"
               alt={block2Alt[lang]}
-              className="w-full h-auto aspect-[4/3] object-cover"
+              className="w-full h-auto aspect-[4/3] object-cover object-[60%_50%]"
             />
           </figure>
           <div>
