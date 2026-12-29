@@ -22,7 +22,7 @@ import sofiaOrlandoPortrait from "@/assets/cast-portraits/sofia-orlando.jpg";
 import heberMallorquinPortrait from "@/assets/cast-portraits/heber-mallorquin.jpg";
 import luciaOhyamaPortrait from "@/assets/cast-portraits/lucia-ohyama.jpg";
 import arielPoncePortrait from "@/assets/cast-portraits/ariel-ponce.jpg";
-import francoZilocchiPortrait from "@/assets/cast-portraits/franco-zilocchi.jpg";
+import francoZilocchiPortrait from "@/assets/cast-portraits/franco-zilocchi-v2.jpg";
 import adamantiaAndrianouPortrait from "@/assets/cast-portraits/adamantia-andrianou.jpg";
 
 export type Artist = {

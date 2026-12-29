@@ -15,8 +15,8 @@ import {
   type Lang,
 } from "@/lib/i18n";
 import showPoster from "@/assets/show-poster/la-muerte-del-angel.jpg";
-import leonardoLuizagaCreativePortrait from "@/assets/cast-portraits/leonardo-luizaga-creative.jpg";
-import edgarLuizagaCreativePortrait from "@/assets/cast-portraits/edgar-luizaga-creative.jpg";
+import leonardoLuizagaCreativePortrait from "@/assets/cast-portraits/leonardo-luizaga-creative-v2.jpg";
+import edgarLuizagaCreativePortrait from "@/assets/cast-portraits/edgar-luizaga-creative-v2.jpg";
 import block1Desktop from "@/assets/show/bienvenidos-inframundo.webp";
 import block1Mobile from "@/assets/show/bienvenidos-inframundo-800.webp";
 import block2Desktop from "@/assets/show/lenguaje-compartido.webp";
@@ -26,7 +26,7 @@ import nelsonLeivaDossierPortrait from "@/assets/cast-portraits/nelson-leiva-dos
 import matiasRubinoPortrait from "@/assets/cast-portraits/matias-rubino.jpg";
 import robertoMinondiPortrait from "@/assets/cast-portraits/roberto-minondi.jpg";
 import sergioMilmanPortrait from "@/assets/cast-portraits/sergio-milman.jpg";
-import luizaAnastasioPortrait from "@/assets/cast-portraits/luiza-anastasio.jpg";
+import luizaAnastasioPortrait from "@/assets/cast-portraits/luiza-anastasio-v2.jpg";
 import patricioCotellaPortrait from "@/assets/cast-portraits/patricio-cotella.jpg";
 
 const block1Width = 1536;
