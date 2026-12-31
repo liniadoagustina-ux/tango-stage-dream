@@ -56,7 +56,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* Our shows */}
       <section className="section-y px-site bg-background surface-1">
         <div className="max-w-7xl mx-auto">
-          <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] leading-none mb-10">
+          <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] leading-none mb-8 md:mb-12">
             {copy.ourShowsHeading}
           </h2>
           <div className="flex gap-6 overflow-x-auto">
@@ -117,7 +117,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       {/* Gallery teaser */}
       <section className="section-y px-site bg-background surface-1">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-8 md:mb-12">
             <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] leading-none">
               {copy.galleryTeaserHeading}
             </h2>
@@ -148,7 +148,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       {/* Bring the story to your stage */}
-      <section className="relative w-full h-[70vh] overflow-hidden bg-background">
+      <section className="relative w-full h-[70vh] overflow-hidden bg-background section-edge-t">
         <img
           src={companyEnsemble}
           alt={copy.closingPhotoAlt}

@@ -42,7 +42,7 @@ export function Hero({ lang = "en" }: { lang?: Lang }) {
   }
 
   return (
-    <section className="w-full bg-background">
+    <section className="w-full bg-background section-edge-b">
       <div className="relative w-full aspect-[4/5] md:aspect-auto md:h-[80vh] overflow-hidden bg-black">
         <video
           ref={videoRef}

@@ -73,7 +73,7 @@ export function ShowGallery({ lang = "en" }: { lang?: Lang }) {
 
   return (
     <>
-      <div className="mb-10 md:mb-14">
+      <div>
         <div
           className="group/carousel relative"
           onMouseEnter={pause}

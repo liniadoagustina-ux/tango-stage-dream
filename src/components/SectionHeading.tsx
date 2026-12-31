@@ -10,7 +10,7 @@ export function SectionHeading({
   align?: "left" | "center";
 }) {
   return (
-    <div className={`mb-8 md:mb-10 ${align === "center" ? "text-center" : ""} ${className ?? ""}`}>
+    <div className={`mb-8 md:mb-12 ${align === "center" ? "text-center" : ""} ${className ?? ""}`}>
       <div className={`flex items-center gap-4 mb-4 ${align === "center" ? "justify-center" : ""}`}>
         <span className="h-px w-16 bg-primary" />
       </div>

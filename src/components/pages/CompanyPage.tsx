@@ -20,7 +20,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
   const showTo = lang === "fr" ? "/fr/show" : es ? "/es/show" : "/show";
   return (
     <>
-      <section className="relative w-full bg-background">
+      <section className="relative w-full bg-background section-edge-b">
         <div className="relative w-full aspect-[3/2] sm:aspect-[16/9] md:aspect-[2/1] overflow-hidden">
           <img
             src={companyHero.url}
@@ -47,7 +47,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
       <section className="section-y px-site bg-background surface-1">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-10 lg:gap-16 items-center">
           <div>
-            <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-8">
+            <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-8 md:mb-12">
               {copy?.originsHeading ?? "Where It Started"}
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-foreground/90">
@@ -88,7 +88,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
             />
           </figure>
           <div>
-            <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-8">
+            <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-8 md:mb-12">
               {copy?.approachHeading ?? "Their Approach"}
             </h2>
             <p className="text-base md:text-lg leading-relaxed text-foreground/90">
@@ -101,7 +101,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
 
       <section className="section-y px-site bg-background surface-3">
         <div className="max-w-5xl mx-auto">
-          <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-12">
+          <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-8 md:mb-12">
             {copy?.trajectoryHeading ?? "Trajectory"}
           </h2>
           <div className="grid md:grid-cols-2 gap-12 md:gap-16">
@@ -147,7 +147,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
 
       <section className="section-y px-site bg-background surface-1">
         <div className="max-w-5xl mx-auto">
-          <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-12">
+          <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-8 md:mb-12">
             {copy?.regionsHeading ?? "Where They Have Performed"}
           </h2>
           <dl className="grid md:grid-cols-3 gap-8 md:gap-10">

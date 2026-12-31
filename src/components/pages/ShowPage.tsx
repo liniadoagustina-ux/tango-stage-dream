@@ -153,7 +153,7 @@ function PeopleSectionHeading({
   hint: string;
 }) {
   return (
-    <div className="mb-12 text-center">
+    <div className="mb-8 md:mb-12 text-center">
       <span className="mx-auto mb-4 block h-px w-16 bg-primary" />
       <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] text-balance leading-none">
         {title}
@@ -284,7 +284,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
             <h2 className="font-serif uppercase text-primary text-[32px] leading-[1.05] lg:text-[40px] 2xl:text-[56px]">
               {copy?.proposalHeading ?? proposalHeadingEn}
             </h2>
-            <p className="mt-6 max-w-[620px] text-base lg:text-xl leading-relaxed text-foreground/90">
+            <p className="mt-8 md:mt-12 max-w-[620px] text-base lg:text-xl leading-relaxed text-foreground/90">
               {copy?.proposalText ?? proposalTextEn}
             </p>
           </div>

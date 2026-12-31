@@ -145,10 +145,31 @@
     background: var(--primary-hover);
   }
   .section-y {
-    padding-block: 72px;
+    padding-block: 36px;
   }
   @media (min-width: 768px) {
-    .section-y { padding-block: 120px; }
+    .section-y { padding-block: 55px; }
+  }
+  @media (min-width: 1024px) {
+    .section-y { padding-block: 75px; }
+  }
+  .section-edge-t {
+    margin-top: 36px;
+  }
+  @media (min-width: 768px) {
+    .section-edge-t { margin-top: 55px; }
+  }
+  @media (min-width: 1024px) {
+    .section-edge-t { margin-top: 75px; }
+  }
+  .section-edge-b {
+    margin-bottom: 36px;
+  }
+  @media (min-width: 768px) {
+    .section-edge-b { margin-bottom: 55px; }
+  }
+  @media (min-width: 1024px) {
+    .section-edge-b { margin-bottom: 75px; }
   }
   .px-site {
     padding-inline: 1.5rem;
