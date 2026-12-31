@@ -238,9 +238,11 @@ export const companyCopyEs = {
   originsHeading: "Los Comienzos",
   origins:
     "Nacidos en Zárate, Argentina, Leonardo y Edgar iniciaron su formación a los cinco años, en el seno de una familia de bailarines y gimnastas. Se formaron en el Instituto Superior de Arte del Teatro Colón y cultivaron el tango, el ballet, el flamenco, la danza contemporánea y las artes circenses. Ambos comenzaron su carrera internacional a los diecisiete años.",
+  originsPhotoAlt: "Leonardo y Edgar Luizaga apoyados el uno en el otro, con camisas blancas, sobre fondo negro",
   approachHeading: "Su Mirada",
   approach:
     "Su obra nace del tango argentino, entendido no como una tradición fija, sino como un lenguaje vivo y mutable, que deconstruyen y reconfiguran en diálogo con el circo, el teatro físico y el diseño visual. De ese cruce surge un lenguaje atravesado por la tensión: entre el control y la entrega, entre el suelo y la elevación, entre la intimidad y lo monumental.",
+  approachPhotoAlt: "Leonardo y Edgar Luizaga de perfil, uno junto al otro, con camisas blancas, sobre fondo negro",
   trajectoryHeading: "Trayectoria",
   togetherHeading: "Juntos",
   regionsHeading: "Sus Escenarios",
@@ -349,9 +351,11 @@ export const companyCopyFr = {
   originsHeading: "Les Débuts",
   origins:
     "Nés à Zárate, en Argentine, Leonardo et Edgar commencent leur formation dès l'âge de cinq ans, au sein d'une famille de danseurs et de gymnastes. Formés à l'« Instituto Superior de Arte » du « Teatro Colón », ils pratiquent le tango, le ballet, le flamenco, la danse contemporaine et les arts du cirque. Tous deux entament leur carrière internationale à dix-sept ans.",
+  originsPhotoAlt: "Leonardo et Edgar Luizaga appuyés l'un contre l'autre, en chemise blanche, sur fond noir",
   approachHeading: "Leur Regard",
   approach:
     "Leur travail prend racine dans le tango argentin, envisagé non comme une tradition figée mais comme un langage vivant et mouvant, qu'ils déconstruisent et recomposent en dialogue avec le cirque, le théâtre physique et la création visuelle. De cette rencontre naît un langage traversé de tensions : entre maîtrise et lâcher-prise, entre ancrage et élévation, entre intimité et monumentalité.",
+  approachPhotoAlt: "Leonardo et Edgar Luizaga de profil, côte à côte, en chemise blanche, sur fond noir",
   trajectoryHeading: "Parcours",
   togetherHeading: "Ensemble",
   regionsHeading: "Leurs Scènes",
