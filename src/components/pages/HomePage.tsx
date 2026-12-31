@@ -8,10 +8,12 @@ import luizagaBrothers from "@/assets/home/luizaga-brothers-v4.jpg";
 import companyEnsemble from "@/assets/home/company-ensemble.jpg";
 
 const galleryTeaserIndexes = [2, 4, 7, 13];
+const welcomePhotoIndex = 6;
 
 export function HomePage({ lang }: { lang: Lang }) {
   const copy = homeCopy[lang];
   const galleryTeaserPhotos = galleryTeaserIndexes.map((i) => gallery[i]);
+  const welcomePhoto = gallery[welcomePhotoIndex];
 
   return (
     <>
@@ -19,8 +21,8 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       {/* Welcome to the company */}
       <section className="section-y px-site bg-background surface-2">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-[760px]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div>
             <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] leading-none text-balance">
               {copy.welcomeTitle}
             </h2>
@@ -50,6 +52,18 @@ export function HomePage({ lang }: { lang: Lang }) {
               </Button>
             </div>
           </div>
+          <figure>
+            <img
+              src={welcomePhoto.desktopUrl}
+              srcSet={`${welcomePhoto.mobileUrl} 800w, ${welcomePhoto.desktopUrl} 2000w`}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              width={welcomePhoto.width}
+              height={welcomePhoto.height}
+              loading="lazy"
+              alt={welcomePhoto.alts[lang]}
+              className="w-full aspect-[4/5] object-cover"
+            />
+          </figure>
         </div>
       </section>
 
@@ -59,23 +73,42 @@ export function HomePage({ lang }: { lang: Lang }) {
           <h2 className="font-serif uppercase text-gold text-4xl md:text-[3.5rem] leading-none mb-8 md:mb-12">
             {copy.ourShowsHeading}
           </h2>
-          <div className="flex gap-6 overflow-x-auto">
-            <Link to={copy.showTo} className="group block w-full md:w-[560px] shrink-0">
-              <div className="overflow-hidden">
-                <img
-                  src={showPoster}
-                  alt={copy.showPosterAlt}
-                  loading="lazy"
-                  className="w-full h-auto transition-transform duration-[400ms] ease-out group-hover:scale-[1.04]"
-                />
-              </div>
-              <div className="mt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-center">
+            <Link to={copy.showTo} className="group block order-last lg:order-first">
+              <img
+                src={showPoster}
+                alt={copy.showPosterAlt}
+                loading="lazy"
+                className="w-full h-auto transition-transform duration-[400ms] ease-out group-hover:scale-[1.04]"
+              />
+            </Link>
+            <div>
+              <Link to={copy.showTo} className="group block">
                 <h3 className="font-serif uppercase text-gold text-2xl leading-none">
                   {copy.showName}
                 </h3>
                 <p className="mt-3 text-foreground/90">{copy.showLine}</p>
+              </Link>
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                <Button asChild className="h-auto w-full sm:w-auto">
+                  <Link
+                    to={copy.showTo}
+                    className="inline-flex items-center justify-center px-8 py-4 bg-gradient-red text-primary-foreground text-sm uppercase tracking-[0.12em] rounded-sm"
+                  >
+                    {copy.discoverShowCta}
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="h-auto w-full sm:w-auto">
+                  <Link
+                    to={copy.showTo}
+                    hash="trailer"
+                    className="inline-flex items-center justify-center px-8 py-4 border border-foreground/40 text-foreground text-sm uppercase tracking-[0.12em] rounded-sm hover:bg-foreground hover:text-background transition-colors duration-200"
+                  >
+                    {copy.trailerCta}
+                  </Link>
+                </Button>
               </div>
-            </Link>
+            </div>
           </div>
         </div>
       </section>
