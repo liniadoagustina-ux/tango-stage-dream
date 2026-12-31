@@ -45,7 +45,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
       </section>
 
       <section className="section-y px-site bg-background surface-1">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-10 lg:gap-16 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-10 lg:gap-16 items-center">
           <div>
             <h2 className="font-serif uppercase text-gold text-4xl md:text-5xl mb-8">
               {copy?.originsHeading ?? "Where It Started"}
@@ -76,7 +76,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
       </section>
 
       <section className="section-y px-site bg-background surface-2">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-center">
           <figure>
             <img
               src={companyApproach}

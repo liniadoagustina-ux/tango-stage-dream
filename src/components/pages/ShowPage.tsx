@@ -224,7 +224,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
 
       {/* Bloque 1 — texto izq. / foto der. */}
       <section className="section-y px-site bg-background surface-1">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-10 lg:gap-16 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-10 lg:gap-16 items-center">
           <div>
             <h1 className="font-serif uppercase text-primary text-[40px] leading-[1.05] lg:text-[48px] 2xl:text-[64px]">
               {copy?.heroTitle ?? "Welcome to the Underworld"}
@@ -267,7 +267,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
 
       {/* Bloque 2 — foto izq. / texto der. (alternado) */}
       <section className="section-y px-site bg-background surface-2">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-start">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-center">
           <figure className="order-first">
             <img
               src={block2Desktop}
