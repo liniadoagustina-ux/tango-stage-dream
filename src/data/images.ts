@@ -2,7 +2,7 @@
 import stage_1 from '@/assets/webp/stage-1.webp.asset.json';
 import stage_2 from '@/assets/webp/stage-2.webp.asset.json';
 import stage_3 from '@/assets/webp/stage-3.webp.asset.json';
-import logo from '@/assets/webp/logo.webp.asset.json';
+import logoUrl from '@/assets/webp/logo.webp';
 import edgar from '@/assets/webp/edgar.webp.asset.json';
 import ariel_ponce from '@/assets/webp/ariel-ponce.webp.asset.json';
 import camila_ezequiel_new from '@/assets/webp/camila-ezequiel-new.webp.asset.json';
@@ -20,7 +20,7 @@ import sergio_milman_new from '@/assets/webp/sergio-milman-new.webp.asset.json';
 import sofia_heber_new from '@/assets/webp/sofia-heber-new.webp.asset.json';
 import soledad_mangia_new from '@/assets/webp/soledad-mangia-new.webp.asset.json';
 import la_muerte_del_angel_137 from '@/assets/webp/la-muerte-del-angel-137.webp.asset.json';
-import trailer from '@/assets/webp/trailer.webp.asset.json';
+import trailerUrl from '@/assets/webp/trailer.webp';
 import gallery_1 from '@/assets/webp/02-galeria-1.webp.asset.json';
 import gallery_2 from '@/assets/webp/03-galeria-2.webp.asset.json';
 import gallery_3 from '@/assets/webp/04-galeria-3.webp.asset.json';
@@ -34,7 +34,7 @@ export const images = {
   'stage-1': { url: stage_1.url, width: 1920, height: 1280 },
   'stage-2': { url: stage_2.url, width: 1920, height: 1280 },
   'stage-3': { url: stage_3.url, width: 1920, height: 1280 },
-  'logo': { url: logo.url, width: 827, height: 398 },
+  'logo': { url: logoUrl, width: 827, height: 398 },
   'edgar': { url: edgar.url, width: 1061, height: 975 },
   'ariel-ponce': { url: ariel_ponce.url, width: 746, height: 846 },
   'camila-ezequiel-new': { url: camila_ezequiel_new.url, width: 1104, height: 1104 },
@@ -52,7 +52,7 @@ export const images = {
   'sofia-heber-new': { url: sofia_heber_new.url, width: 1126, height: 1162 },
   'soledad-mangia-new': { url: soledad_mangia_new.url, width: 1010, height: 1164 },
   'la-muerte-del-angel-137': { url: la_muerte_del_angel_137.url, width: 1920, height: 1280 },
-  'trailer': { url: trailer.url, width: 1280, height: 720 },
+  'trailer': { url: trailerUrl, width: 1280, height: 720 },
   'gallery-1': { url: gallery_1.url, width: 1920, height: 1212 },
   'gallery-2': { url: gallery_2.url, width: 1920, height: 1280 },
   'gallery-3': { url: gallery_3.url, width: 1920, height: 1280 },

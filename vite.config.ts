@@ -6,4 +6,8 @@
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig();
+// Vercel sets VERCEL=1 during its build step. This only affects builds that
+// run there (e.g. the Vercel GitHub integration) — Lovable's own sandbox
+// build always forces the cloudflare-module preset regardless, so its
+// publish/preview pipeline is unaffected.
+export default defineConfig(process.env.VERCEL ? { nitro: { preset: "vercel" } } : {});

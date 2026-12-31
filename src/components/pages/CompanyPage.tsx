@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { companyFacts, trajectories, performanceRegions } from "@/data/company";
 
 import { companyCopyEs, companyCopyFr, bookingLabel, type Lang } from "@/lib/i18n";
-import companyHero from "@/assets/webp/company-hero-shifted.webp.asset.json";
+import companyHero from "@/assets/webp/company-hero-shifted.webp";
 import companyOrigins from "@/assets/company/company-origins.webp";
 import companyApproach from "@/assets/company/company-approach.webp";
 
@@ -23,7 +23,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
       <section className="relative w-full bg-background section-edge-b">
         <div className="relative w-full aspect-[3/2] sm:aspect-[16/9] md:aspect-[2/1] overflow-hidden">
           <img
-            src={companyHero.url}
+            src={companyHero}
             width={1360}
             height={680}
             alt="Leonardo y Edgar Luizaga"
