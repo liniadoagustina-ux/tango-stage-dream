@@ -77,7 +77,7 @@ export function CompanyPage({ lang = "en" }: { lang?: Lang }) {
 
       <section className="section-y px-site bg-background surface-2">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-center">
-          <figure>
+          <figure className="order-last lg:order-first">
             <img
               src={companyApproach}
               width={1601}

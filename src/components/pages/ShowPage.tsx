@@ -250,7 +250,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
             </a>
             <p className="mt-2 text-xs text-foreground/70">PDF · 9 MB</p>
           </div>
-          <figure className="order-first lg:order-last">
+          <figure>
             <img
               src={block1Desktop}
               srcSet={`${block1Mobile} 800w, ${block1Desktop} 1536w`}
@@ -268,7 +268,7 @@ export function ShowPage({ lang = "en" }: { lang?: Lang }) {
       {/* Bloque 2 — foto izq. / texto der. (alternado) */}
       <section className="section-y px-site bg-background surface-2">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-10 lg:gap-16 items-center">
-          <figure className="order-first">
+          <figure className="order-last lg:order-first">
             <img
               src={block2Desktop}
               srcSet={`${block2Mobile} 800w, ${block2Desktop} 2000w`}
